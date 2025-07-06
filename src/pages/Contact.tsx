@@ -118,7 +118,7 @@ export default function ContactPage() {
         
         try {
             console.log('Saving to Google Sheets...');
-            const response = await fetch(GOOGLE_SCRIPT_URL, {
+            await fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors', // Important for frontend-only setup
                 headers: {
