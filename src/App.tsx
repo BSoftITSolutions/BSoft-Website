@@ -1,5 +1,6 @@
 import './App.css'
 import { Route, BrowserRouter, Routes } from 'react-router-dom'
+import ScrollToTop from './components/ui/ScrollToTop';
 import Homepage from './pages/Home'
 import ServicesPage from './pages/Services'
 import AboutUsPage from './pages/Aboutus'
@@ -22,6 +23,7 @@ function App() {
   }
   return (
     <BrowserRouter>
+    <ScrollToTop />
         <Routes>
           <Route path="/" element={<DashboardLayout><Homepage /></DashboardLayout>} />
           <Route path="/services" element={<DashboardLayout><ServicesPage /></DashboardLayout>} />
