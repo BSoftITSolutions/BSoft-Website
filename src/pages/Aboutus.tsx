@@ -247,37 +247,37 @@ export default function AboutUs(): React.JSX.Element {
           {/* 3x2 Grid of Modern Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <ModernTestimonialCard 
-              name="Rajesh Kumar"
+              name="Narendra"
               role="Research Scholar → Industry Leader"
               testimonial="BSoft didn't just help me complete my doctoral research - they taught me methodologies I use daily as a research director. My thesis became 5 published papers, secured a top institution position, and launched my consulting career. The ROI? Immeasurable career transformation!"
               delay={400}
             />
             <ModernTestimonialCard 
-              name="Priya Sharma"
+              name="Hari Krishna"
               role="Student → Startup Founder"
               testimonial="My 'impossible' startup idea needed technical validation. BSoft's team built a working prototype that secured $2M in Series A funding. From college project to tech entrepreneur - they didn't just build my product, they built my future!"
               delay={600}
             />
             <ModernTestimonialCard 
-              name="Dr. Anand Reddy"
+              name="Dr. Navaneeth"
               role="Clinician → Medical Researcher"
               testimonial="Transitioning from clinical practice to medical research seemed like starting over. BSoft guided my first research paper to publication in a top-tier journal. Now I'm a keynote speaker at international conferences. They made the impossible inevitable!"
               delay={800}
             />
             <ModernTestimonialCard 
-              name="Meera Patel"
+              name="Vyshnavi"
               role="Marketing Executive → VP of Growth"
               testimonial="BSoft helped me develop a digital marketing strategy that delivered 400% ROI and caught executive attention. Six months later, I was promoted to VP of Growth. They don't just deliver projects - they accelerate careers!"
               delay={1000}
             />
             <ModernTestimonialCard 
-              name="Amit Gupta"
+              name="Ruchitha"
               role="Traditional Business → Digital Pioneer"
               testimonial="My 20-year traditional business was struggling until BSoft implemented our digital transformation. Revenue tripled in 18 months, and we're now the industry leader. They didn't just modernize our business - they revolutionized it!"
               delay={1200}
             />
             <ModernTestimonialCard 
-              name="Sarah Johnson"
+              name="Indra"
               role="Career Switcher → Fortune 500 Executive"
               testimonial="Changing careers at 35 felt risky until BSoft helped build a data science portfolio that showcased my potential. Landed my dream role at a Fortune 500 company with a 60% salary increase. Best investment I ever made!"
               delay={1400}
