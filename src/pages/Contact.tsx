@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import React, { useRef } from 'react';
 import emailjs from "@emailjs/browser";
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { MapPin, Phone, Mail, Clock, Send, User, MessageCircle, Smartphone, CheckCircle, Star, Globe, HeartHandshake, Zap, Award } from "lucide-react";
 
 export default function ContactPage() {
@@ -72,36 +73,125 @@ export default function ContactPage() {
         return () => observer.disconnect();
     }, []);
 
-    const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        setFormStatus({ success: false, message: "" });
+    const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setFormStatus({ success: false, message: "" });
 
-        emailjs
-            .sendForm('service_iw0se5c', 'template_kxbq5qo', form.current as HTMLFormElement, {
-                publicKey: '1wJ4HsLzA21F2fTbz',
-            })
-            .then(
-                () => {
-                    console.log('SUCCESS!');
-                    setFormStatus({ 
-                        success: true, 
-                        message: "Thank you! Your message has been sent successfully. We'll get back to you within 24 hours." 
-                    });
-                    if (form.current) form.current.reset();
-                },
-                (error) => {
-                    console.log('FAILED...', error.text);
-                    setFormStatus({ 
-                        success: false, 
-                        message: "Sorry, there was an error sending your message. Please try again or contact us directly." 
-                    });
-                },
-            )
-            .finally(() => {
-                setIsSubmitting(false);
-            });
+    // Get form data and add additional information
+    const formData = new FormData(form.current as HTMLFormElement);
+    const now = new Date();
+    
+    // Prepare enhanced data for email and Google Sheets
+    const emailData = {
+        from_name: formData.get('from_name') as string,
+        from_email: formData.get('from_email') as string,
+        from_mobile: formData.get('from_mobile') as string,
+        message: formData.get('message') as string,
+        submission_date: now.toLocaleDateString('en-IN', { 
+            weekday: 'long',
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        }),
+        submission_time: now.toLocaleTimeString('en-IN', { 
+            hour: '2-digit', 
+            minute: '2-digit',
+            hour12: true 
+        }),
+        website_url: window.location.href,
+        page_source: 'BSoft IT Solutions - Contact Page',
+        inquiry_type: 'General Inquiry',
+        priority: 'Normal',
+        company_name: 'BSoft IT Solutions',
+        company_email: 'bsoftitsolutions@gmail.com',
+        company_phone: '+91 7989653304'
     };
+
+    // Track what succeeded/failed
+    let emailSent = false;
+    let dataSaved = false;
+
+    try {
+        // 1. Save to Google Sheets first
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZoA7atv5qX4joDiK9aS7i_tPuIcaUEWisA8IrBJmvQZA-_t_bm4VkT5XCDh1SkMjS/exec';
+        
+        try {
+            console.log('Saving to Google Sheets...');
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Important for frontend-only setup
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(emailData)
+            });
+            
+            // Note: With no-cors, we can't read the response, but if no error is thrown, it likely worked
+            dataSaved = true;
+            console.log('Data sent to Google Sheets successfully');
+        } catch (sheetsError) {
+            console.error('Google Sheets error:', sheetsError);
+            // Continue anyway - we'll still send the email
+        }
+
+        // 2. Send main notification email
+        try {
+            console.log('Sending notification email...');
+            await emailjs.send('service_iw0se5c', 'template_kxbq5qo', emailData, {
+                publicKey: '1wJ4HsLzA21F2fTbz',
+            });
+            emailSent = true;
+            console.log('Main notification email sent successfully!');
+        } catch (emailError) {
+            console.error('Email sending failed:', emailError);
+        }
+        
+        // 3. Send auto-reply email to user
+        try {
+            console.log('Sending auto-reply email...');
+            await emailjs.send('service_iw0se5c', 'template_0wjm1en', emailData, {
+                publicKey: '1wJ4HsLzA21F2fTbz',
+            });
+            console.log('Auto-reply email sent successfully!');
+        } catch (autoReplyError) {
+            console.log('Auto-reply failed:', autoReplyError);
+            // Don't fail the whole process if auto-reply fails
+        }
+
+        // 4. Show success message based on what worked
+        if (emailSent && dataSaved) {
+            setFormStatus({ 
+                success: true, 
+                message: "🎉 Perfect! Your message has been sent successfully and saved to our records. We'll get back to you within 24 hours. Please check your email for a confirmation." 
+            });
+        } else if (emailSent) {
+            setFormStatus({ 
+                success: true, 
+                message: "✅ Your message has been sent successfully! We'll get back to you within 24 hours. Please check your email for a confirmation." 
+            });
+        } else if (dataSaved) {
+            setFormStatus({ 
+                success: true, 
+                message: "✅ Your message has been received and saved. We'll get back to you within 24 hours." 
+            });
+        } else {
+            throw new Error('Both email and data saving failed');
+        }
+        
+        // Clear the form on success
+        if (form.current) form.current.reset();
+
+    } catch (error) {
+        console.error('Complete failure:', error);
+        setFormStatus({ 
+            success: false, 
+            message: "❌ Sorry, there was an error processing your message. Please try again or contact us directly at bsoftitsolutions@gmail.com" 
+        });
+    } finally {
+        setIsSubmitting(false);
+    }
+};
 
     const contactInfo = [
         {
@@ -357,12 +447,12 @@ export default function ContactPage() {
                                                 </div>
 
                                                 {formStatus.message && (
-                                                    <div className={`mb-6 p-4 rounded-xl flex items-center gap-3 ${formStatus.success 
+                                                    <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${formStatus.success 
                                                         ? 'bg-green-50 text-green-700 border border-green-200' 
                                                         : 'bg-red-50 text-red-700 border border-red-200'
                                                     }`}>
-                                                        {formStatus.success && <CheckCircle className="w-5 h-5" />}
-                                                        <span className="text-sm">{formStatus.message}</span>
+                                                        {formStatus.success && <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />}
+                                                        <span className="text-sm leading-relaxed">{formStatus.message}</span>
                                                     </div>
                                                 )}
 
@@ -406,7 +496,7 @@ export default function ContactPage() {
                                                         <MessageCircle className="absolute left-4 top-6 text-gray-400 w-5 h-5" />
                                                         <textarea
                                                             name="message"
-                                                            placeholder="Tell us about your project..."
+                                                            placeholder="Tell us about your project requirements, timeline, and any specific details..."
                                                             rows={5}
                                                             className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 transition-all duration-300 hover:bg-white resize-none"
                                                             required
@@ -535,6 +625,9 @@ export default function ContactPage() {
                     </section>
                 </main>
             </div>
+
+             {/* Add WhatsApp Chat Component Here */}
+            <WhatsAppChat />
 
             <style>{`
                 @keyframes fadeInUp {
