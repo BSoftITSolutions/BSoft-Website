@@ -56,33 +56,34 @@ const useIntersectionObserver = (options: UseIntersectionObserverOptions = {}) =
 const AnimatedHeroText: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 300);
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-24 md:py-32 text-center">
-      <h1
-        className={`text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-8 tracking-tight transition-all duration-1000 ease-out ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}
-      >
-        Innovation Without <span className="text-[#fff04a]">Boundaries</span>
-      </h1>
+    <div className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="max-w-4xl w-full">
+        <h1
+          className={`text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-8 tracking-tight transition-all duration-1000 ease-out ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          Innovation Without <span className="text-[#fff04a]">Boundaries</span>
+        </h1>
 
-      <div
-        className={`max-w-4xl text-white transition-all duration-1000 ease-out delay-300 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}
-      >
-        <p className="text-base sm:text-lg mb-3 sm:mb-4 text-white/90">
-          Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
-        </p>
-        <p className="text-base sm:text-lg text-white/90">
-          <span className="text-[#fff04a] font-semibold">Your success story could be next.</span>
-        </p>
+        <div
+          className={`text-white transition-all duration-1000 ease-out delay-300 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <p className="text-base sm:text-lg mb-3 sm:mb-4 text-white/90 max-w-3xl mx-auto">
+            Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
+          </p>
+          <p className="text-base sm:text-lg text-white/90 max-w-3xl mx-auto">
+            <span className="text-[#fff04a] font-semibold">Your success story could be next.</span>
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -231,8 +232,8 @@ const ProjectCategories: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
-      <div className="container mx-auto px-4">
+    <section className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}
           className="text-center mb-16"
@@ -338,8 +339,8 @@ const TrustSignals: React.FC = () => {
   ];
 
   return (
-    <section className="py-12 bg-gradient-to-r from-blue-50 to-indigo-50">
-      <div className="container mx-auto px-4">
+    <section className="py-12 bg-gradient-to-r from-blue-50 to-indigo-50 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}
           style={{
@@ -488,7 +489,7 @@ const ProjectPage: React.FC = () => {
       <div className="flex min-h-screen flex-col">
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="relative h-[92vh]">
+          <section className="relative h-[92vh] w-full overflow-hidden">
             <div className="absolute inset-0 bg-cover bg-center z-0">
               <video
                 autoPlay
@@ -507,8 +508,8 @@ const ProjectPage: React.FC = () => {
           </section>
 
           {/* Technologies Section */}
-          <section className="bg-gray-50 px-4 sm:px-6 py-16 sm:py-20">
-            <div className="container mx-auto">
+          <section className="bg-gray-50 py-16 sm:py-20 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center space-y-4 mb-12">
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" style={gradientTextStyle}>
                   Expertise That Spans Every Industry and Innovation

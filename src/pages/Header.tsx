@@ -46,7 +46,7 @@ const Header = () => {
   return (
     <>
       <header className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
-        <div className="container flex p-3 items-center justify-between">
+        <div className="max-w-7xl mx-auto flex p-3 items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <div className="flex items-center gap-6">
             <Link to="/">

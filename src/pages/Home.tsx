@@ -293,7 +293,7 @@ export default function ScrollAnimatedHomePage() {
       <div className="flex min-h-screen flex-col">
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="relative h-[92vh]">
+          <section className="relative h-[92vh] w-full overflow-hidden">
             <div className="absolute inset-0 bg-cover bg-center z-0"></div>
             <div className="absolute inset-0 z-0">
               <video
@@ -308,8 +308,8 @@ export default function ScrollAnimatedHomePage() {
             </div>
             <div className="absolute inset-0 bg-black opacity-30 z-0"></div>
 
-            <div className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
-              <div className="max-w-3xl space-y-4 sm:space-y-6 text-white text-center">
+            <div className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-4xl w-full space-y-4 sm:space-y-6 text-white text-center">
                 <h1
                   data-animate-id="hero-title"
                   className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight animate-on-scroll ${isVisible('hero-title') ? 'animate-fade-in-up' : ''}`}
@@ -318,7 +318,7 @@ export default function ScrollAnimatedHomePage() {
                 </h1>
                 <p
                   data-animate-id="hero-subtitle"
-                  className={`text-base sm:text-lg text-white/90 px-2 sm:px-0 animate-on-scroll ${isVisible('hero-subtitle') ? 'animate-fade-in-up animation-delay-400' : ''}`}
+                  className={`text-base sm:text-lg text-white/90 px-2 sm:px-0 max-w-3xl mx-auto animate-on-scroll ${isVisible('hero-subtitle') ? 'animate-fade-in-up animation-delay-400' : ''}`}
                 >
                   From student projects to business innovations, from research breakthroughs to personal dreams - we turn ideas into success stories. Whether you're a student, professional, entrepreneur, or visionary, we provide the expertise and support to make your goals inevitable. Join 500+ individuals who've achieved their dreams with BSoft.
                 </p>
@@ -327,70 +327,72 @@ export default function ScrollAnimatedHomePage() {
           </section>
 
           {/* Features Section */}
-          <section className="container py-10 sm:py-12 md:py-16 px-4 sm:px-6">
-            <div className="text-center space-y-2 mb-8 sm:mb-12">
-              <h2
-                data-animate-id="features-title"
-                className={`text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text animate-on-scroll ${isVisible('features-title') ? 'animate-fade-in-down' : ''}`}
-              >
-                Where Every Dream Finds Its Path to Success
-              </h2>
-              <p
-                data-animate-id="features-subtitle"
-                className={`text-muted-foreground max-w-3xl mx-auto text-sm sm:text-base lg:text-lg animate-on-scroll ${isVisible('features-subtitle') ? 'animate-fade-in-up animation-delay-200' : ''}`}
-              >
-                Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - we provide the expertise, tools, and support to make it happen. Your success story starts here.
-              </p>
-              <Button
-                data-animate-id="features-button"
-                className={`mt-6 text-sm font-medium text-white gradient-bg hover:opacity-90 shadow-lg hover-lift animate-on-scroll ${isVisible('features-button') ? 'animate-bounce-in animation-delay-400' : ''}`}
-                onClick={() => navigate('/about-us')}
-              >
-                Discover Our Story <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </div>
-
-            <div className="flex flex-wrap justify-center text-center gap-4">
-              {services.map((service, index) => (
-                <div
-                  key={index}
-                  className="w-full sm:w-[48%] lg:w-[31%] max-w-[400px] flex-grow"
+          <section className="w-full py-10 sm:py-12 md:py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center space-y-2 mb-8 sm:mb-12">
+                <h2
+                  data-animate-id="features-title"
+                  className={`text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text animate-on-scroll ${isVisible('features-title') ? 'animate-fade-in-down' : ''}`}
                 >
-                  <Card
-                    data-animate-id={`service-card-${index}`}
-                    className={`overflow-hidden border shadow-sm h-full card-hover transition-all duration-500 animate-on-scroll ${isVisible(`service-card-${index}`) ? 'animate-scale-in' : ''
-                      }`}
-                    style={{
-                      animationDelay: isVisible(`service-card-${index}`)
-                        ? `${index * 0.6}s`
-                        : '0s',
-                    }}
-                  >
-                    <div className="aspect-square relative">
-                      <img
-                        src={service.image || "/placeholder.svg"}
-                        alt={service.title}
-                        className="w-full h-full object-container hover-scale"
-                      />
-                    </div>
+                  Where Every Dream Finds Its Path to Success
+                </h2>
+                <p
+                  data-animate-id="features-subtitle"
+                  className={`text-muted-foreground max-w-3xl mx-auto text-sm sm:text-base lg:text-lg animate-on-scroll ${isVisible('features-subtitle') ? 'animate-fade-in-up animation-delay-200' : ''}`}
+                >
+                  Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - we provide the expertise, tools, and support to make it happen. Your success story starts here.
+                </p>
+                <Button
+                  data-animate-id="features-button"
+                  className={`mt-6 text-sm font-medium text-white gradient-bg hover:opacity-90 shadow-lg hover-lift animate-on-scroll ${isVisible('features-button') ? 'animate-bounce-in animation-delay-400' : ''}`}
+                  onClick={() => navigate('/about-us')}
+                >
+                  Discover Our Story <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              </div>
 
-                    <CardContent className="p-3 sm:p-4 space-y-2">
-                      <h3 className="font-bold text-base sm:text-lg mb-2 gradient-text">
-                        {service.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {service.description}
-                      </p>
-                    </CardContent>
-                    <CardFooter />
-                  </Card>
-                </div>
-              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 justify-items-center">
+                {services.map((service, index) => (
+                  <div
+                    key={index}
+                    className="w-full max-w-[400px]"
+                  >
+                    <Card
+                      data-animate-id={`service-card-${index}`}
+                      className={`overflow-hidden border shadow-sm h-full card-hover transition-all duration-500 animate-on-scroll ${isVisible(`service-card-${index}`) ? 'animate-scale-in' : ''
+                        }`}
+                      style={{
+                        animationDelay: isVisible(`service-card-${index}`)
+                          ? `${index * 0.6}s`
+                          : '0s',
+                      }}
+                    >
+                      <div className="aspect-square relative">
+                        <img
+                          src={service.image || "/placeholder.svg"}
+                          alt={service.title}
+                          className="w-full h-full object-cover hover-scale"
+                        />
+                      </div>
+
+                      <CardContent className="p-3 sm:p-4 space-y-2">
+                        <h3 className="font-bold text-base sm:text-lg mb-2 gradient-text">
+                          {service.title}
+                        </h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed">
+                          {service.description}
+                        </p>
+                      </CardContent>
+                      <CardFooter />
+                    </Card>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
-          <section className="py-10 lg:py-16 bg-gradient-to-br from-gray-50 to-white px-4 lg:px-6">
-            <div className="container">
+          <section className="py-10 lg:py-16 bg-gradient-to-br from-gray-50 to-white w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row items-center rounded-xl overflow-hidden relative">
 
                 <div
@@ -428,146 +430,148 @@ export default function ScrollAnimatedHomePage() {
           </section>
 
           {/* Tools Section */}
-          <div className="container mx-auto px-4 lg:px-6 py-10 lg:py-12 space-y-16 lg:space-y-20">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div
-                data-animate-id="tools-content"
-                className={`animate-on-scroll ${isVisible('tools-content') ? 'animate-fade-in-left' : ''}`}
-              >
-                <h1 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
-                  Everything You Need to Succeed, Regardless of Your Field
-                </h1>
-                <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
-                  From cutting-edge technology solutions to expert mentorship, from comprehensive research methodologies to creative design tools - we provide the complete ecosystem for success across every industry and discipline.
-                </p>
-                <p className="text-sm lg:text-base leading-relaxed mb-6">
-                  Our platform adapts to your unique needs, whether you're in technology, healthcare, business, education, or any field where innovation matters. With a focus on quality and collaboration, we ensure that your work is presented at its very best.
-                </p>
+          <div className="w-full py-10 lg:py-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 lg:space-y-20">
+              <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div
+                  data-animate-id="tools-content"
+                  className={`animate-on-scroll ${isVisible('tools-content') ? 'animate-fade-in-left' : ''}`}
+                >
+                  <h1 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
+                    Everything You Need to Succeed, Regardless of Your Field
+                  </h1>
+                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
+                    From cutting-edge technology solutions to expert mentorship, from comprehensive research methodologies to creative design tools - we provide the complete ecosystem for success across every industry and discipline.
+                  </p>
+                  <p className="text-sm lg:text-base leading-relaxed mb-6">
+                    Our platform adapts to your unique needs, whether you're in technology, healthcare, business, education, or any field where innovation matters. With a focus on quality and collaboration, we ensure that your work is presented at its very best.
+                  </p>
 
-                <div className="flex flex-wrap items-center gap-4 lg:gap-6">
-                  <div
-                    data-animate-id="tools-feature-1"
-                    className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-1') ? 'animate-bounce-in animation-delay-200' : ''}`}
-                  >
-                    <Box className="text-blue-600 h-5 w-5" />
-                    <span className="font-medium">Flexible & Adaptive Solutions</span>
+                  <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+                    <div
+                      data-animate-id="tools-feature-1"
+                      className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-1') ? 'animate-bounce-in animation-delay-200' : ''}`}
+                    >
+                      <Box className="text-blue-600 h-5 w-5" />
+                      <span className="font-medium">Flexible & Adaptive Solutions</span>
+                    </div>
+                    <div
+                      data-animate-id="tools-feature-2"
+                      className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-2') ? 'animate-bounce-in animation-delay-400' : ''}`}
+                    >
+                      <Waypoints className="text-blue-600 h-5 w-5" />
+                      <span className="font-medium">Fully Customized Projects</span>
+                    </div>
                   </div>
+                </div>
+
+                <div
+                  data-animate-id="tools-image-container"
+                  className={`relative mt-6 lg:mt-0 animate-on-scroll ${isVisible('tools-image-container') ? 'animate-fade-in-right' : ''}`}
+                >
+                  <img
+                    src="/alltools.jpg"
+                    alt="Professional success tools and resources"
+                    className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
+                  />
+
                   <div
-                    data-animate-id="tools-feature-2"
-                    className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-2') ? 'animate-bounce-in animation-delay-400' : ''}`}
+                    data-animate-id="tools-card"
+                    className={`hidden lg:block absolute -bottom-8 -right-4 w-3/4 animate-on-scroll ${isVisible('tools-card') ? 'animate-scale-in animation-delay-400' : ''}`}
                   >
-                    <Waypoints className="text-blue-600 h-5 w-5" />
-                    <span className="font-medium">Fully Customized Projects</span>
+                    <Card className="rounded-xl border-blue-500 shadow-2xl border-r-4 border-t-4 border-b-2 gradient-bg text-white card-hover">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Info className="h-5 w-5" />
+                          <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
+                        </div>
+                        <p className="text-sm opacity-90">
+                          Tailored support for your unique goals across all industries and disciplines.
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div
+                    data-animate-id="tools-card-mobile"
+                    className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('tools-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
+                  >
+                    <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Info size={18} />
+                          <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
+                        </div>
+                        <p className="text-sm opacity-90">
+                          Tailored support for your unique goals across all industries and disciplines.
+                        </p>
+                      </CardContent>
+                    </Card>
                   </div>
                 </div>
               </div>
 
-              <div
-                data-animate-id="tools-image-container"
-                className={`relative mt-6 lg:mt-0 animate-on-scroll ${isVisible('tools-image-container') ? 'animate-fade-in-right' : ''}`}
-              >
-                <img
-                  src="/alltools.jpg"
-                  alt="Professional success tools and resources"
-                  className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
-                />
-
+              {/* Pricing Section */}
+              <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <div
-                  data-animate-id="tools-card"
-                  className={`hidden lg:block absolute -bottom-8 -right-4 w-3/4 animate-on-scroll ${isVisible('tools-card') ? 'animate-scale-in animation-delay-400' : ''}`}
+                  data-animate-id="pricing-image-container"
+                  className={`relative order-2 lg:order-1 animate-on-scroll ${isVisible('pricing-image-container') ? 'animate-fade-in-left' : ''}`}
                 >
-                  <Card className="rounded-xl border-blue-500 shadow-2xl border-r-4 border-t-4 border-b-2 gradient-bg text-white card-hover">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Info className="h-5 w-5" />
-                        <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
-                      </div>
-                      <p className="text-sm opacity-90">
-                        Tailored support for your unique goals across all industries and disciplines.
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <img
+                    src="/affordable.png"
+                    alt="Affordable premium solutions"
+                    className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
+                  />
+
+                  <div
+                    data-animate-id="pricing-card"
+                    className={`hidden lg:block absolute -top-8 -right-8 w-3/4 animate-on-scroll ${isVisible('pricing-card') ? 'animate-rotate-in animation-delay-400' : ''}`}
+                  >
+                    <Card className="rounded-xl shadow-2xl gradient-bg border-l-4 border-t-4 border-b-2 border-blue-500 text-white card-hover">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Info className="h-5 w-5" />
+                          <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
+                        </div>
+                        <p className="text-sm opacity-90">
+                          Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div
+                    data-animate-id="pricing-card-mobile"
+                    className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('pricing-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
+                  >
+                    <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Info size={18} />
+                          <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
+                        </div>
+                        <p className="text-sm opacity-90">
+                          Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </div>
 
                 <div
-                  data-animate-id="tools-card-mobile"
-                  className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('tools-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
+                  data-animate-id="pricing-content"
+                  className={`order-1 lg:order-2 animate-on-scroll ${isVisible('pricing-content') ? 'animate-fade-in-right' : ''}`}
                 >
-                  <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Info size={18} />
-                        <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
-                      </div>
-                      <p className="text-sm opacity-90">
-                        Tailored support for your unique goals across all industries and disciplines.
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <h2 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
+                    Premium Solutions That Don't Break the Bank
+                  </h2>
+                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
+                    We believe that access to expert guidance and professional-grade solutions shouldn't be limited by budget. Whether you're a student working on your thesis, a startup launching your first product, or a professional advancing your career, our flexible pricing ensures you get the quality you deserve.
+                  </p>
+                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed">
+                    From individual projects to enterprise solutions, we offer transparent pricing with no hidden costs. Let us help you achieve your goals without compromising on quality or your financial peace of mind.
+                  </p>
                 </div>
-              </div>
-            </div>
-
-            {/* Pricing Section */}
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div
-                data-animate-id="pricing-image-container"
-                className={`relative order-2 lg:order-1 animate-on-scroll ${isVisible('pricing-image-container') ? 'animate-fade-in-left' : ''}`}
-              >
-                <img
-                  src="/affordable.png"
-                  alt="Affordable premium solutions"
-                  className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
-                />
-
-                <div
-                  data-animate-id="pricing-card"
-                  className={`hidden lg:block absolute -top-8 -right-8 w-3/4 animate-on-scroll ${isVisible('pricing-card') ? 'animate-rotate-in animation-delay-400' : ''}`}
-                >
-                  <Card className="rounded-xl shadow-2xl gradient-bg border-l-4 border-t-4 border-b-2 border-blue-500 text-white card-hover">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Info className="h-5 w-5" />
-                        <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
-                      </div>
-                      <p className="text-sm opacity-90">
-                        Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-
-                <div
-                  data-animate-id="pricing-card-mobile"
-                  className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('pricing-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
-                >
-                  <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Info size={18} />
-                        <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
-                      </div>
-                      <p className="text-sm opacity-90">
-                        Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-
-              <div
-                data-animate-id="pricing-content"
-                className={`order-1 lg:order-2 animate-on-scroll ${isVisible('pricing-content') ? 'animate-fade-in-right' : ''}`}
-              >
-                <h2 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
-                  Premium Solutions That Don't Break the Bank
-                </h2>
-                <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
-                  We believe that access to expert guidance and professional-grade solutions shouldn't be limited by budget. Whether you're a student working on your thesis, a startup launching your first product, or a professional advancing your career, our flexible pricing ensures you get the quality you deserve.
-                </p>
-                <p className="text-muted-foreground text-sm lg:text-base leading-relaxed">
-                  From individual projects to enterprise solutions, we offer transparent pricing with no hidden costs. Let us help you achieve your goals without compromising on quality or your financial peace of mind.
-                </p>
               </div>
             </div>
           </div>

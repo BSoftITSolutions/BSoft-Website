@@ -165,8 +165,8 @@ function TrustSignals() {
   ];
 
   return (
-    <AnimatedSection className="bg-gradient-to-r from-blue-50 to-indigo-50 py-12" delay={400}>
-      <div className="container mx-auto px-4">
+    <AnimatedSection className="bg-gradient-to-r from-blue-50 to-indigo-50 py-12 w-full" delay={400}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h3 className="text-2xl font-bold text-center mb-8 text-gray-900">Why Choose BSoft?</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {signals.map((signal, index) => (
@@ -247,7 +247,7 @@ export default function ServicesPage() {
       <div className="flex min-h-screen flex-col">
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="relative h-[92vh]">
+          <section className="relative h-[92vh] w-full overflow-hidden">
             <div className="absolute inset-0 bg-cover bg-center z-0">
               <video
                 autoPlay
@@ -264,59 +264,63 @@ export default function ServicesPage() {
 
             <div
               ref={heroRef}
-              className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-24 md:py-32 text-center"
+              className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
             >
-              <h1
-                className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-8 tracking-tight"
-                style={{
-                  opacity: heroInView ? 1 : 0,
-                  transform: heroInView ? 'translateY(0) scale(1)' : 'translateY(-30px) scale(0.9)',
-                  transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s',
-                }}
-              >
-                Solutions for Every <span className="text-[#fff04a]">Dream</span>, <br/>Every Goal, Every Vision
-              </h1>
+              <div className="max-w-4xl w-full">
+                <h1
+                  className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-8 tracking-tight"
+                  style={{
+                    opacity: heroInView ? 1 : 0,
+                    transform: heroInView ? 'translateY(0) scale(1)' : 'translateY(-30px) scale(0.9)',
+                    transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s',
+                  }}
+                >
+                  Solutions for Every <span className="text-[#fff04a]">Dream</span>, <br/>Every Goal, Every Vision
+                </h1>
 
-              <div
-                className="max-w-4xl text-white"
-                style={{
-                  opacity: heroInView ? 1 : 0,
-                  transform: heroInView ? 'translateY(0)' : 'translateY(30px)',
-                  transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s',
-                }}
-              >
-                <p className="text-base sm:text-lg mb-3 sm:mb-4 text-white/90">
-                  Whether you're advancing your education, growing your business, launching your career, or pursuing personal innovation - our comprehensive services ensure your success across every field and industry.
-                </p>
-                <p className="text-base sm:text-lg text-white/90">
-                  <span className="text-[#fff04a] font-semibold">Your vision deserves expert support.</span> Let us turn your aspirations into achievements.
-                </p>
+                <div
+                  className="text-white"
+                  style={{
+                    opacity: heroInView ? 1 : 0,
+                    transform: heroInView ? 'translateY(0)' : 'translateY(30px)',
+                    transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s',
+                  }}
+                >
+                  <p className="text-base sm:text-lg mb-3 sm:mb-4 text-white/90 max-w-3xl mx-auto">
+                    Whether you're advancing your education, growing your business, launching your career, or pursuing personal innovation - our comprehensive services ensure your success across every field and industry.
+                  </p>
+                  <p className="text-base sm:text-lg text-white/90 max-w-3xl mx-auto">
+                    <span className="text-[#fff04a] font-semibold">Your vision deserves expert support.</span> Let us turn your aspirations into achievements.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
           {/* Main Services Section */}
-          <section className="container px-4 sm:px-6 py-16 sm:py-20">
-            <AnimatedSection className="text-center space-y-4 mb-12 sm:mb-16" delay={200}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" style={gradientTextStyle}>
-                Comprehensive Solutions for Every Industry
-              </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6 rounded-full"></div>
-              <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
-                From students to CEOs, from startups to enterprises - we deliver tailored solutions that drive success across every field, industry, and aspiration. <span className="font-semibold text-blue-600">Your success story starts here.</span>
-              </p>
-            </AnimatedSection>
+          <section className="py-16 sm:py-20 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <AnimatedSection className="text-center space-y-4 mb-12 sm:mb-16" delay={200}>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" style={gradientTextStyle}>
+                  Comprehensive Solutions for Every Industry
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6 rounded-full"></div>
+                <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+                  From students to CEOs, from startups to enterprises - we deliver tailored solutions that drive success across every field, industry, and aspiration. <span className="font-semibold text-blue-600">Your success story starts here.</span>
+                </p>
+              </AnimatedSection>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 justify-items-center">
-              {services.map((service, index) => (
-                <ServiceCard key={index} service={service} index={index} />
-              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 justify-items-center">
+                {services.map((service, index) => (
+                  <ServiceCard key={index} service={service} index={index} />
+                ))}
+              </div>
             </div>
           </section>
 
           {/* What We Have For You Section */}
-          <section className="py-16 sm:py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
-            <div className="container px-4 sm:px-6">
+          <section className="py-16 sm:py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <AnimatedSection className="text-center space-y-4 mb-12 sm:mb-16" delay={200}>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" style={gradientTextStyle}>
                   What We Have For You
@@ -339,8 +343,8 @@ export default function ServicesPage() {
           <TrustSignals />
 
           {/* Empower Change Section */}
-          <section className="py-16 sm:py-20 bg-white">
-            <div className="container px-4 sm:px-6">
+          <section className="py-16 sm:py-20 bg-white w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <AnimatedSection
                   className="lg:order-2"

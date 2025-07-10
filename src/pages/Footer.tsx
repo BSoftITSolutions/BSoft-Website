@@ -5,8 +5,8 @@ import { FaWhatsapp, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0F253A] text-white">
-      <div className="container py-8 lg:py-12 px-4 lg:px-6">
+    <footer className="bg-[#0F253A] text-white w-full">
+      <div className="max-w-7xl mx-auto py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
           <div>
             <h3 className="text-lg lg:text-xl font-bold mb-3 lg:mb-4">BSoft IT Solutions</h3>
@@ -40,29 +40,17 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-3 lg:gap-4">
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
                 <X size={16} />
               </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
-                {/* <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
-                </svg> */}
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
                 <FaWhatsapp size={16} />
-
               </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
-                {/* <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c..."></path>
-                </svg> */}
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
                 <FaLinkedinIn size={16} />
-
               </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
-                {/* <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M4.98 3.5c..."></path>
-                </svg> */}
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
                 <FaInstagram size={16} />
-
               </Link>
             </div>
           </div>

@@ -129,56 +129,58 @@ export default function AboutUs(): React.JSX.Element {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[92vh]">
-      <div className="absolute inset-0 bg-cover bg-center z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover object-center"
-        >
-          <source src="/aboutus.mp4" type="video/mp4" />
-        </video>
-      </div>
+      <section className="relative h-[92vh] w-full overflow-hidden">
+        <div className="absolute inset-0 bg-cover bg-center z-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover object-center"
+          >
+            <source src="/aboutus.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div className="absolute inset-0 bg-black opacity-30 z-0" />
 
         <div
           ref={heroRef}
-          className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-20 sm:py-24 md:py-32"
+          className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          <h1
-            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-10 text-center tracking-tight"
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? 'translateY(0)' : 'translateY(-30px)',
-              transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s',
-            }}
-          >
-            The Team That Turns <span className="text-[#fff04a] lg:text-7xl">Dreams</span><br />Into Reality
-          </h1>
+          <div className="max-w-4xl w-full text-center">
+            <h1
+              className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-10 tracking-tight"
+              style={{
+                opacity: heroInView ? 1 : 0,
+                transform: heroInView ? 'translateY(0)' : 'translateY(-30px)',
+                transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s',
+              }}
+            >
+              The Team That Turns <span className="text-[#fff04a] lg:text-7xl">Dreams</span><br />Into Reality
+            </h1>
 
-          <div
-            className="max-w-4xl text-white text-center"
-            style={{
-              opacity: heroInView ? 1 : 0,
-              transform: heroInView ? 'translateY(0)' : 'translateY(30px)',
-              transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s',
-            }}
-          >
-            <p className="mb-4 sm:mb-6 text-base sm:text-lg text-white/90">
-              Founded by innovators, trusted by dreamers worldwide. We understand that every extraordinary achievement starts with a bold vision and the right support team.
-            </p>
-            <p className="text-base sm:text-lg text-white/90">
-              Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - <span className="text-[#fff04a] font-semibold">we're here to make your success inevitable.</span>
-            </p>
+            <div
+              className="text-white"
+              style={{
+                opacity: heroInView ? 1 : 0,
+                transform: heroInView ? 'translateY(0)' : 'translateY(30px)',
+                transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s',
+              }}
+            >
+              <p className="mb-4 sm:mb-6 text-base sm:text-lg text-white/90 max-w-3xl mx-auto">
+                Founded by innovators, trusted by dreamers worldwide. We understand that every extraordinary achievement starts with a bold vision and the right support team.
+              </p>
+              <p className="text-base sm:text-lg text-white/90 max-w-3xl mx-auto">
+                Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - <span className="text-[#fff04a] font-semibold">we're here to make your success inevitable.</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4 max-w-6xl">
+      <section className="py-16 md:py-20 bg-white w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             
             {/* Text Content on LEFT */}
@@ -231,8 +233,8 @@ export default function AboutUs(): React.JSX.Element {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
-        <div className="max-w-6xl mx-auto px-4">
+      <section className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <AnimatedSection delay={200} className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold mb-6" style={gradientTextStyle}>
@@ -321,8 +323,8 @@ export default function AboutUs(): React.JSX.Element {
       </section>
 
       {/* Impact Section */}
-      <section className="py-16 md:py-20 overflow-hidden bg-gradient-to-br from-white to-blue-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <section className="py-16 md:py-20 overflow-hidden bg-gradient-to-br from-white to-blue-50 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             <AnimatedSection className="lg:w-1/2" direction="left" delay={200}>
               <div className="w-full max-w-md mx-auto lg:max-w-none">
