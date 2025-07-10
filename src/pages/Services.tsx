@@ -211,32 +211,32 @@ export default function ServicesPage() {
 
   const features: Feature[] = [
     {
-      title: "Tailored to Your Unique Vision",
+      title: "project Development & Innovation",
       description: "Every individual, every project, every goal is unique. Our customized approach ensures that whether you're a student, professional, entrepreneur, or business leader - you get solutions designed specifically for your success.",
       icon: "/customized-projects-icon.png"
     },
     {
-      title: "Get Your Work Published and Recognized",
+      title: "Paper Publishing & Recognization",
       description: "From academic journals to industry publications, from blog platforms to business magazines - we help you share your expertise with the world and build your professional reputation.",
       icon: "/paper-publishing-icon.png"
     },
     {
-      title: "Expert Guidance, Anytime You Need It",
+      title: "Expert Guidance",
       description: "Success doesn't wait for business hours. Whether you're facing a technical challenge, need research guidance, or require immediate consultation - our experts are available around the clock.",
       icon: "/homework-help-icon.png"
     },
     {
-      title: "Excellence Across Every Field",
+      title: "Technical Assistance",
       description: "Technology, healthcare, business, education, research, creative industries - our multidisciplinary team brings deep expertise across sectors, ensuring you get specialized knowledge for your specific field.",
       icon: "/technical-assistance-icon.png"
     },
     {
-      title: "Accelerate Your Professional Journey",
+      title: "Presentations & Reports",
       description: "Whether you're advancing your career, growing your business, or transitioning to new opportunities - we provide the strategic support and practical tools you need to achieve your professional goals.",
       icon: "/reports-presentations-icon.png"
     },
     {
-      title: "Pioneer the Future in Your Field",
+      title: "Content Writing",
       description: "Stay ahead of the curve with cutting-edge research, innovative methodologies, and forward-thinking strategies that position you as a leader in your industry or academic discipline.",
       icon: "/content-moderation-icon.png"
     }
