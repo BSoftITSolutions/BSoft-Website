@@ -83,7 +83,7 @@
   body {
     @apply font-sans;
     /* @apply bg-background text-foreground; */
-      background-image: radial-gradient(circle at top left, #87CEEB, #B0E0E6, #E0F6FF);
+      /* background-image: radial-gradient(circle at top left, #87CEEB, #B0E0E6, #E0F6FF); */
 
   }
 }

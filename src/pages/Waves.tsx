@@ -1,7 +1,7 @@
 const WavesOverlay = () => {
     return (
-        <div className="relative z-30 flex justify-center -mb-4">
-            <div className=" overflow-hidden w-full">
+        <div className="relative z-30 flex justify-center -mt-8">
+            <div className="overflow-hidden w-full">
                 <svg
                     className="relative block w-full h-24 md:h-24 lg:h-28"
                     xmlns="http://www.w3.org/2000/svg"

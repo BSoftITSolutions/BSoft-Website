@@ -1,14 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import { ArrowRight, Info, Box, Waypoints } from "lucide-react"
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Box, Waypoints, Users, Award, Target, TrendingUp, BarChart3, PieChart } from "lucide-react"
 
 export default function ScrollAnimatedHomePage() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
 
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
@@ -48,48 +45,49 @@ export default function ScrollAnimatedHomePage() {
     {
       title: "Project Development & Innovation",
       description: "Transform any vision into reality - from academic research and business solutions to personal innovations. Our expert team supports dreamers, doers, and visionaries across all fields with 95% success rate.",
-      image: "/heroimage.png",
+      image: "/projectdevelopment.jpeg",
+      icon: <Target className="w-6 h-6 text-white" />
     },
     {
       title: "Research Excellence & Publishing",
       description: "Get published in top-tier journals with our proven methodology. Whether it's academic papers or industry insights, we've achieved 95% publication success rate across all fields.",
-      image: "/research.png",
+      image: "/research.jpg",
+      icon: <Award className="w-6 h-6 text-white" />
     },
     {
       title: "Premium Content Creation",
       description: "Create 100% original, plagiarism-free content that passes all detection tools. From technical documentation to compelling narratives - your integrity is our priority.",
-      image: "/contentimage.jpg",
-    },
-    {
-      title: "Expert Technical Solutions",
-      description: "Solve complex technical challenges in hours, not weeks. 24/7 expert support for software development, data analysis, and cutting-edge technology implementation across all industries.",
-      image: "/technical.png",
+      image: "/content creation.jpg",
+      icon: <TrendingUp className="w-6 h-6 text-white" />
     },
     {
       title: "Professional Presentations & Reports",
       description: "Transform your ideas into presentations that inspire action and reports that drive decisions. From academic defenses to boardroom pitches - make every presentation memorable.",
-      image: "/reports.png",
+      image: "/reports.jpg",
+      icon: <Users className="w-6 h-6 text-white" />
     },
+  ];
+
+  const stats = [
+    { number: "500+", label: "Success Stories", icon: <Users className="w-6 h-6" /> },
+    { number: "98%", label: "Success Rate", icon: <Award className="w-6 h-6" /> },
+    { number: "95%", label: "Publication Rate", icon: <Target className="w-6 h-6" /> },
+    { number: "24/7", label: "Expert Support", icon: <TrendingUp className="w-6 h-6" /> }
   ];
 
   return (
     <>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
         @keyframes fadeInUp {
           from {
             opacity: 0;
             transform: translateY(50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes fadeInDown {
-          from {
-            opacity: 0;
-            transform: translateY(-50px);
           }
           to {
             opacity: 1;
@@ -130,17 +128,6 @@ export default function ScrollAnimatedHomePage() {
           }
         }
 
-        @keyframes slideInFromTop {
-          from {
-            opacity: 0;
-            transform: translateY(-100px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
         @keyframes bounceIn {
           0% {
             opacity: 0;
@@ -170,15 +157,6 @@ export default function ScrollAnimatedHomePage() {
           }
         }
 
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
         @keyframes rotateIn {
           from {
             opacity: 0;
@@ -190,13 +168,27 @@ export default function ScrollAnimatedHomePage() {
           }
         }
 
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+
+        @keyframes floatSlow {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-15px) rotate(3deg);
+          }
+        }
+
         /* Animation Classes */
         .animate-fade-in-up {
           animation: fadeInUp 1s ease-out forwards;
-        }
-
-        .animate-fade-in-down {
-          animation: fadeInDown 1s ease-out forwards;
         }
 
         .animate-fade-in-left {
@@ -209,10 +201,6 @@ export default function ScrollAnimatedHomePage() {
 
         .animate-scale-in {
           animation: scaleIn 0.8s ease-out forwards;
-        }
-
-        .animate-slide-in-top {
-          animation: slideInFromTop 1s ease-out forwards;
         }
 
         .animate-bounce-in {
@@ -228,7 +216,11 @@ export default function ScrollAnimatedHomePage() {
         }
 
         .animate-float {
-          animation: float 3s ease-in-out infinite;
+          animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-slow {
+          animation: floatSlow 8s ease-in-out infinite;
         }
 
         /* Delay Classes */
@@ -236,192 +228,272 @@ export default function ScrollAnimatedHomePage() {
         .animation-delay-400 { animation-delay: 0.4s; }
         .animation-delay-600 { animation-delay: 0.6s; }
         .animation-delay-800 { animation-delay: 0.8s; }
-        .animation-delay-1000 { animation-delay: 1s; }
-        .animation-delay-1200 { animation-delay: 1.2s; }
 
         /* Initially hidden elements */
         .animate-on-scroll {
           opacity: 0;
         }
 
-        /* Hover Effects */
-        .hover-lift {
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .hover-lift:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .hover-scale {
-          transition: transform 0.3s ease;
-        }
-
-        .hover-scale:hover {
-          transform: scale(1.05);
-        }
-
-        .gradient-text {
-          background: linear-gradient(135deg, #0F253A, #2563eb);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+        /* Modern gradient backgrounds */
+        .gradient-hero {
+          background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2f4ff 75%, #cce7ff 100%);
         }
 
         .gradient-bg {
-          background: linear-gradient(135deg, #0F253A, #2563eb);
+          background: linear-gradient(135deg, #f8fafc 0%, #e2f4ff 50%, #cce7ff 100%);
         }
 
-        /* Card Animations */
-        .card-hover {
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          transform-origin: center;
+        .gradient-bg-light {
+          background: linear-gradient(135deg, #f8fafc, #e2f4ff, #cce7ff);
         }
 
-        .card-hover:hover {
-          transform: translateY(-10px) scale(1.02);
-          box-shadow: 0 25px 50px rgba(16, 185, 129, 0.2);
+        /* Glassmorphism effects */
+        .glass-card {
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(20px);
+          border: 0.5px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* Stagger animations for children */
-        .stagger-children > * {
-          animation-delay: calc(var(--stagger-delay, 0) * 0.1s);
+        .glass-card-thin {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(15px);
+          border: 0.1px solid rgba(255, 255, 255, 0.4);
         }
       `}</style>
 
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
-          {/* Hero Section */}
-          <section className="relative h-[92vh] w-full overflow-hidden">
-            <div className="absolute inset-0 bg-cover bg-center z-0"></div>
-            <div className="absolute inset-0 z-0">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-              >
-                <source src="/src/assets/homehero.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div className="absolute inset-0 bg-black opacity-30 z-0"></div>
+          {/* Modern Hero Section */}
+          <section className="relative py-20 w-full gradient-hero min-h-[700px]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+                {/* Left Content */}
+                <div
+                  data-animate-id="hero-content"
+                  className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                >
+                  <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
+                    <span className="text-blue-600 text-sm font-medium">✨ Transform your vision into reality</span>
+                  </div>
+                  
+                  <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+                    <span className="text-slate-800">Transform Your</span><br />
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision Into Reality</span>
+                  </h1>
+                  
+                  <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                    From student projects to business innovations, from research breakthroughs to personal dreams - we turn ideas into success stories. Whether you're a student, professional, entrepreneur, or visionary, we provide the expertise and support to make your goals inevitable.
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-4 pt-4">
+                    <Button 
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                    >
+                      Get Started <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
+                    >
+                      Learn More
+                    </Button>
+                  </div>
+                </div>
 
-            <div className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-4xl w-full space-y-4 sm:space-y-6 text-white text-center">
-                <h1
-                  data-animate-id="hero-title"
-                  className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight animate-on-scroll ${isVisible('hero-title') ? 'animate-fade-in-up' : ''}`}
+                {/* Right Side - Hero with Floating Elements */}
+                <div
+                  data-animate-id="hero-image"
+                  className={`relative animate-on-scroll ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
                 >
-                  Transform Your <span className='text-[#fff04a] lg:text-7xl'> Vision </span><br /> Into Reality
-                </h1>
-                <p
-                  data-animate-id="hero-subtitle"
-                  className={`text-base sm:text-lg text-white/90 px-2 sm:px-0 max-w-3xl mx-auto animate-on-scroll ${isVisible('hero-subtitle') ? 'animate-fade-in-up animation-delay-400' : ''}`}
-                >
-                  From student projects to business innovations, from research breakthroughs to personal dreams - we turn ideas into success stories. Whether you're a student, professional, entrepreneur, or visionary, we provide the expertise and support to make your goals inevitable. Join 500+ individuals who've achieved their dreams with BSoft.
-                </p>
+                  <div className="relative w-full h-[600px] flex items-center justify-center">
+                    {/* Central Hero Image */}
+                    <div className="relative z-10">
+                      <img
+                        src="/herohomebusiness.png"
+                        alt="Professional team collaboration"
+                        className="w-80 h-96 object-cover rounded-3xl shadow-2xl"
+                      />
+                    </div>
+
+                    {/* Floating Dashboard Elements */}
+                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                        <span className="text-sm font-semibold text-slate-700">500+ Success Stories</span>
+                      </div>
+                    </div>
+
+                    <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                      <div className="text-center">
+                        <BarChart3 className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                        <div className="text-2xl font-bold text-slate-800">98%</div>
+                        <div className="text-xs text-slate-600">Success Rate</div>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                      <div className="flex items-center space-x-2">
+                        <Target className="w-5 h-5 text-blue-600" />
+                        <span className="text-sm font-medium text-slate-700">24/7 Expert Support</span>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                      <PieChart className="w-6 h-6 text-blue-600 mb-2" />
+                      <div className="text-lg font-bold text-slate-800">95%</div>
+                      <div className="text-xs text-slate-600">Publication Rate</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Features Section */}
-          <section className="w-full py-10 sm:py-12 md:py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center space-y-2 mb-8 sm:mb-12">
-                <h2
-                  data-animate-id="features-title"
-                  className={`text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text animate-on-scroll ${isVisible('features-title') ? 'animate-fade-in-down' : ''}`}
-                >
-                  Where Every Dream Finds Its Path to Success
+          {/* Stats Section - Modern Design */}
+          <section className="py-20 gradient-bg">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                data-animate-id="stats-title"
+                className={`text-center mb-16 animate-on-scroll ${isVisible('stats-title') ? 'animate-fade-in-up' : ''}`}
+              >
+                <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
+                  <span className="text-blue-600 text-sm font-medium">📊 Discover Our Impact by the Numbers</span>
+                </div>
+                
+                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  Proven <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Results</span>
                 </h2>
-                <p
-                  data-animate-id="features-subtitle"
-                  className={`text-muted-foreground max-w-3xl mx-auto text-sm sm:text-base lg:text-lg animate-on-scroll ${isVisible('features-subtitle') ? 'animate-fade-in-up animation-delay-200' : ''}`}
-                >
-                  Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - we provide the expertise, tools, and support to make it happen. Your success story starts here.
-                </p>
-                <Button
-                  data-animate-id="features-button"
-                  className={`mt-6 text-sm font-medium text-white gradient-bg hover:opacity-90 shadow-lg hover-lift animate-on-scroll ${isVisible('features-button') ? 'animate-bounce-in animation-delay-400' : ''}`}
-                  onClick={() => navigate('/about-us')}
-                >
-                  Discover Our Story <ArrowRight className="ml-1 h-4 w-4" />
-                </Button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 justify-items-center">
-                {services.map((service, index) => (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                {stats.map((stat, index) => (
                   <div
                     key={index}
-                    className="w-full max-w-[400px]"
+                    data-animate-id={`stat-${index}`}
+                    className={`glass-card rounded-2xl p-8 text-center animate-on-scroll hover:transform hover:scale-105 transition-all duration-300 shadow-lg ${isVisible(`stat-${index}`) ? 'animate-scale-in' : ''}`}
+                    style={{ animationDelay: `${index * 0.1}s` }}
                   >
-                    <Card
-                      data-animate-id={`service-card-${index}`}
-                      className={`overflow-hidden border shadow-sm h-full card-hover transition-all duration-500 animate-on-scroll ${isVisible(`service-card-${index}`) ? 'animate-scale-in' : ''
-                        }`}
-                      style={{
-                        animationDelay: isVisible(`service-card-${index}`)
-                          ? `${index * 0.6}s`
-                          : '0s',
-                      }}
-                    >
-                      <div className="aspect-square relative">
-                        <img
-                          src={service.image || "/placeholder.svg"}
-                          alt={service.title}
-                          className="w-full h-full object-cover hover-scale"
-                        />
+                    <div className="bg-gradient-to-r from-blue-500 to-blue-600 w-12 h-12 flex items-center justify-center mx-auto mb-4 rounded-xl shadow-md">
+                      <div className="text-white">
+                        {stat.icon}
                       </div>
-
-                      <CardContent className="p-3 sm:p-4 space-y-2">
-                        <h3 className="font-bold text-base sm:text-lg mb-2 gradient-text">
-                          {service.title}
-                        </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed">
-                          {service.description}
-                        </p>
-                      </CardContent>
-                      <CardFooter />
-                    </Card>
+                    </div>
+                    <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">{stat.number}</div>
+                    <div className="text-slate-600 font-medium">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="py-10 lg:py-16 bg-gradient-to-br from-gray-50 to-white w-full">
+          {/* Services Section - Modern Grid */}
+          <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col lg:flex-row items-center rounded-xl overflow-hidden relative">
-
-                <div
-                  data-animate-id="impact-image"
-                  className={`w-full lg:w-1/2 animate-on-scroll ${isVisible('impact-image') ? 'animate-fade-in-left' : ''}`}
-                >
-                  <img
-                    src="/impact.png"
-                    alt="Success transformation workspace"
-                    className="w-full h-full object-cover object-center hover-scale animate-float"
-                  />
+              <div
+                data-animate-id="services-header"
+                className={`text-center mb-16 animate-on-scroll ${isVisible('services-header') ? 'animate-fade-in-up' : ''}`}
+              >
+                <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
+                  <span className="text-blue-600 text-sm font-medium">🚀 Where Every Dream Finds Its Path to Success</span>
                 </div>
+                
+                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  Comprehensive <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Solutions</span>
+                </h2>
+                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                  Whether you're a student pursuing academic excellence, a professional advancing your career, an entrepreneur building the next big thing, or a researcher changing the world - we provide the expertise, tools, and support to make it happen.
+                </p>
+              </div>
 
-                <div
-                  data-animate-id="impact-content"
-                  className={`p-6 lg:p-8 w-full lg:w-1/2 text-black animate-on-scroll ${isVisible('impact-content') ? 'animate-fade-in-right animation-delay-200' : ''}`}
-                >
-                  <h2 className="text-xl lg:text-2xl xl:text-3xl font-bold mb-3 lg:mb-4">Your Success Story Starts Here</h2>
-                  <p className="mb-4 lg:mb-6 text-sm lg:text-base opacity-90 leading-relaxed">
-                    At BSoft, we believe every individual has the potential to create something extraordinary. Whether you're advancing your education, building your career, launching a business, or pursuing a personal passion - we provide the expertise, resources, and unwavering support you need to turn your vision into a success story that inspires others.
-                  </p>
-                  <div className="flex flex-wrap gap-4 text-sm">
-                    <div className="flex items-center gap-2 text-blue-600">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                      <span className="font-medium">500+ Success Stories</span>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {services.map((service, index) => (
+                  <div
+                    key={index}
+                    data-animate-id={`service-${index}`}
+                    className={`glass-card rounded-2xl overflow-hidden animate-on-scroll hover:transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl ${isVisible(`service-${index}`) ? 'animate-scale-in' : ''}`}
+                    style={{ animationDelay: `${index * 0.15}s` }}
+                  >
+                    <div className="aspect-[4/3] relative overflow-hidden">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                      <div className="absolute bottom-3 left-3 bg-white/20 backdrop-blur-sm p-2 rounded-xl border border-white/30">
+                        {service.icon}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 text-green-600">
-                      <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                      <span className="font-medium">98% Success Rate</span>
+                    <div className="p-6">
+                      <h3 className="text-lg font-bold text-slate-800 mb-3">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Success Story Section - Modern Card */}
+          <section className="py-20 bg-slate-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-3xl p-8 lg:p-12 shadow-lg">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                  <div
+                    data-animate-id="impact-content"
+                    className={`animate-on-scroll ${isVisible('impact-content') ? 'animate-slide-in-up' : ''}`}
+                  >
+                    <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
+                      <span className="text-blue-600 text-sm font-medium">🎯 Your Success Story Starts Here</span>
+                    </div>
+                    
+                    <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-6">
+                      Every Individual Has <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Extraordinary Potential</span>
+                    </h2>
+                    
+                    <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                      At BSoft, we believe every individual has the potential to create something extraordinary. Whether you're advancing your education, building your career, launching a business, or pursuing a personal passion - we provide the expertise, resources, and unwavering support you need to turn your vision into a success story that inspires others.
+                    </p>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="glass-card rounded-xl p-6 text-center shadow-md">
+                        <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">500+</div>
+                        <div className="text-slate-600 text-sm font-medium">Success Stories</div>
+                      </div>
+                      <div className="glass-card rounded-xl p-6 text-center shadow-md">
+                        <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">98%</div>
+                        <div className="text-slate-600 text-sm font-medium">Success Rate</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    data-animate-id="impact-image"
+                    className={`relative animate-on-scroll ${isVisible('impact-image') ? 'animate-bounce-in animation-delay-200' : ''}`}
+                  >
+                    {/* Overlapping Card Layout - 4th Image Style */}
+                    <div className="relative">
+                      {/* Main large card */}
+                      <div className="glass-card-thin rounded-3xl p-1 shadow-lg">
+                        <img
+                          src="/success story.jpg"
+                          alt="Success transformation workspace"
+                          className="w-full h-auto object-cover rounded-2xl"
+                        />
+                      </div>
+
+                      {/* Smaller overlapping card */}
+                      <div className="absolute -bottom-8 -left-8 glass-card-thin rounded-2xl p-1 shadow-lg">
+                        <img
+                          src="/projectdevelopment.jpeg"
+                          alt="Project Development"
+                          className="w-44 h-32 object-cover rounded-xl"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -429,152 +501,134 @@ export default function ScrollAnimatedHomePage() {
             </div>
           </section>
 
-          {/* Tools Section */}
-          <div className="w-full py-10 lg:py-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 lg:space-y-20">
-              <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div
-                  data-animate-id="tools-content"
-                  className={`animate-on-scroll ${isVisible('tools-content') ? 'animate-fade-in-left' : ''}`}
-                >
-                  <h1 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
-                    Everything You Need to Succeed, Regardless of Your Field
-                  </h1>
-                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
-                    From cutting-edge technology solutions to expert mentorship, from comprehensive research methodologies to creative design tools - we provide the complete ecosystem for success across every industry and discipline.
-                  </p>
-                  <p className="text-sm lg:text-base leading-relaxed mb-6">
-                    Our platform adapts to your unique needs, whether you're in technology, healthcare, business, education, or any field where innovation matters. With a focus on quality and collaboration, we ensure that your work is presented at its very best.
-                  </p>
+          {/* Tools Section - Modern Dashboard Style */}
+          <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="glass-card rounded-3xl p-8 lg:p-12 shadow-lg">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                  <div
+                    data-animate-id="tools-image"
+                    className={`relative animate-on-scroll ${isVisible('tools-image') ? 'animate-rotate-in' : ''}`}
+                  >
+                    {/* Overlapping Card Layout - 4th Image Style */}
+                    <div className="relative">
+                      {/* Main large card */}
+                      <div className="glass-card-thin rounded-3xl p-1 shadow-lg">
+                        <img
+                          src="/everything.jpg"
+                          alt="Professional success tools"
+                          className="w-full h-auto object-cover rounded-2xl"
+                        />
+                      </div>
 
-                  <div className="flex flex-wrap items-center gap-4 lg:gap-6">
-                    <div
-                      data-animate-id="tools-feature-1"
-                      className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-1') ? 'animate-bounce-in animation-delay-200' : ''}`}
-                    >
-                      <Box className="text-blue-600 h-5 w-5" />
-                      <span className="font-medium">Flexible & Adaptive Solutions</span>
-                    </div>
-                    <div
-                      data-animate-id="tools-feature-2"
-                      className={`flex items-center gap-2 animate-on-scroll ${isVisible('tools-feature-2') ? 'animate-bounce-in animation-delay-400' : ''}`}
-                    >
-                      <Waypoints className="text-blue-600 h-5 w-5" />
-                      <span className="font-medium">Fully Customized Projects</span>
+                      {/* Smaller overlapping card */}
+                      <div className="absolute -bottom-8 -left-8 glass-card-thin rounded-2xl p-1 shadow-lg">
+                        <img
+                          src="/research.jpg"
+                          alt="Research Excellence"
+                          className="w-40 h-auto oject-cover rounded-xl"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div
-                  data-animate-id="tools-image-container"
-                  className={`relative mt-6 lg:mt-0 animate-on-scroll ${isVisible('tools-image-container') ? 'animate-fade-in-right' : ''}`}
-                >
-                  <img
-                    src="/alltools.jpg"
-                    alt="Professional success tools and resources"
-                    className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
-                  />
 
                   <div
-                    data-animate-id="tools-card"
-                    className={`hidden lg:block absolute -bottom-8 -right-4 w-3/4 animate-on-scroll ${isVisible('tools-card') ? 'animate-scale-in animation-delay-400' : ''}`}
+                    data-animate-id="tools-content"
+                    className={`animate-on-scroll ${isVisible('tools-content') ? 'animate-fade-in-right animation-delay-400' : ''}`}
                   >
-                    <Card className="rounded-xl border-blue-500 shadow-2xl border-r-4 border-t-4 border-b-2 gradient-bg text-white card-hover">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Info className="h-5 w-5" />
-                          <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
+                    <div className="inline-flex items-center px-4 py-2 bg-green-50 rounded-full border border-green-100 mb-6">
+                      <span className="text-green-600 text-sm font-medium">🛠️ Everything You Need to Succeed</span>
+                    </div>
+                    
+                    <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-6">
+                      Complete <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Success Ecosystem</span>
+                    </h2>
+                    
+                    <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                      From cutting-edge technology solutions to expert mentorship, from comprehensive research methodologies to creative design tools - we provide the complete ecosystem for success across every industry and discipline.
+                    </p>
+                    
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
+                        <div className="bg-blue-600 p-3 rounded-xl">
+                          <Box className="w-6 h-6 text-white" />
                         </div>
-                        <p className="text-sm opacity-90">
-                          Tailored support for your unique goals across all industries and disciplines.
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  <div
-                    data-animate-id="tools-card-mobile"
-                    className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('tools-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
-                  >
-                    <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Info size={18} />
-                          <h3 className="text-lg font-semibold">Your Vision, Our Expertise</h3>
+                        <span className="font-semibold text-slate-800 text-lg">Flexible & Adaptive Solutions</span>
+                      </div>
+                      <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
+                        <div className="bg-blue-600 p-3 rounded-xl">
+                          <Waypoints className="w-6 h-6 text-white" />
                         </div>
-                        <p className="text-sm opacity-90">
-                          Tailored support for your unique goals across all industries and disciplines.
-                        </p>
-                      </CardContent>
-                    </Card>
+                        <span className="font-semibold text-slate-800 text-lg">Fully Customized Projects</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Pricing Section */}
-              <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div
-                  data-animate-id="pricing-image-container"
-                  className={`relative order-2 lg:order-1 animate-on-scroll ${isVisible('pricing-image-container') ? 'animate-fade-in-left' : ''}`}
-                >
-                  <img
-                    src="/affordable.png"
-                    alt="Affordable premium solutions"
-                    className="rounded-2xl shadow-2xl w-full h-auto object-cover hover-lift"
-                  />
-
-                  <div
-                    data-animate-id="pricing-card"
-                    className={`hidden lg:block absolute -top-8 -right-8 w-3/4 animate-on-scroll ${isVisible('pricing-card') ? 'animate-rotate-in animation-delay-400' : ''}`}
-                  >
-                    <Card className="rounded-xl shadow-2xl gradient-bg border-l-4 border-t-4 border-b-2 border-blue-500 text-white card-hover">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Info className="h-5 w-5" />
-                          <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
-                        </div>
-                        <p className="text-sm opacity-90">
-                          Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  <div
-                    data-animate-id="pricing-card-mobile"
-                    className={`lg:hidden mt-6 w-full animate-on-scroll ${isVisible('pricing-card-mobile') ? 'animate-scale-in animation-delay-400' : ''}`}
-                  >
-                    <Card className="rounded-xl border-2 border-blue-500 shadow-xl gradient-bg text-white">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Info size={18} />
-                          <h3 className="text-lg font-semibold">Premium Solutions, Accessible Pricing</h3>
-                        </div>
-                        <p className="text-sm opacity-90">
-                          Enterprise-grade quality at prices that work for students, professionals, and businesses alike.
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </div>
-
-                <div
-                  data-animate-id="pricing-content"
-                  className={`order-1 lg:order-2 animate-on-scroll ${isVisible('pricing-content') ? 'animate-fade-in-right' : ''}`}
-                >
-                  <h2 className="text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight gradient-text mb-4">
-                    Premium Solutions That Don't Break the Bank
-                  </h2>
-                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-4">
-                    We believe that access to expert guidance and professional-grade solutions shouldn't be limited by budget. Whether you're a student working on your thesis, a startup launching your first product, or a professional advancing your career, our flexible pricing ensures you get the quality you deserve.
-                  </p>
-                  <p className="text-muted-foreground text-sm lg:text-base leading-relaxed">
-                    From individual projects to enterprise solutions, we offer transparent pricing with no hidden costs. Let us help you achieve your goals without compromising on quality or your financial peace of mind.
-                  </p>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
+
+          {/* Premium Solutions Section - Dark Card */}
+          <section className="py-20 bg-slate-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-slate-800 rounded-3xl p-8 lg:p-12 shadow-lg">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                  <div
+                    data-animate-id="pricing-content"
+                    className={`animate-on-scroll ${isVisible('pricing-content') ? 'animate-fade-in-left' : ''}`}
+                  >
+                    <div className="inline-flex items-center px-4 py-2 bg-white/10 rounded-full border border-white/20 mb-6">
+                      <span className="text-blue-300 text-sm font-medium">💎 Premium Solutions That Don't Break the Bank</span>
+                    </div>
+                    
+                    <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+                      Quality Without <span className="bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">Compromise</span>
+                    </h2>
+                    
+                    <p className="text-lg text-slate-300 mb-6 leading-relaxed">
+                      We believe that access to expert guidance and professional-grade solutions shouldn't be limited by budget. Whether you're a student working on your thesis, a startup launching your first product, or a professional advancing your career, our flexible pricing ensures you get the quality you deserve.
+                    </p>
+                    
+                    <p className="text-slate-400 mb-8">
+                      From individual projects to enterprise solutions, we offer transparent pricing with no hidden costs. Let us help you achieve your goals without compromising on quality or your financial peace of mind.
+                    </p>
+
+                    <Button 
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                    >
+                      Explore Pricing
+                    </Button>
+                  </div>
+
+                  <div
+                    data-animate-id="pricing-image"
+                    className={`relative animate-on-scroll ${isVisible('pricing-image') ? 'animate-scale-in animation-delay-600' : ''}`}
+                  >
+                    {/* Overlapping Card Layout - 4th Image Style */}
+                    <div className="relative">
+                      {/* Main large card */}
+                      <div className="glass-card-thin rounded-3xl p-1 shadow-lg object-cover">
+                        <img
+                          src="/premium solutions.jpg"
+                          alt="Affordable premium solutions"
+                          className="w-full h-auto object-cover rounded-2xl"
+                        />
+                      </div>
+
+                      {/* Smaller overlapping card */}
+                      <div className="absolute -bottom-8 -left-8 glass-card-thin rounded-2xl p-1 shadow-lg">
+                        <img
+                          src="/content creation.jpg"
+                          alt="Content Creation"
+                          className="w-40 h-auto object-cover rounded-xl"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </>
