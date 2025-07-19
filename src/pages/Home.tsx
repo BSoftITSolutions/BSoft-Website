@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { ArrowRight, Box, Waypoints, Users, Award, Target, TrendingUp, BarChart3, PieChart } from "lucide-react"
 
 export default function ScrollAnimatedHomePage() {
@@ -631,6 +632,8 @@ export default function ScrollAnimatedHomePage() {
           </section>
         </main>
       </div>
+       {/* WhatsApp Chat Component */}
+            <WhatsAppChat />
     </>
   )
 }

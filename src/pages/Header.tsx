@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
-
 const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -33,22 +32,19 @@ const Header = () => {
     setMobileMenuOpen(false);
   };
 
-  // Navigation items
+  // Navigation items (excluding contact as it's now a button)
   const navItems = [
-    // { name: "Home", path: "/" },
     { name: "About Us", path: "/about-us" },
     { name: "Services", path: "/services" },
     { name: "Projects", path: "/projects" },
-
-    { name: "Contact", path: "/contact" },
   ];
 
   return (
     <>
-      <header className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
-        <div className="max-w-7xl flex p-3 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="w-full bg-gray-50">
+        <div className="max-w-7xl mx-auto flex py-4 items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center">
             <Link to="/">
               <img
                 src="/bsoft.png"
@@ -56,22 +52,34 @@ const Header = () => {
                 className="w-16 h-auto sm:w-20 md:w-20"
               />
             </Link>
-            <span className="text-base sm:text-lg font-bold text-blue-500">BSoft IT Solutions</span>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex  items-center gap-4 lg:gap-6">
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-8 absolute left-1/2 transform -translate-x-1/2">
             {navItems.map(({ name, path }) => (
               <Button
                 key={path}
                 onClick={() => handleNavigation(path)}
-                className={`text-sm font-medium hover:bg-transparent bg-transparent shadow-none border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 hover:outline-none ${location.pathname === path ? "text-blue-600 font-bold hover:outline-none " : "text-muted-foreground  hover:text-blue-500 hover:outline-none"
-                  }`}
+                className={`text-sm font-medium hover:bg-transparent bg-transparent shadow-none border-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 hover:outline-none ${
+                  location.pathname === path 
+                    ? "text-blue-600 font-bold hover:outline-none" 
+                    : "text-gray-700 hover:text-blue-500 hover:outline-none"
+                }`}
               >
                 {name}
               </Button>
             ))}
           </nav>
+
+          {/* Contact Us Button - Desktop */}
+          <div className="hidden md:block">
+            <Button
+              onClick={() => handleNavigation("/contact")}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium text-sm transition-colors duration-200"
+            >
+              Contact Us
+            </Button>
+          </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
@@ -86,18 +94,28 @@ const Header = () => {
 
         {/* Mobile Navigation Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-t">
+          <div className="md:hidden bg-gray-50">
             <div className="py-2 px-4 flex flex-col">
               {navItems.map(({ name, path }) => (
                 <Button
                   key={path}
                   onClick={() => handleNavigation(path)}
-                  className={`justify-start text-sm font-medium py-3 hover:bg-blue-50 bg-transparent focus:outline-none shadow-none ${location.pathname === path ? "text-blue-600 font-bold hover:outline-none" : "text-muted-foreground"
-                    }`}
+                  className={`justify-start text-sm font-medium py-3 hover:bg-gray-100 bg-transparent focus:outline-none shadow-none ${
+                    location.pathname === path 
+                      ? "text-blue-600 font-bold hover:outline-none" 
+                      : "text-muted-foreground"
+                  }`}
                 >
                   {name}
                 </Button>
               ))}
+              {/* Contact Us button in mobile menu */}
+              <Button
+                onClick={() => handleNavigation("/contact")}
+                className="justify-start mt-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium text-sm"
+              >
+                Contact Us
+              </Button>
             </div>
           </div>
         )}

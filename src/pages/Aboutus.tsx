@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { ArrowRight, Target, TrendingUp, Box, Waypoints, BarChart3, PieChart, LineChart } from "lucide-react"
 
 export default function AboutUs() {
@@ -362,7 +363,7 @@ export default function AboutUs() {
                     {/* Main Feature Card */}
                     <div className="glass-card rounded-3xl p-8 shadow-2xl">
                       <img
-                        src="/about1.png"
+                        src="/abouthero.png"
                         alt="BSoft Success Team"
                         className="w-full h-64 object-cover rounded-2xl mb-6"
                       />
@@ -735,6 +736,8 @@ export default function AboutUs() {
           </section>
         </main>
       </div>
+       {/* WhatsApp Chat Component */}
+            <WhatsAppChat />
     </>
   )
 }

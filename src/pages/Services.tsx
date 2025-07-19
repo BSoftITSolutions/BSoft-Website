@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Globe, Rocket, Star } from "lucide-react"
 
 export default function ServicesPage() {
@@ -720,6 +721,8 @@ export default function ServicesPage() {
             </div>
           </section>
         </main>
+         {/* WhatsApp Chat Component */}
+            <WhatsAppChat />
       </div>
     </>
   )
