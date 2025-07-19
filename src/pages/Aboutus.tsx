@@ -1,7 +1,16 @@
-import { useEffect, useState, useRef } from 'react';
-import { Button } from "@/components/ui/button"
+import { useEffect, useState, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
-import { ArrowRight, Target, TrendingUp, Box, Waypoints, BarChart3, PieChart, LineChart } from "lucide-react"
+import {
+  ArrowRight,
+  Target,
+  // TrendingUp,
+  Box,
+  Waypoints,
+  BarChart3,
+  PieChart,
+  // LineChart,
+} from "lucide-react";
 
 export default function AboutUs() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
@@ -22,12 +31,12 @@ export default function AboutUs() {
       },
       {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
+        rootMargin: "0px 0px -50px 0px",
       }
     );
 
-    const elementsToObserve = document.querySelectorAll('[data-animate-id]');
-    elementsToObserve.forEach(el => {
+    const elementsToObserve = document.querySelectorAll("[data-animate-id]");
+    elementsToObserve.forEach((el) => {
       if (observerRef.current) {
         observerRef.current.observe(el);
       }
@@ -244,29 +253,36 @@ export default function AboutUs() {
                 {/* Left Content */}
                 <div
                   data-animate-id="hero-content"
-                  className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                  className={`space-y-8 animate-on-scroll ${
+                    isVisible("hero-content") ? "animate-fade-in-left" : ""
+                  }`}
                 >
                   <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
-                    <span className="text-blue-600 text-sm font-medium">✨ Founded by innovators</span>
+                    <span className="text-blue-600 text-sm font-medium">
+                      ✨ Founded by innovators
+                    </span>
                   </div>
-                  
+
                   <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                    <span className="text-slate-800">The Team That Turns</span><br />
-                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Dreams Into Reality</span>
+                    <span className="text-slate-800">The Team That Turns</span>
+                    <br />
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      Dreams Into Reality
+                    </span>
                   </h1>
-                  
+
                   <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
-                    Founded by innovators, trusted by dreamers worldwide. We understand that every extraordinary achievement starts with a bold vision and the right support team.
+                    Founded by innovators, trusted by dreamers worldwide. We
+                    understand that every extraordinary achievement starts with
+                    a bold vision and the right support team.
                   </p>
-                  
+
                   <div className="flex flex-wrap gap-4 pt-4">
-                    <Button 
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
-                    >
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
                       Our Services <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
-                    <Button 
-                      variant="outline" 
+                    <Button
+                      variant="outline"
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
                     >
                       Contact Us
@@ -277,7 +293,11 @@ export default function AboutUs() {
                 {/* Right Side - Hero with Floating Elements */}
                 <div
                   data-animate-id="hero-image"
-                  className={`relative animate-on-scroll ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
+                  className={`relative animate-on-scroll ${
+                    isVisible("hero-image")
+                      ? "animate-fade-in-right animation-delay-200"
+                      : ""
+                  }`}
                 >
                   <div className="relative w-full h-[600px] flex items-center justify-center">
                     {/* Central Hero Image */}
@@ -293,29 +313,41 @@ export default function AboutUs() {
                     <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                        <span className="text-sm font-semibold text-slate-700">500+ Success Stories</span>
+                        <span className="text-sm font-semibold text-slate-700">
+                          500+ Success Stories
+                        </span>
                       </div>
                     </div>
 
                     <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
                       <div className="text-center">
                         <BarChart3 className="w-8 h-8 text-blue-600 mx-auto mb-2" />
-                        <div className="text-2xl font-bold text-slate-800">98%</div>
-                        <div className="text-xs text-slate-600">Success Rate</div>
+                        <div className="text-2xl font-bold text-slate-800">
+                          98%
+                        </div>
+                        <div className="text-xs text-slate-600">
+                          Success Rate
+                        </div>
                       </div>
                     </div>
 
                     <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-2">
                         <Target className="w-5 h-5 text-blue-600" />
-                        <span className="text-sm font-medium text-slate-700">24/7 Expert Support</span>
+                        <span className="text-sm font-medium text-slate-700">
+                          24/7 Expert Support
+                        </span>
                       </div>
                     </div>
 
                     <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
                       <PieChart className="w-6 h-6 text-blue-600 mb-2" />
-                      <div className="text-lg font-bold text-slate-800">2,648</div>
-                      <div className="text-xs text-slate-600">Dream Achievers</div>
+                      <div className="text-lg font-bold text-slate-800">
+                        2,648
+                      </div>
+                      <div className="text-xs text-slate-600">
+                        Dream Achievers
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -329,34 +361,51 @@ export default function AboutUs() {
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
                   data-animate-id="about-content"
-                  className={`animate-on-scroll ${isVisible('about-content') ? 'animate-slide-in-up' : ''}`}
+                  className={`animate-on-scroll ${
+                    isVisible("about-content") ? "animate-slide-in-up" : ""
+                  }`}
                 >
                   <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
-                    <span className="text-blue-600 text-sm font-medium">🎯 More Than Service Providers</span>
+                    <span className="text-blue-600 text-sm font-medium">
+                      🎯 More Than Service Providers
+                    </span>
                   </div>
-                  
+
                   <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
-                    We're Your <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Success Partners</span>
+                    We're Your{" "}
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      Success Partners
+                    </span>
                   </h2>
-                  
+
                   <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                    What began as passionate problem-solvers helping peers has evolved into a comprehensive success ecosystem. We've empowered students, entrepreneurs, professionals, and businesses to achieve extraordinary results.
+                    What began as passionate problem-solvers helping peers has
+                    evolved into a comprehensive success ecosystem. We've
+                    empowered students, entrepreneurs, professionals, and
+                    businesses to achieve extraordinary results.
                   </p>
-                  
+
                   <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                    Our mission: democratize success by making expert guidance and professional support accessible to anyone with a dream. Every project becomes a catalyst for greater achievements.
+                    Our mission: democratize success by making expert guidance
+                    and professional support accessible to anyone with a dream.
+                    Every project becomes a catalyst for greater achievements.
                   </p>
-                  
+
                   <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 border-l-4 border-blue-500">
                     <p className="text-blue-800 font-semibold text-lg">
-                      We don't just deliver work - we deliver confidence, knowledge, and the momentum you need to reach new heights.
+                      We don't just deliver work - we deliver confidence,
+                      knowledge, and the momentum you need to reach new heights.
                     </p>
                   </div>
                 </div>
 
                 <div
                   data-animate-id="about-image"
-                  className={`relative animate-on-scroll ${isVisible('about-image') ? 'animate-bounce-in animation-delay-200' : ''}`}
+                  className={`relative animate-on-scroll ${
+                    isVisible("about-image")
+                      ? "animate-bounce-in animation-delay-200"
+                      : ""
+                  }`}
                 >
                   {/* Modern Card Layout */}
                   <div className="relative">
@@ -367,8 +416,13 @@ export default function AboutUs() {
                         alt="BSoft Success Team"
                         className="w-full h-64 object-cover rounded-2xl mb-6"
                       />
-                      <h3 className="text-xl font-bold text-slate-800 mb-3">Innovation Without Boundaries</h3>
-                      <p className="text-slate-600 leading-relaxed">Creating environments where expertise flourishes and dreams become reality.</p>
+                      <h3 className="text-xl font-bold text-slate-800 mb-3">
+                        Innovation Without Boundaries
+                      </h3>
+                      <p className="text-slate-600 leading-relaxed">
+                        Creating environments where expertise flourishes and
+                        dreams become reality.
+                      </p>
                     </div>
 
                     {/* Floating Success Card */}
@@ -379,8 +433,12 @@ export default function AboutUs() {
                         className="w-32 h-24 object-cover rounded-xl mb-4"
                       />
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-slate-800">500+</div>
-                        <div className="text-sm text-slate-600">Success Stories</div>
+                        <div className="text-2xl font-bold text-slate-800">
+                          500+
+                        </div>
+                        <div className="text-sm text-slate-600">
+                          Success Stories
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -395,70 +453,92 @@ export default function AboutUs() {
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
                   data-animate-id="impact-image"
-                  className={`relative animate-on-scroll ${isVisible('impact-image') ? 'animate-rotate-in' : ''}`}
+                  className={`relative animate-on-scroll ${
+                    isVisible("impact-image") ? "animate-rotate-in" : ""
+                  }`}
                 >
                   {/* Dashboard-style Layout */}
                   <div className="relative">
-                    <div className="glass-card rounded-3xl p-8 shadow-2xl">
+                    <div className="glass-card rounded-3xl p-1 shadow-2xl">
                       <div className="grid grid-cols-2 gap-6">
                         <div className="col-span-2">
                           <img
                             src="/aboutloop.jpg"
                             alt="Innovation Loop"
-                            className="w-full h-48 object-cover rounded-2xl"
+                            className="w-full h-fit object-cover rounded-2xl"
                           />
                         </div>
-                        <div className="bg-blue-50 rounded-xl p-4 text-center">
+                        {/* <div className="bg-blue-50 rounded-xl p-4 text-center">
                           <LineChart className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                           <div className="text-lg font-bold text-slate-800">Growth</div>
                         </div>
                         <div className="bg-green-50 rounded-xl p-4 text-center">
                           <TrendingUp className="w-8 h-8 text-green-600 mx-auto mb-2" />
                           <div className="text-lg font-bold text-slate-800">Results</div>
-                        </div>
+                        </div> */}
                       </div>
                     </div>
 
                     {/* Floating Analytics Card */}
-                    <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 shadow-xl animate-float-slow">
+                    <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl px-1 pt-1 shadow-xl animate-float-slow">
                       <img
                         src="/everything.jpg"
                         alt="Professional Tools"
                         className="w-24 h-16 object-cover rounded-lg mb-2"
                       />
-                      <div className="text-sm font-semibold text-slate-700">All-in-One Solution</div>
+                      {/* <div className="text-sm font-semibold text-slate-700">
+                        All-in-One Solution
+                      </div> */}
                     </div>
                   </div>
                 </div>
 
                 <div
                   data-animate-id="impact-content"
-                  className={`animate-on-scroll ${isVisible('impact-content') ? 'animate-fade-in-right animation-delay-400' : ''}`}
+                  className={`animate-on-scroll ${
+                    isVisible("impact-content")
+                      ? "animate-fade-in-right animation-delay-400"
+                      : ""
+                  }`}
                 >
                   <div className="inline-flex items-center px-4 py-2 bg-green-50 rounded-full border border-green-100 mb-6">
-                    <span className="text-green-600 text-sm font-medium">🚀 Where Every Vision Finds Its Voice</span>
+                    <span className="text-green-600 text-sm font-medium">
+                      🚀 Where Every Vision Finds Its Voice
+                    </span>
                   </div>
-                  
+
                   <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
-                    Innovation Knows <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">No Boundaries</span>
+                    Innovation Knows{" "}
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      No Boundaries
+                    </span>
                   </h2>
-                  
+
                   <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                    At BSoft, we believe that innovation knows no boundaries. Whether you're a student pushing academic frontiers, a professional advancing your field, an entrepreneur disrupting industries, or an individual pursuing a personal passion - we create the environment where your expertise flourishes.
+                    At BSoft, we believe that innovation knows no boundaries.
+                    Whether you're a student pushing academic frontiers, a
+                    professional advancing your field, an entrepreneur
+                    disrupting industries, or an individual pursuing a personal
+                    passion - we create the environment where your expertise
+                    flourishes.
                   </p>
-                  
+
                   <div className="space-y-4">
                     <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
                       <div className="bg-blue-600 p-3 rounded-xl">
                         <Box className="w-6 h-6 text-white" />
                       </div>
-                      <span className="font-semibold text-slate-800 text-lg">Innovation Without Boundaries</span>
+                      <span className="font-semibold text-slate-800 text-lg">
+                        Innovation Without Boundaries
+                      </span>
                     </div>
                     <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
                       <div className="bg-blue-600 p-3 rounded-xl">
                         <Waypoints className="w-6 h-6 text-white" />
                       </div>
-                      <span className="font-semibold text-slate-800 text-lg">Your Success is Our Mission</span>
+                      <span className="font-semibold text-slate-800 text-lg">
+                        Your Success is Our Mission
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -471,17 +551,26 @@ export default function AboutUs() {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="team-header"
-                className={`text-center mb-16 animate-on-scroll ${isVisible('team-header') ? 'animate-fade-in-up' : ''}`}
+                className={`text-center mb-16 animate-on-scroll ${
+                  isVisible("team-header") ? "animate-fade-in-up" : ""
+                }`}
               >
                 <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
-                  <span className="text-blue-600 text-sm font-medium">👥 Meet Our Leadership Team</span>
+                  <span className="text-blue-600 text-sm font-medium">
+                    👥 Meet Our Leadership Team
+                  </span>
                 </div>
-                
+
                 <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
-                  Visionary <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Leaders</span>
+                  Visionary{" "}
+                  <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                    Leaders
+                  </span>
                 </h2>
                 <p className="text-xl text-slate-600 max-w-4xl mx-auto">
-                  Visionary leaders who've built BSoft from the ground up. Our founders bring decades of industry experience and a passion for transforming dreams into reality.
+                  Visionary leaders who've built BSoft from the ground up. Our
+                  founders bring decades of industry experience and a passion
+                  for transforming dreams into reality.
                 </p>
               </div>
 
@@ -489,8 +578,10 @@ export default function AboutUs() {
                 {/* Founder */}
                 <div
                   data-animate-id="team-1"
-                  className={`text-center animate-on-scroll ${isVisible('team-1') ? 'animate-scale-in' : ''}`}
-                  style={{ animationDelay: '0.2s' }}
+                  className={`text-center animate-on-scroll ${
+                    isVisible("team-1") ? "animate-scale-in" : ""
+                  }`}
+                  style={{ animationDelay: "0.2s" }}
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
@@ -500,22 +591,31 @@ export default function AboutUs() {
                           alt="Company Founder"
                           className="w-full h-full object-cover object-center"
                           onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+                            e.currentTarget.style.display = "none";
+                            const fallback = e.currentTarget
+                              .nextElementSibling as HTMLElement;
                             if (fallback) {
-                              fallback.style.display = 'flex';
+                              fallback.style.display = "flex";
                             }
                           }}
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-blue-500">
-                          <span className="text-2xl font-bold text-white">SF</span>
+                          <span className="text-2xl font-bold text-white">
+                            SF
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-2">Saskia Founder</h3>
-                    <p className="text-slate-600 font-medium text-sm mb-4">Founder</p>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">
+                      Saskia Founder
+                    </h3>
+                    <p className="text-slate-600 font-medium text-sm mb-4">
+                      Founder
+                    </p>
                     <div className="bg-blue-50 rounded-xl p-3">
-                      <p className="text-blue-700 text-sm">Serial entrepreneur with 15+ years in tech innovation.</p>
+                      <p className="text-blue-700 text-sm">
+                        Serial entrepreneur with 15+ years in tech innovation.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -523,8 +623,10 @@ export default function AboutUs() {
                 {/* CEO */}
                 <div
                   data-animate-id="team-2"
-                  className={`text-center animate-on-scroll ${isVisible('team-2') ? 'animate-scale-in' : ''}`}
-                  style={{ animationDelay: '0.4s' }}
+                  className={`text-center animate-on-scroll ${
+                    isVisible("team-2") ? "animate-scale-in" : ""
+                  }`}
+                  style={{ animationDelay: "0.4s" }}
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
@@ -534,22 +636,31 @@ export default function AboutUs() {
                           alt="Company CEO"
                           className="w-full h-full object-cover object-center"
                           onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+                            e.currentTarget.style.display = "none";
+                            const fallback = e.currentTarget
+                              .nextElementSibling as HTMLElement;
                             if (fallback) {
-                              fallback.style.display = 'flex';
+                              fallback.style.display = "flex";
                             }
                           }}
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-green-500">
-                          <span className="text-2xl font-bold text-white">SW</span>
+                          <span className="text-2xl font-bold text-white">
+                            SW
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-2">Shayne Wallace</h3>
-                    <p className="text-slate-600 font-medium text-sm mb-4">CEO</p>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">
+                      Shayne Wallace
+                    </h3>
+                    <p className="text-slate-600 font-medium text-sm mb-4">
+                      CEO
+                    </p>
                     <div className="bg-green-50 rounded-xl p-3">
-                      <p className="text-green-700 text-sm">Strategic leader driving company growth and innovation.</p>
+                      <p className="text-green-700 text-sm">
+                        Strategic leader driving company growth and innovation.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -557,8 +668,10 @@ export default function AboutUs() {
                 {/* CTO */}
                 <div
                   data-animate-id="team-3"
-                  className={`text-center animate-on-scroll ${isVisible('team-3') ? 'animate-scale-in' : ''}`}
-                  style={{ animationDelay: '0.6s' }}
+                  className={`text-center animate-on-scroll ${
+                    isVisible("team-3") ? "animate-scale-in" : ""
+                  }`}
+                  style={{ animationDelay: "0.6s" }}
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
@@ -568,22 +681,31 @@ export default function AboutUs() {
                           alt="Company CTO"
                           className="w-full h-full object-cover object-center"
                           onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+                            e.currentTarget.style.display = "none";
+                            const fallback = e.currentTarget
+                              .nextElementSibling as HTMLElement;
                             if (fallback) {
-                              fallback.style.display = 'flex';
+                              fallback.style.display = "flex";
                             }
                           }}
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-purple-500">
-                          <span className="text-2xl font-bold text-white">NA</span>
+                          <span className="text-2xl font-bold text-white">
+                            NA
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-2">Niko Anderson</h3>
-                    <p className="text-slate-600 font-medium text-sm mb-4">CTO</p>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">
+                      Niko Anderson
+                    </h3>
+                    <p className="text-slate-600 font-medium text-sm mb-4">
+                      CTO
+                    </p>
                     <div className="bg-purple-50 rounded-xl p-3">
-                      <p className="text-purple-700 text-sm">Tech visionary leading cutting-edge solutions.</p>
+                      <p className="text-purple-700 text-sm">
+                        Tech visionary leading cutting-edge solutions.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -592,14 +714,21 @@ export default function AboutUs() {
               {/* Team CTA */}
               <div
                 data-animate-id="team-cta"
-                className={`text-center mt-16 animate-on-scroll ${isVisible('team-cta') ? 'animate-fade-in-up animation-delay-800' : ''}`}
+                className={`text-center mt-16 animate-on-scroll ${
+                  isVisible("team-cta")
+                    ? "animate-fade-in-up animation-delay-800"
+                    : ""
+                }`}
               >
                 <div className="glass-card rounded-3xl p-12 shadow-2xl max-w-3xl mx-auto">
-                  <h3 className="text-3xl font-bold text-slate-800 mb-4">Ready to Work with Us?</h3>
-                  <p className="text-lg text-slate-600 mb-8">Join hundreds of successful individuals who've transformed their visions into reality with our expert guidance.</p>
-                  <Button 
-                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
-                  >
+                  <h3 className="text-3xl font-bold text-slate-800 mb-4">
+                    Ready to Work with Us?
+                  </h3>
+                  <p className="text-lg text-slate-600 mb-8">
+                    Join hundreds of successful individuals who've transformed
+                    their visions into reality with our expert guidance.
+                  </p>
+                  <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
                     Start Your Success Story
                   </Button>
                 </div>
@@ -612,17 +741,26 @@ export default function AboutUs() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="testimonials-header"
-                className={`text-center mb-16 animate-on-scroll ${isVisible('testimonials-header') ? 'animate-fade-in-up' : ''}`}
+                className={`text-center mb-16 animate-on-scroll ${
+                  isVisible("testimonials-header") ? "animate-fade-in-up" : ""
+                }`}
               >
                 <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
-                  <span className="text-blue-600 text-sm font-medium">⭐ Success Stories</span>
+                  <span className="text-blue-600 text-sm font-medium">
+                    ⭐ Success Stories
+                  </span>
                 </div>
-                
+
                 <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
-                  Stories That <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Inspire Greatness</span>
+                  Stories That{" "}
+                  <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                    Inspire Greatness
+                  </span>
                 </h2>
                 <p className="text-xl text-slate-600 max-w-4xl mx-auto">
-                  From students to executives, from researchers to entrepreneurs - discover how BSoft has transformed lives, careers, and entire industries.
+                  From students to executives, from researchers to entrepreneurs
+                  - discover how BSoft has transformed lives, careers, and
+                  entire industries.
                 </p>
               </div>
 
@@ -632,54 +770,66 @@ export default function AboutUs() {
                   {
                     name: "Narendra",
                     role: "Research Scholar → Industry Leader",
-                    content: "BSoft didn't just help me complete my doctoral research - they taught me methodologies I use daily as a research director. My thesis became 5 published papers, secured a top institution position, and launched my consulting career.",
+                    content:
+                      "BSoft didn't just help me complete my doctoral research - they taught me methodologies I use daily as a research director. My thesis became 5 published papers, secured a top institution position, and launched my consulting career.",
                     initial: "N",
-                    delay: "0.1s"
+                    delay: "0.1s",
                   },
                   {
                     name: "Hari Krishna",
-                    role: "Student → Startup Founder", 
-                    content: "My 'impossible' startup idea needed technical validation. BSoft's team built a working prototype that secured $2M in Series A funding. They didn't just build my product, they built my future!",
+                    role: "Student → Startup Founder",
+                    content:
+                      "My 'impossible' startup idea needed technical validation. BSoft's team built a working prototype that secured $2M in Series A funding. They didn't just build my product, they built my future!",
                     initial: "H",
-                    delay: "0.2s"
+                    delay: "0.2s",
                   },
                   {
                     name: "Dr. Navaneeth",
                     role: "Clinician → Medical Researcher",
-                    content: "Transitioning from clinical practice to medical research seemed like starting over. BSoft guided my first research paper to publication in a top-tier journal. They made the impossible inevitable!",
+                    content:
+                      "Transitioning from clinical practice to medical research seemed like starting over. BSoft guided my first research paper to publication in a top-tier journal. They made the impossible inevitable!",
                     initial: "D",
-                    delay: "0.3s"
+                    delay: "0.3s",
                   },
                   {
                     name: "Vyshnavi",
                     role: "Marketing Executive → VP of Growth",
-                    content: "BSoft helped me develop a digital marketing strategy that delivered 400% ROI and caught executive attention. Six months later, I was promoted to VP of Growth.",
+                    content:
+                      "BSoft helped me develop a digital marketing strategy that delivered 400% ROI and caught executive attention. Six months later, I was promoted to VP of Growth.",
                     initial: "V",
-                    delay: "0.4s"
+                    delay: "0.4s",
                   },
                   {
                     name: "Ruchitha",
                     role: "Traditional Business → Digital Pioneer",
-                    content: "My 20-year traditional business was struggling until BSoft implemented our digital transformation. Revenue tripled in 18 months, and we're now the industry leader.",
+                    content:
+                      "My 20-year traditional business was struggling until BSoft implemented our digital transformation. Revenue tripled in 18 months, and we're now the industry leader.",
                     initial: "R",
-                    delay: "0.5s"
+                    delay: "0.5s",
                   },
                   {
                     name: "Indra",
                     role: "Career Switcher → Fortune 500 Executive",
-                    content: "Changing careers at 35 felt risky until BSoft helped build a data science portfolio that showcased my potential. Landed my dream role with a 60% salary increase.",
+                    content:
+                      "Changing careers at 35 felt risky until BSoft helped build a data science portfolio that showcased my potential. Landed my dream role with a 60% salary increase.",
                     initial: "I",
-                    delay: "0.6s"
-                  }
+                    delay: "0.6s",
+                  },
                 ].map((testimonial, index) => (
                   <div
                     key={index}
                     data-animate-id={`testimonial-${index}`}
-                    className={`glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 animate-on-scroll ${isVisible(`testimonial-${index}`) ? 'animate-scale-in' : ''}`}
+                    className={`glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 animate-on-scroll ${
+                      isVisible(`testimonial-${index}`)
+                        ? "animate-scale-in"
+                        : ""
+                    }`}
                     style={{ animationDelay: testimonial.delay }}
                   >
                     <div className="mb-6">
-                      <div className="text-blue-500 mb-4 text-5xl font-light">"</div>
+                      <div className="text-blue-500 mb-4 text-5xl font-light">
+                        "
+                      </div>
                       <p className="text-slate-600 leading-relaxed mb-6">
                         {testimonial.content}
                       </p>
@@ -689,8 +839,12 @@ export default function AboutUs() {
                         {testimonial.initial}
                       </div>
                       <div>
-                        <h4 className="font-bold text-slate-800">{testimonial.name}</h4>
-                        <p className="text-blue-600 text-sm font-medium">{testimonial.role}</p>
+                        <h4 className="font-bold text-slate-800">
+                          {testimonial.name}
+                        </h4>
+                        <p className="text-blue-600 text-sm font-medium">
+                          {testimonial.role}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -700,34 +854,57 @@ export default function AboutUs() {
               {/* Stats Section */}
               <div
                 data-animate-id="testimonials-stats"
-                className={`animate-on-scroll ${isVisible('testimonials-stats') ? 'animate-fade-in-up animation-delay-700' : ''}`}
+                className={`animate-on-scroll ${
+                  isVisible("testimonials-stats")
+                    ? "animate-fade-in-up animation-delay-700"
+                    : ""
+                }`}
               >
                 <div className="glass-card rounded-3xl p-12 shadow-2xl">
                   <div className="text-center mb-8">
                     <div className="inline-flex items-center px-6 py-3 bg-yellow-50 rounded-full border border-yellow-200">
                       <div className="flex mr-3">
                         {[...Array(5)].map((_, i) => (
-                          <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                          <svg
+                            key={i}
+                            className="w-5 h-5 text-yellow-400"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                           </svg>
                         ))}
                       </div>
-                      <span className="text-slate-800 font-semibold">4.9/5 from 200+ Life-Changing Reviews</span>
+                      <span className="text-slate-800 font-semibold">
+                        4.9/5 from 200+ Life-Changing Reviews
+                      </span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-8 text-center">
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
-                      <div className="text-slate-600 font-medium">Success Stories</div>
+                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                        500+
+                      </div>
+                      <div className="text-slate-600 font-medium">
+                        Success Stories
+                      </div>
                     </div>
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">200+</div>
-                      <div className="text-slate-600 font-medium">Dream Achievers</div>
+                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                        200+
+                      </div>
+                      <div className="text-slate-600 font-medium">
+                        Dream Achievers
+                      </div>
                     </div>
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">98%</div>
-                      <div className="text-slate-600 font-medium">Success Rate</div>
+                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                        98%
+                      </div>
+                      <div className="text-slate-600 font-medium">
+                        Success Rate
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -736,8 +913,8 @@ export default function AboutUs() {
           </section>
         </main>
       </div>
-       {/* WhatsApp Chat Component */}
-            <WhatsAppChat />
+      {/* WhatsApp Chat Component */}
+      <WhatsAppChat />
     </>
-  )
+  );
 }
