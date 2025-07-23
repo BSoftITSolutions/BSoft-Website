@@ -75,7 +75,7 @@ const Header = () => {
           <div className="hidden md:block">
             <div className="inline-block rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] p-0.5">
               <Link
-                to="/contactUs"
+                to="/contact"
                 className="block rounded-full bg-white px-5 xl:px-6 2xl:px-8 py-2"
               >
                 <span className="block bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] bg-clip-text text-transparent font-medium text-sm xl:text-base 2xl:text-lg">
