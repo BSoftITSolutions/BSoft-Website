@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Code, Tag, FileText, Calendar, Users, Star, Award, TrendingUp, Zap, CheckCircle, ArrowRight, MessageSquare, Send } from 'lucide-react';
+import { X, Code, Tag, FileText, Calendar, Users, Star, Award, TrendingUp, Zap, CheckCircle, ArrowRight, MessageSquare } from 'lucide-react';
 
 // Props interface
 interface ProjectDetailsPopupProps {

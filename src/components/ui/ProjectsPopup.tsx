@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Search, ChevronLeft, ChevronRight, Filter, Grid, List, Sparkles, TrendingUp, Code, Award, Eye, Clock, Users } from 'lucide-react';
+import { X, Search, ChevronLeft, ChevronRight, Filter, Grid, List, Sparkles, TrendingUp, Code, Award, Eye } from 'lucide-react';
 import ProjectDetailsPopup from './ProjectDetailsPopup';
 
 // Types
@@ -211,7 +211,7 @@ const getSampleProjects = (): Project[] => {
 };
 
 // Get consistent color scheme for all domains
-const getDomainColors = (domain: string) => {
+const getDomainColors = (_domain: string) => {
   // Single consistent blue theme for all domains
   return {
     bg: 'from-blue-500 to-blue-600',
@@ -421,7 +421,7 @@ const ProjectsPopup: React.FC<ProjectsPopupProps> = ({ isOpen, onClose, selected
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
-  const [dataSource, setDataSource] = useState('');
+  const [_dataSource, setDataSource] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
