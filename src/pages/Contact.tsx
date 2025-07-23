@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import { Card, CardContent } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import React, { useRef } from 'react';
 import emailjs from "@emailjs/browser";
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
-import { MapPin, Phone, Mail, Clock, Send, User, MessageCircle, Smartphone, CheckCircle, Star, Globe, HeartHandshake, Zap, Award, Sparkles, TrendingUp, Eye, Code } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, User, MessageCircle, Smartphone, CheckCircle, Star, Globe, HeartHandshake, Zap, Award, Sparkles, Code } from "lucide-react";
 
 export default function ContactPage() {
     const form = useRef<HTMLFormElement>(null);
