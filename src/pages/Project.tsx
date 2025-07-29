@@ -2,13 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Users, Award, Target, TrendingUp, BarChart3, Zap, Globe, Rocket, Star, Code, Layers, Brain, Shield, Cloud, Smartphone } from "lucide-react";
-import ProjectsPopup from '../components/ui/ProjectsPopup'; 
+import ProjectsPopup from '../components/ui/ProjectsPopup';
 import aiml from "../assets/ai-ml.png";
 import deeplearning from "../assets/deeplearning.png";
 import fullstack from "../assets/fullstackdev.png";
 import cloud from "../assets/cloud.png";
 import cybersecurity from "../assets/cybersecurity.png";
 import appdevelopment from "../assets/appdevelopment.png";
+import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 // Types for better type safety
 interface Domain {
@@ -19,7 +21,7 @@ interface Domain {
   services: string[];
   universalImpact: string;
   successStories: string[];
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   gradient: string;
 }
 
@@ -27,9 +29,10 @@ export default function ProjectPage() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState('');
+  const location = useLocation();
 
   const observerRef = useRef<IntersectionObserver | null>(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -61,6 +64,16 @@ export default function ProjectPage() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
+
 
   const isVisible = (id: string) => visibleMap[id];
 
@@ -134,7 +147,7 @@ export default function ProjectPage() {
       gradient: "from-cyan-500 to-blue-600"
     },
     {
-      title: "Cyber Security", 
+      title: "Cyber Security",
       domain: "Cybersecurity",
       description: "Protect what matters most with comprehensive security solutions.",
       image: cybersecurity,
@@ -401,7 +414,7 @@ export default function ProjectPage() {
       <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
           {/* Modern Hero Section */}
-          <section className="relative py-20 w-full gradient-hero min-h-[700px]">
+          <section className="relative py-4 w-full gradient-hero min-h-[700px]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
               <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
                 {/* Left Content */}
@@ -412,28 +425,29 @@ export default function ProjectPage() {
                   <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
                     <span className="text-blue-600 text-sm font-medium">🚀 Innovation Without Boundaries</span>
                   </div>
-                  
+
                   <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-slate-800">
                     Transform Ideas Into<br />
                     <span className="text-blue-600">Revolutionary Projects</span>
                   </h1>
-                  
+
                   <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
                     Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
                   </p>
-                  
+
                   <div className="flex flex-wrap gap-4 pt-4">
-                    <Button 
+                    <Button
+                      onClick={() => navigate('/projects#domains')}
                       className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
                     >
                       Explore Projects <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
-                    <Button 
-                      variant="outline" 
+                    {/* <Button
+                      variant="outline"
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
                     >
                       Start Your Project
-                    </Button>
+                    </Button> */}
                   </div>
                 </div>
 
@@ -487,7 +501,7 @@ export default function ProjectPage() {
           </section>
 
           {/* Technology Domains Section - Modern Cards */}
-          <section className="py-20 bg-slate-50">
+          <section id='domains' className="py-10 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="domains-header"
@@ -496,7 +510,7 @@ export default function ProjectPage() {
                 <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
                   <span className="text-blue-600 text-sm font-medium">⚡ Technology Domains</span>
                 </div>
-                
+
                 <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
                   Expertise That Spans <span className="text-blue-600">Every Innovation</span>
                 </h2>
@@ -524,25 +538,25 @@ export default function ProjectPage() {
                             />
                           </div>
                         </div>
-                        
+
                         <h3 className="text-xl font-bold text-slate-800 mb-4">{domain.title}</h3>
-                        
+
                         <p className="text-slate-600 leading-relaxed mb-6 text-sm">
                           Transform your ideas with cutting-edge {domain.domain.toLowerCase()} solutions that deliver real-world impact across industries.
                         </p>
-                        
+
                         <div className="flex flex-wrap justify-center gap-2 mb-6">
                           {domain.services.map((service, idx) => (
-                            <span 
-                              key={idx} 
+                            <span
+                              key={idx}
                               className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium"
                             >
                               {service}
                             </span>
                           ))}
                         </div>
-                        
-                        <Button 
+
+                        <Button
                           onClick={() => handleViewProjects(domain.domain)}
                           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105"
                         >
@@ -557,7 +571,7 @@ export default function ProjectPage() {
           </section>
 
           {/* Project Categories Section - Compact & Attractive */}
-          <section className="py-20 gradient-projects">
+          <section className="py-10 gradient-projects">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="categories-header"
@@ -566,7 +580,7 @@ export default function ProjectPage() {
                 <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
                   <span className="text-blue-600 text-sm font-medium">🎯 Project Categories</span>
                 </div>
-                
+
                 <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
                   Transform <span className="text-blue-600">Every Vision</span>
                 </h2>
@@ -582,7 +596,7 @@ export default function ProjectPage() {
                     icon: BarChart3,
                     projects: [
                       "PhD Research Projects",
-                      "Undergraduate Innovation", 
+                      "Undergraduate Innovation",
                       "Research Publications",
                       "Grant Proposals"
                     ]
@@ -593,7 +607,7 @@ export default function ProjectPage() {
                     projects: [
                       "Startup MVPs",
                       "Digital Transformation",
-                      "Market Analysis", 
+                      "Market Analysis",
                       "Business Automation"
                     ]
                   },
@@ -612,7 +626,7 @@ export default function ProjectPage() {
                     icon: Zap,
                     projects: [
                       "Proof of Concepts",
-                      "Patent Applications", 
+                      "Patent Applications",
                       "Technical Documentation",
                       "System Integration"
                     ]
@@ -662,7 +676,7 @@ export default function ProjectPage() {
                   <h4 className="font-bold text-slate-800 mb-2">Global Impact</h4>
                   <p className="text-sm text-slate-600">Projects spanning 50+ countries</p>
                 </div>
-                
+
                 <div className="glass-card rounded-xl p-6 text-center border border-blue-100">
                   <div className="bg-blue-50 p-3 rounded-full w-fit mx-auto mb-3">
                     <Award className="w-6 h-6 text-blue-600" />
@@ -670,7 +684,7 @@ export default function ProjectPage() {
                   <h4 className="font-bold text-slate-800 mb-2">Award Winning</h4>
                   <p className="text-sm text-slate-600">Industry recognized excellence</p>
                 </div>
-                
+
                 <div className="glass-card rounded-xl p-6 text-center border border-blue-100">
                   <div className="bg-blue-50 p-3 rounded-full w-fit mx-auto mb-3">
                     <Rocket className="w-6 h-6 text-blue-600" />
@@ -683,7 +697,7 @@ export default function ProjectPage() {
           </section>
 
           {/* Trust Signals Section - Modern Dashboard Style */}
-          <section className="py-20 bg-white">
+          <section className="py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
@@ -727,15 +741,15 @@ export default function ProjectPage() {
                   <div className="inline-flex items-center px-4 py-2 bg-green-50 rounded-full border border-green-100 mb-6">
                     <span className="text-green-600 text-sm font-medium">🌟 Proven Excellence</span>
                   </div>
-                  
+
                   <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
                     Why Our <span className="text-blue-600">Projects Succeed?</span>
                   </h2>
-                  
+
                   <p className="text-lg text-slate-600 mb-8 leading-relaxed">
                     Every project is a partnership in innovation. We don't just deliver solutions - we create transformative experiences that advance careers, build businesses, and change industries.
                   </p>
-                  
+
                   <div className="space-y-4">
                     <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
                       <div className="bg-blue-600 p-3 rounded-xl">
@@ -762,7 +776,7 @@ export default function ProjectPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="py-20 gradient-bg">
+          <section className="py-10 gradient-bg">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="cta-section"
@@ -772,27 +786,29 @@ export default function ProjectPage() {
                   <div className="inline-flex items-center px-6 py-3 bg-blue-50 rounded-full border border-blue-100 mb-8">
                     <span className="text-blue-600 text-sm font-medium">🚀 Ready to Build the Future?</span>
                   </div>
-                  
+
                   <h3 className="text-4xl font-bold text-slate-800 mb-6">Your Breakthrough Project Starts Here</h3>
-                  
+
                   <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
                     Join the innovators, researchers, and visionaries who've transformed their ideas into industry-changing realities. Your next breakthrough is waiting.
                   </p>
-                  
+
                   <div className="flex flex-wrap justify-center gap-4">
-                    <Button 
+                    <Button
+                    onClick={() => navigate('/contact')}
                       className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
                     >
                       Start Your Project <Rocket className="ml-2 h-5 w-5" />
                     </Button>
-                    <Button 
-                      variant="outline" 
+                    <Button
+                      variant="outline"
+                      onClick={() => navigate('/projects#domains')}
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
                     >
                       Explore Technologies
                     </Button>
                   </div>
-                  
+
                   {/* Stats Row */}
                   <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
                     <div className="text-center">
@@ -816,13 +832,13 @@ export default function ProjectPage() {
       </div>
 
       {/* Projects Popup */}
-      <ProjectsPopup 
+      <ProjectsPopup
         isOpen={isPopupOpen}
         onClose={handleClosePopup}
         selectedDomain={selectedDomain}
       />
-       {/* WhatsApp Chat Component */}
-            <WhatsAppChat />
+      {/* WhatsApp Chat Component */}
+      <WhatsAppChat />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Box,
@@ -21,11 +22,12 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
+
 export default function ScrollAnimatedHomePage() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
 
   const observerRef = useRef<IntersectionObserver | null>(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -359,12 +361,15 @@ export default function ScrollAnimatedHomePage() {
                   </div>
 
                   <div className="flex flex-wrap justify-center items-center lg:justify-start gap-3 md:gap-4 pt-2 md:pt-4">
-                    <Button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
+                    <Button 
+                    onClick={() => navigate("/projects")}
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
                       Get Started{" "}
                       <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
                     </Button>
                     <Button
                       variant="outline"
+                      onClick={() => navigate("/about-us")}
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-sm md:text-lg"
                     >
                       Learn More
@@ -806,9 +811,9 @@ export default function ScrollAnimatedHomePage() {
                       financial peace of mind.
                     </p>
 
-                    <Button className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
+                    {/* <Button className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
                       Explore Pricing
-                    </Button>
+                    </Button> */}
                   </div>
 
                   <div

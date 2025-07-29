@@ -2,12 +2,13 @@ import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Globe, Rocket, Star } from "lucide-react"
+import { useNavigate } from 'react-router-dom';
 
 export default function ServicesPage() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
 
   const observerRef = useRef<IntersectionObserver | null>(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -280,9 +281,9 @@ export default function ServicesPage() {
       <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
           {/* Modern Hero Section */}
-          <section className="relative py-20 w-full gradient-hero min-h-[700px]">
+          <section className="relative py-4 w-full gradient-hero min-h-[700px]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-auto">
                 {/* Left Content */}
                 <div
                   data-animate-id="hero-content"
@@ -303,16 +304,17 @@ export default function ServicesPage() {
                   
                   <div className="flex flex-wrap gap-4 pt-4">
                     <Button 
+                    onClick={() => navigate('/contact#contact-form')}
                       className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
                     >
                       Explore Services <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
-                    <Button 
+                    {/* <Button 
                       variant="outline" 
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
                     >
                       Get Started
-                    </Button>
+                    </Button> */}
                   </div>
                 </div>
 
@@ -366,11 +368,11 @@ export default function ServicesPage() {
           </section>
 
           {/* Main Services Section - Modern Cards */}
-          <section className="py-20 bg-slate-50">
+          <section className="py-10 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="services-header"
-                className={`text-center mb-16 animate-on-scroll ${isVisible('services-header') ? 'animate-fade-in-up' : ''}`}
+                className={`text-center mb-10 animate-on-scroll ${isVisible('services-header') ? 'animate-fade-in-up' : ''}`}
               >
                 <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
                   <span className="text-blue-600 text-sm font-medium">🎯 Comprehensive Solutions</span>
@@ -476,7 +478,7 @@ export default function ServicesPage() {
           </section>
 
           {/* Features Section - Modern Dashboard Style */}
-          <section className="py-20 gradient-services">
+          <section className="py-10 gradient-services">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="features-header"
@@ -589,7 +591,7 @@ export default function ServicesPage() {
           </section>
 
           {/* Trust Signals Section - Modern Dashboard Style */}
-          <section className="py-20 bg-white">
+          <section className="py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
@@ -670,7 +672,7 @@ export default function ServicesPage() {
           </section>
 
           {/* CTA Section */}
-          <section className="py-20 gradient-bg">
+          <section className="py-10 gradient-bg">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="cta-section"
@@ -687,7 +689,7 @@ export default function ServicesPage() {
                     Join hundreds of successful individuals who've transformed their visions into reality with our expert guidance. Every project becomes a catalyst for greater achievements.
                   </p>
                   
-                  <div className="flex flex-wrap justify-center gap-4">
+                  {/* <div className="flex flex-wrap justify-center gap-4">
                     <Button 
                       className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
                     >
@@ -699,7 +701,7 @@ export default function ServicesPage() {
                     >
                       Learn More
                     </Button>
-                  </div>
+                  </div> */}
                   
                   {/* Stats Row */}
                   <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">

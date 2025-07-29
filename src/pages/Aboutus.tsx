@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Target,
@@ -16,6 +17,7 @@ export default function AboutUs() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
 
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
@@ -247,9 +249,9 @@ export default function AboutUs() {
       <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
           {/* Modern Hero Section */}
-          <section className="relative py-20 w-full gradient-hero min-h-[700px]">
+          <section className="relative py-2 w-full gradient-hero min-h-auto">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-auto">
                 {/* Left Content */}
                 <div
                   data-animate-id="hero-content"
@@ -278,10 +280,11 @@ export default function AboutUs() {
                   </p>
 
                   <div className="flex flex-wrap gap-4 pt-4">
-                    <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
+                    <Button onClick={() => navigate("/services")} className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
                       Our Services <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                     <Button
+                      onClick={() => navigate("/contact")}
                       variant="outline"
                       className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
                     >
@@ -356,7 +359,7 @@ export default function AboutUs() {
           </section>
 
           {/* About Section - Modern Cards */}
-          <section className="py-20 bg-slate-50">
+          <section className="py-8 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
@@ -448,7 +451,7 @@ export default function AboutUs() {
           </section>
 
           {/* Impact Section - Modern Dashboard Style */}
-          <section className="py-20 bg-white">
+          <section className="py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div
@@ -547,7 +550,7 @@ export default function AboutUs() {
           </section>
 
           {/* Leadership Team - Modern SaaS Style */}
-          <section className="py-20 gradient-bg">
+          <section className="py-10 gradient-bg">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="team-header"
@@ -737,7 +740,7 @@ export default function AboutUs() {
           </section>
 
           {/* Testimonials Section - Modern Grid */}
-          <section className="py-20 bg-white">
+          <section className="py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="testimonials-header"
@@ -827,10 +830,10 @@ export default function AboutUs() {
                     style={{ animationDelay: testimonial.delay }}
                   >
                     <div className="mb-6">
-                      <div className="text-blue-500 mb-4 text-5xl font-light">
+                      {/* <div className="text-blue-500 text-5xl font-light">
                         "
-                      </div>
-                      <p className="text-slate-600 leading-relaxed mb-6">
+                      </div> */}
+                      <p className="text-slate-600 leading-relaxed">
                         {testimonial.content}
                       </p>
                     </div>
