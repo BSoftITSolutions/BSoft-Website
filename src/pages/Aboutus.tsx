@@ -8,7 +8,6 @@ import {
   // TrendingUp,
   Box,
   Waypoints,
-  BarChart3,
   PieChart,
   // LineChart,
 } from "lucide-react";
@@ -302,18 +301,18 @@ export default function AboutUs() {
                       : ""
                   }`}
                 >
-                  <div className="relative w-full h-[600px] flex items-center justify-center">
+                  <div className="relative flex items-center justify-center">
                     {/* Central Hero Image */}
-                    <div className="relative z-10">
+                    <div className="relative">
                       <img
-                        src="/abouthero.png"
+                        src="/aboutus.png"
                         alt="BSoft Success Team"
-                        className="w-80 h-96 object-cover rounded-3xl shadow-2xl"
+                        className="w-full h-full object-cover"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute top-20 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">
@@ -322,7 +321,7 @@ export default function AboutUs() {
                       </div>
                     </div>
 
-                    <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                    {/* <div className="absolute top-20 right-2 bottom glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
                       <div className="text-center">
                         <BarChart3 className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                         <div className="text-2xl font-bold text-slate-800">
@@ -332,9 +331,9 @@ export default function AboutUs() {
                           Success Rate
                         </div>
                       </div>
-                    </div>
+                    </div> */}
 
-                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute bottom-28 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-2">
                         <Target className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">
@@ -343,7 +342,7 @@ export default function AboutUs() {
                       </div>
                     </div>
 
-                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                    <div className="absolute top-64 -right-20 glass-card p-5 rounded-2xl shadow-xl animate-float-slow">
                       <PieChart className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">
                         2,648
@@ -413,23 +412,23 @@ export default function AboutUs() {
                   {/* Modern Card Layout */}
                   <div className="relative">
                     {/* Main Feature Card */}
-                    <div className="glass-card rounded-3xl p-8 shadow-2xl">
+                    {/* <div className="glass-card rounded-3xl p-8 shadow-2xl"> */}
                       <img
-                        src="/abouthero.png"
+                        src="/innovation.png"
                         alt="BSoft Success Team"
-                        className="w-full h-64 object-cover rounded-2xl mb-6"
+                        className="w-80 h-full object-flex"
                       />
-                      <h3 className="text-xl font-bold text-slate-800 mb-3">
+                      {/* <h3 className="text-xl font-bold text-slate-800 mb-3">
                         Innovation Without Boundaries
                       </h3>
                       <p className="text-slate-600 leading-relaxed">
                         Creating environments where expertise flourishes and
                         dreams become reality.
                       </p>
-                    </div>
+                    </div> */}
 
                     {/* Floating Success Card */}
-                    <div className="absolute -top-8 -right-8 glass-card rounded-2xl p-6 shadow-xl animate-float">
+                    {/* <div className="absolute -top-8 -right-8 glass-card rounded-2xl p-6 shadow-xl animate-float">
                       <img
                         src="/success story.jpg"
                         alt="Success Story"
@@ -443,7 +442,7 @@ export default function AboutUs() {
                           Success Stories
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -462,11 +461,11 @@ export default function AboutUs() {
                 >
                   {/* Dashboard-style Layout */}
                   <div className="relative">
-                    <div className="glass-card rounded-3xl p-1 shadow-2xl">
-                      <div className="grid grid-cols-2 gap-6">
+                    {/* <div className="glass-card rounded-3xl p-1 shadow-2xl"> */}
+                      <div className="grid grid-cols-2 gap-6 animate-float">
                         <div className="col-span-2">
                           <img
-                            src="/aboutloop.jpg"
+                            src="/aboutloop1.jpg"
                             alt="Innovation Loop"
                             className="w-full h-fit object-cover rounded-2xl"
                           />
@@ -480,19 +479,19 @@ export default function AboutUs() {
                           <div className="text-lg font-bold text-slate-800">Results</div>
                         </div> */}
                       </div>
-                    </div>
+                    {/* </div> */}
 
                     {/* Floating Analytics Card */}
-                    <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl px-1 pt-1 shadow-xl animate-float-slow">
+                    {/* <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl px-1 pt-1 shadow-xl animate-float-slow">
                       <img
                         src="/everything.jpg"
                         alt="Professional Tools"
                         className="w-24 h-16 object-cover rounded-lg mb-2"
-                      />
+                      /> */}
                       {/* <div className="text-sm font-semibold text-slate-700">
                         All-in-One Solution
                       </div> */}
-                    </div>
+                    {/* </div> */}
                   </div>
                 </div>
 
@@ -504,8 +503,8 @@ export default function AboutUs() {
                       : ""
                   }`}
                 >
-                  <div className="inline-flex items-center px-4 py-2 bg-green-50 rounded-full border border-green-100 mb-6">
-                    <span className="text-green-600 text-sm font-medium">
+                  <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
+                    <span className="text-blue-600 text-sm font-medium">
                       🚀 Where Every Vision Finds Its Voice
                     </span>
                   </div>
@@ -660,8 +659,8 @@ export default function AboutUs() {
                     <p className="text-slate-600 font-medium text-sm mb-4">
                       CEO
                     </p>
-                    <div className="bg-green-50 rounded-xl p-3">
-                      <p className="text-green-700 text-sm">
+                    <div className="bg-blue-50 rounded-xl p-3">
+                      <p className="text-blue-700 text-sm">
                         Strategic leader driving company growth and innovation.
                       </p>
                     </div>
@@ -705,8 +704,8 @@ export default function AboutUs() {
                     <p className="text-slate-600 font-medium text-sm mb-4">
                       CTO
                     </p>
-                    <div className="bg-purple-50 rounded-xl p-3">
-                      <p className="text-purple-700 text-sm">
+                    <div className="bg-blue-50 rounded-xl p-3">
+                      <p className="text-blue-700 text-sm">
                         Tech visionary leading cutting-edge solutions.
                       </p>
                     </div>

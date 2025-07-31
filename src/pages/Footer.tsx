@@ -28,6 +28,9 @@ const Footer = () => {
                 <Link to="/services" className="text-white/80 hover:text-white text-sm lg:text-base">Services</Link>
               </li>
               <li>
+                <Link to="/projects" className="text-white/80 hover:text-white text-sm lg:text-base">Projects</Link>
+              </li>
+              <li>
                 <Link to="/contact" className="text-white/80 hover:text-white text-sm lg:text-base">Contact</Link>
               </li>
             </ul>
