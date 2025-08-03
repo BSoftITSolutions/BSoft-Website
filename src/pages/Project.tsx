@@ -426,12 +426,12 @@ export default function ProjectPage() {
                     <span className="text-blue-600 text-sm font-medium">🚀 Innovation Without Boundaries</span>
                   </div>
 
-                  <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-slate-800">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
                     Transform Ideas Into<br />
-                    <span className="text-blue-600">Revolutionary Projects</span>
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Revolutionary Projects</span>
                   </h1>
 
-                  <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
                     Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
                   </p>
 

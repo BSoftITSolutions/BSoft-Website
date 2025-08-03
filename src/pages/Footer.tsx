@@ -1,9 +1,25 @@
 import { Link } from "react-router-dom";
-import { X } from "lucide-react";
 import { FaWhatsapp, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
 
-
 const Footer = () => {
+  // WhatsApp configuration - same as in your WhatsApp chat component
+  const WHATSAPP_NUMBER = '917989653304';
+  // const GROUP_LINK = 'https://chat.whatsapp.com/IkGdLFvWqgv5wt2x2FgzdF';
+
+  // Function to handle WhatsApp direct chat
+  const handleWhatsAppChat = () => {
+    const message = `Hello! I'm interested in BSoft IT Solutions services and would like to discuss my requirements.\n\nWebsite: ${window.location.href}`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    
+    window.open(whatsappURL, '_blank');
+  };
+
+  // Function to handle WhatsApp group join (uncomment if needed)
+  // const handleWhatsAppGroup = () => {
+  //   window.open(GROUP_LINK, '_blank');
+  // };
+
   return (
     <footer className="bg-[#0F253A] text-white w-full">
       <div className="max-w-7xl mx-auto py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
@@ -43,16 +59,30 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-3 lg:gap-4">
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
-                <X size={16} />
-              </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
-                <FaWhatsapp size={16} />
-              </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
+              {/* WhatsApp Direct Chat Button */}
+              <button 
+                onClick={handleWhatsAppChat}
+                className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-green-500 transition-colors duration-200 group"
+                title="Chat with us on WhatsApp"
+              >
+                <FaWhatsapp size={16} className="group-hover:text-white" />
+              </button>
+              
+              {/* Alternative: WhatsApp Group Button (uncomment if you prefer group link) */}
+              {/* 
+              <button 
+                onClick={handleWhatsAppGroup}
+                className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-green-500 transition-colors duration-200 group"
+                title="Join our WhatsApp community"
+              >
+                <FaWhatsapp size={16} className="group-hover:text-white" />
+              </button>
+              */}
+              
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-blue-600 transition-colors duration-200">
                 <FaLinkedinIn size={16} />
               </Link>
-              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
+              <Link to="#" className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-pink-500 transition-colors duration-200">
                 <FaInstagram size={16} />
               </Link>
             </div>

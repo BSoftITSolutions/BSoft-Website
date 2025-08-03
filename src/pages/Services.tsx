@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
-import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Globe, Rocket, Star } from "lucide-react"
+import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Star } from "lucide-react"
 import { useNavigate } from 'react-router-dom';
 
 export default function ServicesPage() {
@@ -293,7 +293,7 @@ export default function ServicesPage() {
                     <span className="text-blue-600 text-sm font-medium">🚀 Solutions for Every Dream</span>
                   </div>
                   
-                  <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
                     <span className="text-slate-800">Transform Your Vision Into</span><br />
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Extraordinary Results</span>
                   </h1>
@@ -327,40 +327,40 @@ export default function ServicesPage() {
                     {/* Central Hero Image */}
                     <div className="relative z-10">
                       <img
-                        src="/choose.jpg"
+                        src="/choose1.svg"
                         alt="BSoft Services Excellence"
-                        className="w-80 h-96 object-cover rounded-3xl shadow-2xl"
+                        className="w-full h-full object-cover"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    {/* <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">All Industries Covered</span>
                       </div>
-                    </div>
+                    </div> */}
 
-                    <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                    {/* <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
                       <div className="text-center">
                         <Target className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                         <div className="text-2xl font-bold text-slate-800">100+</div>
                         <div className="text-xs text-slate-600">Service Types</div>
                       </div>
-                    </div>
+                    </div> */}
 
-                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    {/* <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-2">
                         <Rocket className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">Custom Solutions</span>
                       </div>
-                    </div>
+                    </div> */}
 
-                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                    {/* <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
                       <Globe className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">24/7</div>
                       <div className="text-xs text-slate-600">Expert Support</div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -431,7 +431,7 @@ export default function ServicesPage() {
                   </div>
                   <div className="p-8">
                     <div className="flex items-center mb-4">
-                      <div className="bg-green-600 p-3 rounded-xl mr-4">
+                      <div className="bg-blue-600 p-3 rounded-xl mr-4">
                         <BarChart3 className="w-6 h-6 text-white" />
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800">Research & Intelligence</h3>
@@ -439,8 +439,8 @@ export default function ServicesPage() {
                     <p className="text-slate-600 leading-relaxed mb-6">
                       Uncover insights that drive success. From market research to academic studies, we turn information into actionable intelligence for breakthrough discoveries.
                     </p>
-                    <div className="bg-green-50 rounded-xl p-4">
-                      <p className="text-green-700 text-sm font-semibold">📊 Data-driven decisions, innovative outcomes</p>
+                    <div className="bg-blue-50 rounded-xl p-4">
+                      <p className="text-blue-700 text-sm font-semibold">📊 Data-driven decisions, innovative outcomes</p>
                     </div>
                   </div>
                 </div>
@@ -460,7 +460,7 @@ export default function ServicesPage() {
                   </div>
                   <div className="p-8">
                     <div className="flex items-center mb-4">
-                      <div className="bg-purple-600 p-3 rounded-xl mr-4">
+                      <div className="bg-blue-600 p-3 rounded-xl mr-4">
                         <PieChart className="w-6 h-6 text-white" />
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800">Content That Converts</h3>
@@ -468,8 +468,8 @@ export default function ServicesPage() {
                     <p className="text-slate-600 leading-relaxed mb-6">
                       Create compelling content that captures attention and drives results. From technical documentation to business proposals - every word works toward success.
                     </p>
-                    <div className="bg-purple-50 rounded-xl p-4">
-                      <p className="text-purple-700 text-sm font-semibold">✍️ Words that inspire action and achievement</p>
+                    <div className="bg-blue-50 rounded-xl p-4">
+                      <p className="text-blue-700 text-sm font-semibold">✍️ Words that inspire action and achievement</p>
                     </div>
                   </div>
                 </div>
@@ -518,7 +518,7 @@ export default function ServicesPage() {
                   className={`glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105 animate-on-scroll ${isVisible('feature-2') ? 'animate-bounce-in' : ''}`}
                   style={{ animationDelay: '0.2s' }}
                 >
-                  <div className="feature-icon-green w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                  <div className="feature-icon-blue w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
                     <img src="/paper-publishing-icon.png" alt="Paper Publishing" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Paper Publishing & Recognition</h3>
@@ -533,7 +533,7 @@ export default function ServicesPage() {
                   className={`glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105 animate-on-scroll ${isVisible('feature-3') ? 'animate-bounce-in' : ''}`}
                   style={{ animationDelay: '0.3s' }}
                 >
-                  <div className="feature-icon-purple w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                  <div className="feature-icon-blue w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
                     <img src="/homework-help-icon.png" alt="Expert Guidance" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Expert Guidance</h3>
@@ -548,7 +548,7 @@ export default function ServicesPage() {
                   className={`glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105 animate-on-scroll ${isVisible('feature-4') ? 'animate-bounce-in' : ''}`}
                   style={{ animationDelay: '0.4s' }}
                 >
-                  <div className="feature-icon-yellow w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                  <div className="feature-icon-blue w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
                     <img src="/technical-assistance-icon.png" alt="Technical Assistance" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Technical Assistance</h3>
@@ -563,7 +563,7 @@ export default function ServicesPage() {
                   className={`glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105 animate-on-scroll ${isVisible('feature-5') ? 'animate-bounce-in' : ''}`}
                   style={{ animationDelay: '0.5s' }}
                 >
-                  <div className="feature-icon-pink w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                  <div className="feature-icon-blue w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
                     <img src="/reports-presentations-icon.png" alt="Presentations & Reports" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Presentations & Reports</h3>
@@ -578,7 +578,7 @@ export default function ServicesPage() {
                   className={`glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105 animate-on-scroll ${isVisible('feature-6') ? 'animate-bounce-in' : ''}`}
                   style={{ animationDelay: '0.6s' }}
                 >
-                  <div className="feature-icon-orange w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                  <div className="feature-icon-blue w-20 h-20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
                     <img src="/content-moderation-icon.png" alt="Content Writing" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Content Writing</h3>

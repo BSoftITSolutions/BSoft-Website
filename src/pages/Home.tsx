@@ -340,19 +340,19 @@ export default function ScrollAnimatedHomePage() {
                 >
                   <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
                     <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">
-                      ✨ Transform your vision into reality
+                      ✨ Your Idea Our Implementation
                     </span>
                   </div>
 
-                  <h1 className="text-2xl lg:text-4xl xl:text-6xl 2xl:text-8xl font-bold leading-tight hero-title">
-                    <span className="text-slate-800">Transform Your</span>
-                    <br />
-                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
-                      Vision Into Reality
-                    </span>
-                  </h1>
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
+                      <span className="text-slate-800">Transform Your</span>
+                      <br />
+                      <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                        Vision Into Reality
+                      </span>
+                    </h1>
 
-                  <div className="text-base sm:text-lg md:text-xl 2xl:text-4xl text-slate-600 leading-relaxed max-w-4xl content-text">
+                  <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
                     From student projects to business innovations, from research
                     breakthroughs to personal dreams - we turn ideas into
                     success stories. Whether you're a student, professional,

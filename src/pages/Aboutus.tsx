@@ -360,10 +360,10 @@ export default function AboutUs() {
           {/* About Section - Modern Cards */}
           <section className="py-8 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div className="f;rx items-center justify-center gap-16 items-center">
                 <div
                   data-animate-id="about-content"
-                  className={`animate-on-scroll ${
+                  className={`animate-on-scroll text-center ${
                     isVisible("about-content") ? "animate-slide-in-up" : ""
                   }`}
                 >
@@ -401,50 +401,7 @@ export default function AboutUs() {
                   </div>
                 </div>
 
-                <div
-                  data-animate-id="about-image"
-                  className={`relative animate-on-scroll ${
-                    isVisible("about-image")
-                      ? "animate-bounce-in animation-delay-200"
-                      : ""
-                  }`}
-                >
-                  {/* Modern Card Layout */}
-                  <div className="relative">
-                    {/* Main Feature Card */}
-                    {/* <div className="glass-card rounded-3xl p-8 shadow-2xl"> */}
-                      <img
-                        src="/innovation.png"
-                        alt="BSoft Success Team"
-                        className="w-80 h-full object-flex"
-                      />
-                      {/* <h3 className="text-xl font-bold text-slate-800 mb-3">
-                        Innovation Without Boundaries
-                      </h3>
-                      <p className="text-slate-600 leading-relaxed">
-                        Creating environments where expertise flourishes and
-                        dreams become reality.
-                      </p>
-                    </div> */}
 
-                    {/* Floating Success Card */}
-                    {/* <div className="absolute -top-8 -right-8 glass-card rounded-2xl p-6 shadow-xl animate-float">
-                      <img
-                        src="/success story.jpg"
-                        alt="Success Story"
-                        className="w-32 h-24 object-cover rounded-xl mb-4"
-                      />
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-slate-800">
-                          500+
-                        </div>
-                        <div className="text-sm text-slate-600">
-                          Success Stories
-                        </div>
-                      </div>
-                    </div> */}
-                  </div>
-                </div>
               </div>
             </div>
           </section>
@@ -462,7 +419,7 @@ export default function AboutUs() {
                   {/* Dashboard-style Layout */}
                   <div className="relative">
                     {/* <div className="glass-card rounded-3xl p-1 shadow-2xl"> */}
-                      <div className="grid grid-cols-2 gap-6 animate-float">
+                      <div className="grid grid-cols-2 gap-6">
                         <div className="col-span-2">
                           <img
                             src="/aboutloop1.jpg"
