@@ -3,40 +3,57 @@ import { useState, useEffect } from "react";
 import React, { useRef } from 'react';
 import emailjs from "@emailjs/browser";
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
-import { MapPin, Phone, Mail, Clock, Send, User, MessageCircle, Smartphone, CheckCircle, Star, Globe, HeartHandshake, Zap, Award, Sparkles, Code } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, User, MessageCircle, Smartphone, CheckCircle, Star, HeartHandshake, Zap, Award, ArrowRight } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-// import { useNavigate } from "react-router-dom";
+
 export default function ContactPage() {
     const form = useRef<HTMLFormElement>(null);
-    const heroRef = useRef<HTMLDivElement>(null);
+    // const heroRef = useRef<HTMLDivElement>(null);
     const getInTouchRef = useRef<HTMLElement>(null);
     const contactFormRef = useRef<HTMLElement>(null);
     const statsRef = useRef<HTMLElement>(null);
-    // const navigate = useNavigate();
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formStatus, setFormStatus] = useState({ success: false, message: "" });
-    const [isVisible, setIsVisible] = useState({
-        hero: false,
-        getInTouch: false,
-        cards: [false, false, false],
-        contactForm: false,
-        stats: false
-    });
+    const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
 
-    // Same domain colors function from projects page
-    const getDomainColors = () => {
-        return {
-            bg: 'from-blue-500 to-blue-600',
-            light: 'bg-blue-50',
-            text: 'text-blue-700',
-            border: 'border-blue-200',
-            accent: 'bg-blue-500'
+    const observerRef = useRef<IntersectionObserver | null>(null);
+
+    useEffect(() => {
+        observerRef.current = new IntersectionObserver(
+            (entries) => {
+                const updatedMap: { [key: string]: boolean } = {};
+                entries.forEach((entry) => {
+                    const id = (entry.target as HTMLElement).dataset.animateId;
+                    if (id) {
+                        updatedMap[id] = entry.isIntersecting;
+                    }
+                });
+                setVisibleMap((prev) => ({ ...prev, ...updatedMap }));
+            },
+            {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px',
+            }
+        );
+
+        const elementsToObserve = document.querySelectorAll('[data-animate-id]');
+        elementsToObserve.forEach(el => {
+            if (observerRef.current) {
+                observerRef.current.observe(el);
+            }
+        });
+
+        return () => {
+            if (observerRef.current) {
+                observerRef.current.disconnect();
+            }
         };
-    };
+    }, []);
 
-    const domainColors = getDomainColors();
+    const isVisible = (id: string) => visibleMap[id];
+
     const location = useLocation();
 
     useEffect(() => {
@@ -47,49 +64,6 @@ export default function ContactPage() {
             }
         }
     }, [location]);
-
-    // Intersection Observer for scroll animations
-    useEffect(() => {
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                const target = entry.target;
-
-                if (target === heroRef.current) {
-                    setIsVisible(prev => ({ ...prev, hero: entry.isIntersecting }));
-                } else if (target === getInTouchRef.current) {
-                    if (entry.isIntersecting) {
-                        setIsVisible(prev => ({ ...prev, getInTouch: true }));
-                        setTimeout(() => {
-                            setIsVisible(prev => ({ ...prev, cards: [true, false, false] }));
-                        }, 200);
-                        setTimeout(() => {
-                            setIsVisible(prev => ({ ...prev, cards: [true, true, false] }));
-                        }, 400);
-                        setTimeout(() => {
-                            setIsVisible(prev => ({ ...prev, cards: [true, true, true] }));
-                        }, 600);
-                    }
-                } else if (target === contactFormRef.current) {
-                    setIsVisible(prev => ({ ...prev, contactForm: entry.isIntersecting }));
-                } else if (target === statsRef.current) {
-                    setIsVisible(prev => ({ ...prev, stats: entry.isIntersecting }));
-                }
-            });
-        }, observerOptions);
-
-        // Observe all elements
-        if (heroRef.current) observer.observe(heroRef.current);
-        if (getInTouchRef.current) observer.observe(getInTouchRef.current);
-        if (contactFormRef.current) observer.observe(contactFormRef.current);
-        if (statsRef.current) observer.observe(statsRef.current);
-
-        return () => observer.disconnect();
-    }, []);
 
     const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -277,51 +251,330 @@ export default function ContactPage() {
 
     return (
         <>
-            <div className="flex min-h-screen flex-col bg-white">
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+                * {
+                    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                }
+
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(50px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                @keyframes fadeInLeft {
+                    from {
+                        opacity: 0;
+                        transform: translateX(-60px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+
+                @keyframes fadeInRight {
+                    from {
+                        opacity: 0;
+                        transform: translateX(60px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+
+                @keyframes scaleIn {
+                    from {
+                        opacity: 0;
+                        transform: scale(0.7);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: scale(1);
+                    }
+                }
+
+                @keyframes bounceIn {
+                    0% {
+                        opacity: 0;
+                        transform: scale(0.3);
+                    }
+                    50% {
+                        opacity: 1;
+                        transform: scale(1.1);
+                    }
+                    70% {
+                        transform: scale(0.9);
+                    }
+                    100% {
+                        opacity: 1;
+                        transform: scale(1);
+                    }
+                }
+
+                @keyframes slideInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(80px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                @keyframes rotateIn {
+                    from {
+                        opacity: 0;
+                        transform: rotate(-10deg) scale(0.8);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: rotate(0deg) scale(1);
+                    }
+                }
+
+                @keyframes float {
+                    0%, 100% {
+                        transform: translateY(0px);
+                    }
+                    50% {
+                        transform: translateY(-20px);
+                    }
+                }
+
+                @keyframes floatSlow {
+                    0%, 100% {
+                        transform: translateY(0px) rotate(0deg);
+                    }
+                    50% {
+                        transform: translateY(-15px) rotate(3deg);
+                    }
+                }
+
+                @keyframes pulse {
+                    0%, 100% {
+                        opacity: 1;
+                    }
+                    50% {
+                        opacity: 0.5;
+                    }
+                }
+
+                /* Animation Classes */
+                .animate-fade-in-up {
+                    animation: fadeInUp 1s ease-out forwards;
+                }
+
+                .animate-fade-in-left {
+                    animation: fadeInLeft 1s ease-out forwards;
+                }
+
+                .animate-fade-in-right {
+                    animation: fadeInRight 1s ease-out forwards;
+                }
+
+                .animate-scale-in {
+                    animation: scaleIn 0.8s ease-out forwards;
+                }
+
+                .animate-bounce-in {
+                    animation: bounceIn 1.2s ease-out forwards;
+                }
+
+                .animate-slide-in-up {
+                    animation: slideInUp 1s ease-out forwards;
+                }
+
+                .animate-rotate-in {
+                    animation: rotateIn 1s ease-out forwards;
+                }
+
+                .animate-float {
+                    animation: float 6s ease-in-out infinite;
+                }
+
+                .animate-float-slow {
+                    animation: floatSlow 8s ease-in-out infinite;
+                }
+
+                .animate-pulse {
+                    animation: pulse 2s ease-in-out infinite;
+                }
+
+                /* Delay Classes */
+                .animation-delay-200 { animation-delay: 0.2s; }
+                .animation-delay-400 { animation-delay: 0.4s; }
+                .animation-delay-600 { animation-delay: 0.6s; }
+                .animation-delay-800 { animation-delay: 0.8s; }
+                .animation-delay-1000 { animation-delay: 1s; }
+
+                /* Initially hidden elements */
+                .animate-on-scroll {
+                    opacity: 0;
+                }
+
+                /* Modern gradient backgrounds */
+                .gradient-bg {
+                    background: linear-gradient(135deg, #f8fafc 0%, #e2f4ff 50%, #cce7ff 100%);
+                }
+
+                .gradient-hero {
+                    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2f4ff 75%, #cce7ff 100%);
+                }
+
+                .gradient-services {
+                    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 25%, #bae6fd 75%, #7dd3fc 100%);
+                }
+
+                /* Glassmorphism effects */
+                .glass-card {
+                    background: rgba(255, 255, 255, 0.9);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+
+                .glass-service-card {
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(25px);
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                }
+
+                /* Service card hover effects */
+                .service-card-hover {
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                .service-card-hover:hover {
+                    transform: translateY(-10px) scale(1.02);
+                    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+                }
+
+                /* Feature icon backgrounds */
+                .feature-icon-blue {
+                    background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+                }
+
+                .feature-icon-green {
+                    background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+                }
+
+                .feature-icon-purple {
+                    background: linear-gradient(145deg, #f3e8ff, #e9d5ff);
+                }
+
+                .feature-icon-yellow {
+                    background: linear-gradient(145deg, #fef3c7, #fde68a);
+                }
+
+                .feature-icon-pink {
+                    background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+                }
+
+                .feature-icon-orange {
+                    background: linear-gradient(145deg, #fed7aa, #fdba74);
+                }
+            `}</style>
+
+            <div className="flex min-h-screen flex-col overflow-hidden">
                 <main className="flex-1">
-                    {/* Hero Section - Clean background matching projects page */}
-                    <section className="relative flex items-center justify-center bg-gray-50">
-                        <div
-                            ref={heroRef}
-                            className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center transition-all duration-1000 ${isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                        >
-                            <div className="max-w-4xl mx-auto space-y-6">
-                                <div className={`transition-all duration-1000 delay-200 ${isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                    <div className={`inline-flex items-center px-4 py-2 ${domainColors.light} ${domainColors.text} rounded-full text-sm font-medium mb-2 border ${domainColors.border}`}>
-                                        <Globe className="w-4 h-4 mr-2" />
-                                        Available 24/7 Worldwide
+                    {/* Modern Hero Section - Same as Services Page */}
+                    <section className="relative py-4 w-full gradient-hero max-h-screen">
+                        <div className="max-w-8xl  px-4 sm:px-8 relative z-10 place-self-stretch ">
+                            <div className="grid lg:grid-cols-2 gap-16 items-center">
+                                {/* Left Content */}
+                                <div
+                                    data-animate-id="hero-content"
+                                    className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                                >
+                                    <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
+                                        <span className="text-blue-600 text-sm font-medium">📞 Ready to Connect?</span>
+                                    </div>
+                                    
+                                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
+                                        <span className="text-slate-800">Let's Turn Your Vision Into</span><br />
+                                        <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Reality</span>
+                                    </h1>
+                                    
+                                    <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                                        Ready to start your next breakthrough project? Whether it's academic research, business innovation, or technical excellence - our expert team is here to make it happen.
+                                    </p>
+                                    
+                                    <div className="flex flex-wrap gap-4 pt-4">
+                                        <Button 
+                                            onClick={() => contactFormRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                                            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                                        >
+                                            Start Your Project <ArrowRight className="ml-2 h-5 w-5" />
+                                        </Button>
+                                        <Button 
+                                            onClick={() => getInTouchRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                                            variant="outline" 
+                                            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
+                                        >
+                                            Get In Touch
+                                        </Button>
                                     </div>
                                 </div>
 
-                                <h1 className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-800 leading-tight transition-all duration-1000 delay-400 ${isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                    Let's Turn Your <span className="text-blue-600">Vision</span><br />Into Reality
-                                </h1>
+                                {/* Right Side - Hero with Floating Elements */}
+                                <div
+                                    data-animate-id="hero-image"
+                                    className={`relative animate-on-scroll ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
+                                >
+                                    <div className="relative w-full flex items-center justify-center">
+                                        {/* Central Hero Image */}
+                                        <div className="relative z-10">
+                                            <img
+                                                src="/contact.svg"
+                                                alt="BSoft Contact Excellence"
+                                                className="aspect-[8/7]"
+                                            />
+                                        </div>
 
-                                <p className={`text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-600 ${isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                    Ready to start your next breakthrough project? Whether it's academic research, business innovation, or technical excellence - our expert team is here to make it happen.
-                                </p>
+                                        {/* Floating Contact Elements */}
+                                        {/* <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                                            <div className="flex items-center space-x-3">
+                                                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                                <span className="text-sm font-semibold text-slate-700">Available 24/7</span>
+                                            </div>
+                                        </div> */}
 
-                                <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 transition-all duration-1000 delay-800 ${isVisible.hero ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                    {/* <Button
-                                        onClick={() => contactFormRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                                        className={`flex items-center gap-3 px-8 py-4 bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-md transform hover:scale-105`}
-                                    >
-                                        <Send className="w-5 h-5" />
-                                        Start Your Project
-                                    </Button> */}
-                                    <Button
-                                        onClick={() => getInTouchRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                                        className="flex items-center gap-3 px-8 py-4 bg-white hover:bg-gray-50 text-gray-700 font-semibold rounded-lg transition-all duration-300 hover:scale-105 shadow-md border border-gray-200"
-                                    >
-                                        <MessageCircle className="w-5 h-5" />
-                                        Get In Touch
-                                    </Button>
+                                        {/* <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                                            <div className="text-center">
+                                                <Target className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                                                <div className="text-2xl font-bold text-slate-800">500+</div>
+                                                <div className="text-xs text-slate-600">Happy Clients</div>
+                                            </div>
+                                        </div>
+
+                                        <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                                            <div className="flex items-center space-x-2">
+                                                <Phone className="w-5 h-5 text-blue-600" />
+                                                <span className="text-sm font-medium text-slate-700">Quick Response</span>
+                                            </div>
+                                        </div>
+
+                                        <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                                            <Globe className="w-6 h-6 text-blue-600 mb-2" />
+                                            <div className="text-lg font-bold text-slate-800">98%</div>
+                                            <div className="text-xs text-slate-600">Success Rate</div>
+                                        </div> */}
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </section>
 
-                    {/* Stats Section - Same style as projects page */}
+                    {/* Stats Section */}
                     <section
                         ref={statsRef}
                         className="py-12 bg-white border-b border-gray-100"
@@ -331,11 +584,12 @@ export default function ContactPage() {
                                 {stats.map((stat, index) => (
                                     <div
                                         key={index}
-                                        className={`text-center group transition-all duration-600 ${isVisible.stats ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                                        style={{ transitionDelay: `${index * 200}ms` }}
+                                        data-animate-id={`stat-${index}`}
+                                        className={`text-center group transition-all duration-600 animate-on-scroll ${isVisible(`stat-${index}`) ? 'animate-bounce-in' : ''}`}
+                                        style={{ animationDelay: `${index * 200}ms` }}
                                     >
-                                        <div className={`relative mb-4`}>
-                                            <div className={`w-16 h-16 ${domainColors.accent} bg-opacity-80 rounded-lg flex items-center justify-center text-white mx-auto shadow-lg group-hover:shadow-xl transition-shadow`}>
+                                        <div className="relative mb-4">
+                                            <div className="w-16 h-16 bg-blue-500 bg-opacity-80 rounded-lg flex items-center justify-center text-white mx-auto shadow-lg group-hover:shadow-xl transition-shadow">
                                                 {stat.icon}
                                             </div>
                                         </div>
@@ -347,25 +601,31 @@ export default function ContactPage() {
                         </div>
                     </section>
 
-                    {/* Contact Info Section - Same card style as projects page */}
-                    <section ref={getInTouchRef} className="bg-gradient-to-r from-gray-50 to-white">
+                    {/* Contact Info Section */}
+                    <section ref={getInTouchRef} className="py-16 bg-slate-50">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className={`text-center mb-16 transition-all duration-800 ${isVisible.getInTouch ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                <h2 className="text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
-                                    Multiple Ways to Connect
+                            <div
+                                data-animate-id="contact-header"
+                                className={`text-center mb-16 animate-on-scroll ${isVisible('contact-header') ? 'animate-fade-in-up' : ''}`}
+                            >
+                                <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
+                                    <span className="text-blue-600 text-sm font-medium">🌟 Multiple Ways to Connect</span>
+                                </div>
+                                
+                                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                                    Let's Build Something <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Amazing Together</span>
                                 </h2>
-                                <div className={`w-24 h-1 bg-gradient-to-r ${domainColors.bg} mx-auto mb-6 rounded-full`}></div>
-                                <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+                                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
                                     Choose the communication method that works best for you. Our dedicated support team is available through multiple channels to ensure you get the help you need, when you need it.
                                 </p>
 
-                                {/* Social Links - Same style as projects page */}
+                                {/* Social Links */}
                                 <div className="flex justify-center gap-4 mt-8">
                                     {socialLinks.map((social) => (
                                         <Link
                                             key={social.name}
                                             to={social.href}
-                                            className={`w-12 h-12 rounded-lg bg-gradient-to-r ${domainColors.bg} bg-opacity-80 flex items-center justify-center text-white hover:scale-110 hover:shadow-lg transition-all duration-300`}
+                                            className="w-12 h-12 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 bg-opacity-80 flex items-center justify-center text-white hover:scale-110 hover:shadow-lg transition-all duration-300"
                                             title={social.name}
                                         >
                                             {social.icon}
@@ -374,45 +634,31 @@ export default function ContactPage() {
                                 </div>
                             </div>
 
-                            {/* Contact Cards - Exact same style as project cards */}
+                            {/* Contact Cards */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                                 {contactInfo.map((info, index) => (
                                     <div
                                         key={index}
-                                        className={`group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-500 p-5 border border-gray-100 hover:border-blue-300 transform hover:-translate-y-1 backdrop-blur-sm relative overflow-hidden ${isVisible.cards[index] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                                        data-animate-id={`contact-card-${index}`}
+                                        className={`glass-service-card rounded-3xl p-8 shadow-xl service-card-hover animate-on-scroll ${isVisible(`contact-card-${index}`) ? 'animate-scale-in' : ''}`}
+                                        style={{ animationDelay: `${index * 200}ms` }}
                                     >
-                                        {/* Gradient overlay on hover - Same as project cards */}
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${domainColors.bg} opacity-0 group-hover:opacity-3 transition-opacity duration-500`}></div>
-
-                                        <div className="relative z-10">
-                                            <div className="flex items-center justify-between mb-3">
-                                                <div className={`${domainColors.light} ${domainColors.text} px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-2`}>
-                                                    <Sparkles className="w-3 h-3" />
-                                                    #{index + 1}
-                                                </div>
-                                            </div>
-
+                                        <div className="text-center">
                                             {/* Icon */}
-                                            <div className={`w-16 h-16 mx-auto mb-6 rounded-xl bg-gradient-to-r ${domainColors.bg} bg-opacity-80 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                                            <div className="w-16 h-16 mx-auto mb-6 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 bg-opacity-80 flex items-center justify-center text-white shadow-lg">
                                                 {info.icon}
                                             </div>
 
-                                            <h3 className="text-lg font-bold text-gray-800 mb-3 leading-tight group-hover:text-blue-600 transition-colors">
+                                            <h3 className="text-2xl font-bold text-slate-800 mb-4">
                                                 {info.title}
                                             </h3>
 
-                                            <p className="text-gray-600 text-sm mb-3 line-clamp-2 leading-relaxed">
+                                            <p className="text-slate-600 mb-4 text-lg font-semibold">
                                                 {info.content}
                                             </p>
 
-                                            <div className="mb-4">
-                                                <div className="flex items-center gap-2 mb-2">
-                                                    <Code className="w-3 h-3 text-gray-500" />
-                                                    <span className="text-xs font-medium text-gray-700">Description:</span>
-                                                </div>
-                                                <span className={`${domainColors.light} ${domainColors.text} px-2 py-1 rounded-md text-xs font-medium border ${domainColors.border}`}>
-                                                    {info.description}
-                                                </span>
+                                            <div className="bg-blue-50 rounded-xl p-4">
+                                                <p className="text-blue-700 text-sm font-medium">{info.description}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -421,32 +667,41 @@ export default function ContactPage() {
                         </div>
                     </section>
 
-                    {/* Contact Form Section - Same card style as projects page */}
-                    <section id="contact-form" ref={contactFormRef} className="py-10 bg-gray-50">
+                    {/* Contact Form Section */}
+                    <section id="contact-form" ref={contactFormRef} className="py-16 gradient-services">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="max-w-6xl mx-auto">
-                                <div className={`text-center mb-12 transition-all duration-1000 ${isVisible.contactForm ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
-                                        Ready to Start Your Project?
+                                <div
+                                    data-animate-id="form-header"
+                                    className={`text-center mb-12 animate-on-scroll ${isVisible('form-header') ? 'animate-fade-in-up' : ''}`}
+                                >
+                                    <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
+                                        <span className="text-blue-600 text-sm font-medium">📝 Start Your Project</span>
+                                    </div>
+                                    
+                                    <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                                        Ready to Transform Your <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision?</span>
                                     </h2>
-                                    <div className={`w-24 h-1 bg-gradient-to-r ${domainColors.bg} mx-auto mb-6 rounded-full`}></div>
-                                    <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                                        Tell us about your vision and let our experts craft the perfect solution for your needs.
+                                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                                        Tell us about your project and let our experts craft the perfect solution for your needs.
                                     </p>
                                 </div>
 
-                                <div className={`bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-1000 delay-200 ${isVisible.contactForm ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+                                <div
+                                    data-animate-id="contact-form"
+                                    className={`glass-service-card rounded-3xl overflow-hidden shadow-2xl animate-on-scroll ${isVisible('contact-form') ? 'animate-scale-in animation-delay-200' : ''}`}
+                                >
                                     <div className="grid grid-cols-1 lg:grid-cols-2">
                                         {/* Form Side */}
                                         <div className="p-8 lg:p-12">
                                             <div className="mb-8">
-                                                <h3 className="text-2xl font-bold text-gray-800 mb-2 flex items-center gap-3">
-                                                    <div className={`${domainColors.light} ${domainColors.text} px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-2`}>
+                                                <h3 className="text-2xl font-bold text-slate-800 mb-2 flex items-center gap-3">
+                                                    <div className="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-2">
                                                         <Send className="w-3 h-3" />
                                                     </div>
                                                     Send us a message
                                                 </h3>
-                                                <p className="text-gray-600">We'll respond within 24 hours</p>
+                                                <p className="text-slate-600">We'll respond within 24 hours</p>
                                             </div>
 
                                             {formStatus.message && (
@@ -462,53 +717,53 @@ export default function ContactPage() {
                                             <form ref={form} onSubmit={sendEmail} className="space-y-6">
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                     <div className="relative">
-                                                        <User className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                                                        <User className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                                                         <input
                                                             type="text"
                                                             name="from_name"
                                                             placeholder="Your Name"
-                                                            className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 transition-all duration-300 hover:bg-white"
+                                                            className="w-full pl-12 pr-4 py-4 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 transition-all duration-300 hover:bg-white"
                                                             required
                                                         />
                                                     </div>
                                                     <div className="relative">
-                                                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                                                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                                                         <input
                                                             type="email"
                                                             name="from_email"
                                                             placeholder="Email Address"
-                                                            className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 transition-all duration-300 hover:bg-white"
+                                                            className="w-full pl-12 pr-4 py-4 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 transition-all duration-300 hover:bg-white"
                                                             required
                                                         />
                                                     </div>
                                                 </div>
 
                                                 <div className="relative">
-                                                    <Smartphone className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                                                    <Smartphone className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
                                                     <input
                                                         type="tel"
                                                         name="from_mobile"
                                                         placeholder="Phone Number"
                                                         pattern="[0-9]{10}"
-                                                        className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 transition-all duration-300 hover:bg-white"
+                                                        className="w-full pl-12 pr-4 py-4 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 transition-all duration-300 hover:bg-white"
                                                         required
                                                     />
                                                 </div>
 
                                                 <div className="relative">
-                                                    <MessageCircle className="absolute left-4 top-6 text-gray-400 w-5 h-5" />
+                                                    <MessageCircle className="absolute left-4 top-6 text-slate-400 w-5 h-5" />
                                                     <textarea
                                                         name="message"
                                                         placeholder="Tell us about your project requirements, timeline, and any specific details..."
                                                         rows={5}
-                                                        className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 transition-all duration-300 hover:bg-white resize-none"
+                                                        className="w-full pl-12 pr-4 py-4 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 transition-all duration-300 hover:bg-white resize-none"
                                                         required
                                                     />
                                                 </div>
 
                                                 <button
                                                     type="submit"
-                                                    className={`w-full bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white py-4 px-4 rounded-lg text-sm font-semibold transition-all duration-300 hover:shadow-md transform hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2`}
+                                                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 bg-opacity-80 text-white py-4 px-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                                     disabled={isSubmitting}
                                                 >
                                                     {isSubmitting ? (
@@ -526,8 +781,8 @@ export default function ContactPage() {
                                             </form>
                                         </div>
 
-                                        {/* Info Side - Same gradient as projects page */}
-                                        <div className={`bg-gradient-to-br ${domainColors.bg} bg-opacity-80 p-8 lg:p-12 text-white relative overflow-hidden`}>
+                                        {/* Info Side */}
+                                        <div className="bg-gradient-to-br from-blue-500 to-blue-600 bg-opacity-80 p-8 lg:p-12 text-white relative overflow-hidden">
                                             <div className="relative z-10">
                                                 <h3 className="text-2xl font-bold mb-6">Let's Build Something Amazing Together</h3>
                                                 <p className="text-blue-100 mb-8 leading-relaxed">
@@ -591,35 +846,48 @@ export default function ContactPage() {
                         </div>
                     </section>
 
-                    {/* CTA Section - Clean background without decorative elements */}
-                    <section className="py-10 bg-white border-t border-gray-100">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                            <div className="max-w-3xl mx-auto">
-                                <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-6">
-                                    Ready to Transform Your Ideas Into Success?
-                                </h2>
-                                <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-                                    Don't let your breakthrough idea remain just a thought. Join our community of successful innovators and let's create something extraordinary together.
-                                </p>
-                                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                    <button
-                                        onClick={() => contactFormRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                                        className={`px-8 py-4 bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:scale-105`}
-                                    >
-                                        Start Your Project Today
-                                    </button>
-                                    <button className="px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-all duration-300 hover:scale-105">
-                                        Schedule Free Consultation
-                                    </button>
+                    {/* CTA Section */}
+                    <section className="py-16 gradient-bg">
+                        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div
+                                data-animate-id="cta-section"
+                                className={`text-center animate-on-scroll ${isVisible('cta-section') ? 'animate-fade-in-up' : ''}`}
+                            >
+                                <div className="glass-card rounded-3xl p-12 shadow-2xl max-w-4xl mx-auto">
+                                    <div className="inline-flex items-center px-6 py-3 bg-blue-50 rounded-full border border-blue-100 mb-8">
+                                        <span className="text-blue-600 text-sm font-medium">🚀 Ready to Transform Your Vision?</span>
+                                    </div>
+                                    
+                                    <h3 className="text-4xl font-bold text-slate-800 mb-6">Your Success Story Starts Here</h3>
+                                    
+                                    <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                                        Join hundreds of successful individuals who've transformed their visions into reality with our expert guidance. Every project becomes a catalyst for greater achievements.
+                                    </p>
+                                    
+                                    {/* Stats Row */}
+                                    <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
+                                            <div className="text-slate-600 font-medium">Success Stories</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">50+</div>
+                                            <div className="text-slate-600 font-medium">Industries Served</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">24/7</div>
+                                            <div className="text-slate-600 font-medium">Expert Support</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </section>
                 </main>
+                
+                {/* WhatsApp Chat Component */}
+                <WhatsAppChat />
             </div>
-
-            {/* WhatsApp Chat Component */}
-            <WhatsAppChat />
         </>
     );
 }

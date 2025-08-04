@@ -460,14 +460,14 @@ export default function ProjectPage() {
                     {/* Central Hero Image */}
                     <div className="relative z-10">
                       <img
-                        src="/choose.jpg"
+                        src="/choose.svg"
                         alt="Project Innovation Excellence"
-                        className="w-80 h-96 object-cover rounded-3xl shadow-2xl"
+                        className="w-full h-full object-cover"
                       />
                     </div>
 
                     {/* Floating Project Elements */}
-                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    {/* <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">50+ Technologies</span>
@@ -493,7 +493,7 @@ export default function ProjectPage() {
                       <Award className="w-6 h-6 text-yellow-500 mb-2" />
                       <div className="text-lg font-bold text-slate-800">Award</div>
                       <div className="text-xs text-slate-600">Winning</div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>

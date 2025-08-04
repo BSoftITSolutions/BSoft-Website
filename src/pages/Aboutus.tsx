@@ -305,14 +305,14 @@ export default function AboutUs() {
                     {/* Central Hero Image */}
                     <div className="relative">
                       <img
-                        src="/aboutus.png"
+                        src="/aboutus.svg"
                         alt="BSoft Success Team"
                         className="w-full h-full object-cover"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    <div className="absolute top-20 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute top-28 left-116  glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">
@@ -333,7 +333,7 @@ export default function AboutUs() {
                       </div>
                     </div> */}
 
-                    <div className="absolute bottom-28 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute bottom-12 left-32 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-2">
                         <Target className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">
