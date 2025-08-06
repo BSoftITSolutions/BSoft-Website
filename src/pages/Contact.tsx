@@ -489,7 +489,7 @@ export default function ContactPage() {
                     {/* Modern Hero Section - Same as Services Page */}
                     <section className="relative py-4 w-full gradient-hero max-h-screen">
                         <div className="max-w-8xl  px-4 sm:px-8 relative z-10 place-self-stretch ">
-                            <div className="grid lg:grid-cols-2 gap-16 items-center">
+                            <div className="grid lg:grid-cols-2 gap-6 items-center">
                                 {/* Left Content */}
                                 <div
                                     data-animate-id="hero-content"
@@ -500,8 +500,8 @@ export default function ContactPage() {
                                     </div>
                                     
                                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
-                                        <span className="text-slate-800">Let's Turn Your Vision Into</span><br />
-                                        <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Reality</span>
+                                        <span className="text-slate-800">Let's Turn Your </span><br />
+                                        <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision Into Reality</span>
                                     </h1>
                                     
                                     <p className="text-xl text-slate-600 leading-relaxed max-w-lg">

@@ -544,7 +544,7 @@ export default function AboutUs() {
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
-                      <div className="w-32 h-32 mx-auto asymmetric-squircle asymmetric-squircle-blue overflow-hidden shadow-xl border-4 border-white">
+                      <div className="w-48 h-48 mx-auto asymmetric-squircle asymmetric-squircle-blue overflow-hidden shadow-xl border-4 border-white">
                         <img
                           src="/founder.jpg"
                           alt="Company Founder"
@@ -560,13 +560,13 @@ export default function AboutUs() {
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-blue-500">
                           <span className="text-2xl font-bold text-white">
-                            SF
+                            AN
                           </span>
                         </div>
                       </div>
                     </div>
                     <h3 className="text-xl font-bold text-slate-800 mb-2">
-                      Saskia Founder
+                      Adinarayana
                     </h3>
                     <p className="text-slate-600 font-medium text-sm mb-4">
                       Founder
@@ -589,7 +589,7 @@ export default function AboutUs() {
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
-                      <div className="w-32 h-32 mx-auto asymmetric-squircle asymmetric-squircle-green overflow-hidden shadow-xl border-4 border-white">
+                      <div className="w-48 h-48 mx-auto asymmetric-squircle asymmetric-squircle-green overflow-hidden shadow-xl border-4 border-white">
                         <img
                           src="/ceo.jpg"
                           alt="Company CEO"
@@ -605,13 +605,13 @@ export default function AboutUs() {
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-green-500">
                           <span className="text-2xl font-bold text-white">
-                            SW
+                            CK
                           </span>
                         </div>
                       </div>
                     </div>
                     <h3 className="text-xl font-bold text-slate-800 mb-2">
-                      Shayne Wallace
+                      Chandra Kala
                     </h3>
                     <p className="text-slate-600 font-medium text-sm mb-4">
                       CEO
@@ -634,7 +634,7 @@ export default function AboutUs() {
                 >
                   <div className="glass-card rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
                     <div className="relative mb-6">
-                      <div className="w-32 h-32 mx-auto asymmetric-squircle asymmetric-squircle-purple overflow-hidden shadow-xl border-4 border-white">
+                      <div className="w-48 h-48 mx-auto asymmetric-squircle asymmetric-squircle-purple overflow-hidden shadow-xl border-4 border-white">
                         <img
                           src="/cto.jpg"
                           alt="Company CTO"
@@ -650,13 +650,13 @@ export default function AboutUs() {
                         />
                         <div className="hidden w-full h-full items-center justify-center bg-purple-500">
                           <span className="text-2xl font-bold text-white">
-                            NA
+                            CS
                           </span>
                         </div>
                       </div>
                     </div>
                     <h3 className="text-xl font-bold text-slate-800 mb-2">
-                      Niko Anderson
+                      Chandra Shekhar
                     </h3>
                     <p className="text-slate-600 font-medium text-sm mb-4">
                       CTO
