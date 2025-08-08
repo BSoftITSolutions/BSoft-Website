@@ -536,7 +536,7 @@ export default function ContactPage() {
                                             <img
                                                 src="/contact.svg"
                                                 alt="BSoft Contact Excellence"
-                                                className="w-full h-[700px] object-cover"
+                                                className="w-full h-[600px] object-cover"
                                             />
                                         </div>
 

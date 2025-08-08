@@ -392,7 +392,7 @@ export default function ScrollAnimatedHomePage() {
                       <img
                         src="/herohomebusiness.png"
                         alt="Professional team collaboration"
-                        className="w-60 md:w-96 h-72 md:h-[400px] object-cover rounded-3xl"
+                        className="w-64 md:w-96 h-80 md:h-[450px] object-cover rounded-3xl"
                       />
                     </div>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { Button } from "@/components/ui/button"
 import WhatsAppChat from "@/components/ui/WhatsAppChat";
-import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Star } from "lucide-react"
+import { ArrowRight, Users, Award, Target, TrendingUp, Box, BarChart3, PieChart, Zap, Star, Rocket, Globe } from "lucide-react"
 import { useNavigate } from 'react-router-dom';
 
 export default function ServicesPage() {
@@ -329,38 +329,38 @@ export default function ServicesPage() {
                       <img
                         src="/choose1.svg"
                         alt="BSoft Services Excellence"
-                        className="w-full h-full object-cover"
+                        className="w-[325px] h-[615px] object-cover"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    {/* <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">All Industries Covered</span>
                       </div>
-                    </div> */}
+                    </div>
 
-                    {/* <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                    <div className="absolute top-40 right-24 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
                       <div className="text-center">
                         <Target className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                         <div className="text-2xl font-bold text-slate-800">100+</div>
                         <div className="text-xs text-slate-600">Service Types</div>
                       </div>
-                    </div> */}
+                    </div>
 
-                    {/* <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
                       <div className="flex items-center space-x-2">
                         <Rocket className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">Custom Solutions</span>
                       </div>
-                    </div> */}
+                    </div>
 
-                    {/* <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
                       <Globe className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">24/7</div>
                       <div className="text-xs text-slate-600">Expert Support</div>
-                    </div> */}
+                    </div>
                   </div>
                 </div>
               </div>
