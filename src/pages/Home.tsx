@@ -386,6 +386,7 @@ export default function ScrollAnimatedHomePage() {
                       : ""
                   }`}
                 >
+                  
                   <div className="relative w-full h-fit lg:h-[500px] flex items-center justify-center">
                     {/* Central Hero Image */}
                     <div className="relative z-10 animate-float">
