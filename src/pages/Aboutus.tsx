@@ -11,6 +11,7 @@ import {
   PieChart,
   // LineChart,
 } from "lucide-react";
+import aboutus from '@/assets/aboutus.svg'
 
 export default function AboutUs() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
@@ -249,7 +250,7 @@ export default function AboutUs() {
         <main className="flex-1">
           {/* Modern Hero Section */}
           <section className="relative py-2 w-full gradient-hero min-h-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
               <div className="grid lg:grid-cols-2 gap-16 items-center min-h-auto">
                 {/* Left Content */}
                 <div
@@ -305,9 +306,9 @@ export default function AboutUs() {
                     {/* Central Hero Image */}
                     <div className="relative">
                       <img
-                        src="/aboutus.svg"
+                        src={aboutus}
                         alt="BSoft Success Team"
-                        className="w-full h-full object-cover"
+                        className="w-[650px] h-[650px] object-cover hidden md:block"
                       />
                     </div>
 
@@ -342,7 +343,7 @@ export default function AboutUs() {
                       </div>
                     </div>
 
-                    <div className="absolute top-64 -right-20 glass-card p-5 rounded-2xl shadow-xl animate-float-slow">
+                    <div className="absolute top-64 right-20 glass-card p-5 rounded-2xl shadow-xl animate-float-slow">
                       <PieChart className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">
                         2,648
