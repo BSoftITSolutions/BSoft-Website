@@ -281,16 +281,18 @@ export default function ServicesPage() {
       <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
           {/* Modern Hero Section */}
-          <section className="relative py-4 w-full gradient-hero min-h-[700px]">
-            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-auto">
+          <section className="mx-auto relative py-4 w-full gradient-hero min-h-fit">
+            <div className="px-4 sm:px-6 lg:px-8 relative z-10 items-center justify-center flex">
+              <div className="max-w-8xl grid lg:grid-cols-2 gap-8 md:gap-16 min-h-fit w-full ">
                 {/* Left Content */}
-                <div
+               <div
                   data-animate-id="hero-content"
-                  className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                  className={`space-y-4 md:space-y-8 text-center lg:text-left animate-on-scroll ${
+                    isVisible("hero-content") ? "animate-fade-in-left" : ""
+                  }`}
                 >
-                  <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
-                    <span className="text-blue-600 text-sm font-medium">🚀 Solutions for Every Dream</span>
+                  <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
+                    <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">🚀 Solutions for Every Dream</span>
                   </div>
                   
                   <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
@@ -298,7 +300,7 @@ export default function ServicesPage() {
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Extraordinary Results</span>
                   </h1>
                   
-                  <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
                     Whether you're advancing your education, growing your business, or pursuing innovation - our comprehensive services ensure success across every field and industry.
                   </p>
                   
@@ -321,27 +323,27 @@ export default function ServicesPage() {
                 {/* Right Side - Hero with Floating Elements */}
                 <div
                   data-animate-id="hero-image"
-                  className={`relative animate-on-scroll ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
+                  className={`relative animate-on-scroll hidden lg:block ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
                 >
                   <div className="relative w-full h-[600px] flex items-center justify-center">
                     {/* Central Hero Image */}
                     <div className="relative z-10">
                       <img
-                        src="/choose1.svg"
+                        src="/choose1.png"
                         alt="BSoft Services Excellence"
-                        className="w-[325px] h-[615px] object-cover"
+                        className="w-[325px] h-[615px] object-cover hidden md:block"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20 hidden md:block">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">All Industries Covered</span>
                       </div>
                     </div>
 
-                    <div className="absolute top-40 right-24 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                    <div className="absolute top-40 right-24 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20 hidden md:block">
                       <div className="text-center">
                         <Target className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                         <div className="text-2xl font-bold text-slate-800">100+</div>
@@ -349,14 +351,14 @@ export default function ServicesPage() {
                       </div>
                     </div>
 
-                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20 hidden md:block">
                       <div className="flex items-center space-x-2">
                         <Rocket className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">Custom Solutions</span>
                       </div>
                     </div>
 
-                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20 hidden md:block">
                       <Globe className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">24/7</div>
                       <div className="text-xs text-slate-600">Expert Support</div>
@@ -372,7 +374,7 @@ export default function ServicesPage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div
                 data-animate-id="services-header"
-                className={`text-center mb-10 animate-on-scroll ${isVisible('services-header') ? 'animate-fade-in-up' : ''}`}
+                className={`text-center mb-10 animate-on-scroll  ${isVisible('services-header') ? 'animate-fade-in-up' : ''}`}
               >
                 <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
                   <span className="text-blue-600 text-sm font-medium">🎯 Comprehensive Solutions</span>

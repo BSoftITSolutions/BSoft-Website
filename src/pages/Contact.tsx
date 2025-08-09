@@ -487,16 +487,18 @@ export default function ContactPage() {
             <div className="flex min-h-screen flex-col overflow-hidden">
                 <main className="flex-1">
                     {/* Modern Hero Section - Same as Services Page */}
-                    <section className="relative py-4 w-full gradient-hero max-h-screen">
-                        <div className="max-w-8xl  px-4 sm:px-8 relative z-10 place-self-stretch ">
-                            <div className="grid lg:grid-cols-2 gap-6 items-center">
+                    <section className="mx-auto relative py-4 w-full gradient-hero min-h-fit">
+                    <div className="px-4 sm:px-6 lg:px-8 relative z-10 items-center justify-center flex">
+                    <div className="max-w-8xl grid lg:grid-cols-2 gap-8 md:gap-16 min-h-fit w-full ">
                                 {/* Left Content */}
-                                <div
-                                    data-animate-id="hero-content"
-                                    className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                            <div
+                                data-animate-id="hero-content"
+                                className={`space-y-4 md:space-y-8 text-center lg:text-left animate-on-scroll ${
+                                    isVisible("hero-content") ? "animate-fade-in-left" : ""
+                                }`}
                                 >
-                                    <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
-                                        <span className="text-blue-600 text-sm font-medium">📞 Ready to Connect?</span>
+                                        <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
+                                        <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">📞 Ready to Connect?</span>
                                     </div>
                                     
                                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
@@ -504,7 +506,7 @@ export default function ContactPage() {
                                         <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision Into Reality</span>
                                     </h1>
                                     
-                                    <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                                    <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
                                         Ready to start your next breakthrough project? Whether it's academic research, business innovation, or technical excellence - our expert team is here to make it happen.
                                     </p>
                                     
@@ -534,9 +536,9 @@ export default function ContactPage() {
                                         {/* Central Hero Image */}
                                         <div className="relative z-10">
                                             <img
-                                                src="/contact.svg"
+                                                src="/contact.png"
                                                 alt="BSoft Contact Excellence"
-                                                className="w-full h-[600px] object-cover"
+                                                className="w-full h-[600px] object-cover hidden md:block"
                                             />
                                         </div>
 

@@ -11,7 +11,7 @@ import {
   PieChart,
   // LineChart,
 } from "lucide-react";
-import aboutus from '@/assets/aboutus.svg'
+// import aboutus from '@/assets/aboutus.svg'
 
 export default function AboutUs() {
   const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
@@ -250,22 +250,22 @@ export default function AboutUs() {
         <main className="flex-1">
           {/* Modern Hero Section */}
           <section className="relative py-2 w-full gradient-hero min-h-auto">
-            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-auto">
+            <div className="px-4 sm:px-6 lg:px-8 relative z-10 items-center justify-center flex">
+              <div className="max-w-8xl grid lg:grid-cols-2 gap-8 md:gap-16 min-h-fit w-full ">
                 {/* Left Content */}
-                <div
+               <div
                   data-animate-id="hero-content"
-                  className={`space-y-8 animate-on-scroll ${
+                  className={`space-y-4 md:space-y-8 text-center lg:text-left animate-on-scroll ${
                     isVisible("hero-content") ? "animate-fade-in-left" : ""
                   }`}
                 >
-                  <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
-                    <span className="text-blue-600 text-sm font-medium">
+                  <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
+                    <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">
                       ✨ Founded by innovators
                     </span>
                   </div>
 
-                  <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
                     <span className="text-slate-800">The Team That Turns</span>
                     <br />
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
@@ -273,21 +273,21 @@ export default function AboutUs() {
                     </span>
                   </h1>
 
-                  <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
                     Founded by innovators, trusted by dreamers worldwide. We
                     understand that every extraordinary achievement starts with
                     a bold vision and the right support team.
                   </p>
 
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    <Button onClick={() => navigate("/services")} className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
+                  <div className="flex flex-wrap justify-center items-center lg:justify-start gap-3 md:gap-4 pt-2 md:pt-4">
+                    <Button onClick={() => navigate("/services")} 
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
                       Our Services <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                     <Button
                       onClick={() => navigate("/contact")}
                       variant="outline"
-                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
-                    >
+                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-4 py-2 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-sm md:text-lg">
                       Contact Us
                     </Button>
                   </div>
@@ -306,14 +306,14 @@ export default function AboutUs() {
                     {/* Central Hero Image */}
                     <div className="relative">
                       <img
-                        src={aboutus}
+                        src="aboutus.png"
                         alt="BSoft Success Team"
                         className="w-[650px] h-[650px] object-cover hidden md:block"
                       />
                     </div>
 
                     {/* Floating Dashboard Elements */}
-                    <div className="absolute top-28 left-116  glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute top-28 left-116  glass-card p-4 rounded-2xl shadow-xl animate-float z-20 hidden md:block">
                       <div className="flex items-center space-x-3">
                         <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                         <span className="text-sm font-semibold text-slate-700">
@@ -334,7 +334,7 @@ export default function AboutUs() {
                       </div>
                     </div> */}
 
-                    <div className="absolute bottom-12 left-32 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                    <div className="absolute bottom-12 left-32 glass-card p-4 rounded-2xl shadow-xl animate-float z-20 hidden md:block">
                       <div className="flex items-center space-x-2">
                         <Target className="w-5 h-5 text-blue-600" />
                         <span className="text-sm font-medium text-slate-700">
@@ -343,7 +343,7 @@ export default function AboutUs() {
                       </div>
                     </div>
 
-                    <div className="absolute top-64 right-20 glass-card p-5 rounded-2xl shadow-xl animate-float-slow">
+                    <div className="absolute top-64 right-20 glass-card p-5 rounded-2xl shadow-xl animate-float-slow hidden md:block">
                       <PieChart className="w-6 h-6 text-blue-600 mb-2" />
                       <div className="text-lg font-bold text-slate-800">
                         2,648
@@ -361,7 +361,7 @@ export default function AboutUs() {
           {/* About Section - Modern Cards */}
           <section className="py-8 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="f;rx items-center justify-center gap-16 items-center">
+              <div className="f;rx items-center justify-center gap-16">
                 <div
                   data-animate-id="about-content"
                   className={`animate-on-scroll text-center ${

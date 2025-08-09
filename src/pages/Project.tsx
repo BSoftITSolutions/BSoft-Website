@@ -414,16 +414,18 @@ export default function ProjectPage() {
       <div className="flex min-h-screen flex-col overflow-hidden">
         <main className="flex-1">
           {/* Modern Hero Section */}
-          <section className="relative py-4 w-full gradient-hero min-h-[700px]">
-            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+          <section className="mx-auto relative py-4 w-full gradient-hero min-h-fit">
+            <div className="px-4 sm:px-6 lg:px-8 relative z-10 items-center justify-center flex">
+              <div className="max-w-8xl grid lg:grid-cols-2 gap-8 md:gap-16 min-h-fit w-full ">
                 {/* Left Content */}
-                <div
+                 <div
                   data-animate-id="hero-content"
-                  className={`space-y-8 animate-on-scroll ${isVisible('hero-content') ? 'animate-fade-in-left' : ''}`}
+                  className={`space-y-4 md:space-y-8 text-center lg:text-left animate-on-scroll ${
+                    isVisible("hero-content") ? "animate-fade-in-left" : ""
+                  }`}
                 >
-                  <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100">
-                    <span className="text-blue-600 text-sm font-medium">🚀 Innovation Without Boundaries</span>
+                  <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
+                    <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">🚀 Innovation Without Boundaries</span>
                   </div>
 
                   <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
@@ -454,15 +456,15 @@ export default function ProjectPage() {
                 {/* Right Side - Hero with Image */}
                 <div
                   data-animate-id="hero-image"
-                  className={`relative animate-on-scroll ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
+                  className={`relative animate-on-scroll hidden lg:block ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
                 >
                   <div className="relative w-full h-[600px] flex items-center justify-center">
                     {/* Central Hero Image */}
                     <div className="relative z-10">
                       <img
-                        src="/choose.svg"
+                        src="/choose.png"
                         alt="Project Innovation Excellence"
-                        className="w-full h-[550px] object-cover"
+                        className="w-full h-[550px] object-cover hidden md:block"
                       />
                     </div>
 
