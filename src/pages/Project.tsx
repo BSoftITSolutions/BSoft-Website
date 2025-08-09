@@ -428,12 +428,12 @@ export default function ProjectPage() {
                     <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">🚀 Innovation Without Boundaries</span>
                   </div>
 
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
+                  <h1 className="text-heading hero-title">
                     Transform Ideas Into<br />
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Revolutionary Projects</span>
                   </h1>
 
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
+                  <p className=" text-slate-600 leading-relaxed text-subheading">
                     Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
                   </p>
 
@@ -513,10 +513,10 @@ export default function ProjectPage() {
                   <span className="text-blue-600 text-sm font-medium">⚡ Technology Domains</span>
                 </div>
 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading text-slate-800 mb-6">
                   Expertise That Spans <span className="text-blue-600">Every Innovation</span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   From artificial intelligence revolutionizing healthcare to cloud solutions transforming businesses - our expertise empowers success across every field of human endeavor.
                 </p>
               </div>
@@ -543,7 +543,7 @@ export default function ProjectPage() {
 
                         <h3 className="text-xl font-bold text-slate-800 mb-4">{domain.title}</h3>
 
-                        <p className="text-slate-600 leading-relaxed mb-6 text-sm">
+                        <p className="text-slate-600 leading-relaxed mb-6 text-subheading">
                           Transform your ideas with cutting-edge {domain.domain.toLowerCase()} solutions that deliver real-world impact across industries.
                         </p>
 
@@ -583,10 +583,10 @@ export default function ProjectPage() {
                   <span className="text-blue-600 text-sm font-medium">🎯 Project Categories</span>
                 </div>
 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading text-slate-800 mb-6">
                   Transform <span className="text-blue-600">Every Vision</span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   From academic breakthroughs to business innovations, our projects span every field where excellence matters.
                 </p>
               </div>
@@ -744,11 +744,11 @@ export default function ProjectPage() {
                     <span className="text-green-600 text-sm font-medium">🌟 Proven Excellence</span>
                   </div>
 
-                  <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  <h2 className="text-heading text-slate-800 mb-6">
                     Why Our <span className="text-blue-600">Projects Succeed?</span>
                   </h2>
 
-                  <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
                     Every project is a partnership in innovation. We don't just deliver solutions - we create transformative experiences that advance careers, build businesses, and change industries.
                   </p>
 
@@ -789,9 +789,9 @@ export default function ProjectPage() {
                     <span className="text-blue-600 text-sm font-medium">🚀 Ready to Build the Future?</span>
                   </div>
 
-                  <h3 className="text-4xl font-bold text-slate-800 mb-6">Your Breakthrough Project Starts Here</h3>
+                  <h3 className="text-heading text-slate-800 mb-6">Your Breakthrough Project Starts Here</h3>
 
-                  <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                  <p className="text-subheading text-slate-600 mb-8 max-w-2xl mx-auto">
                     Join the innovators, researchers, and visionaries who've transformed their ideas into industry-changing realities. Your next breakthrough is waiting.
                   </p>
 
@@ -814,15 +814,15 @@ export default function ProjectPage() {
                   {/* Stats Row */}
                   <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
                     <div className="text-center">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">500+</div>
+                      <div className="text-numeric text-blue-600 mb-2">500+</div>
                       <div className="text-slate-600 font-medium">Projects Delivered</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">50+</div>
+                      <div className="text-numeric text-blue-600 mb-2">50+</div>
                       <div className="text-slate-600 font-medium">Technologies Mastered</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">98%</div>
+                      <div className="text-numeric text-blue-600 mb-2">98%</div>
                       <div className="text-slate-600 font-medium">Success Rate</div>
                     </div>
                   </div>

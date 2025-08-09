@@ -91,7 +91,11 @@ module.exports = {
             {},
         },
         ".text-subheading": {
-          "@apply text-[12px] sm:text-[12px] md:text-[16px] lg:text-[20px] xl:text-[20px]":
+          "@apply text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed":
+            {},
+        },
+        ".text-numeric": {
+          "@apply text-xl sm:text-xl md:text-2xl lg:text-4xl xl:text-4xl font-bold leading-tight":
             {},
         },
       });

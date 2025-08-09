@@ -295,12 +295,12 @@ export default function ServicesPage() {
                     <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">🚀 Solutions for Every Dream</span>
                   </div>
                   
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
+                  <h1 className="text-heading hero-title">
                     <span className="text-slate-800">Transform Your Vision Into</span><br />
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Extraordinary Results</span>
                   </h1>
                   
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
+                  <p className="text-subheading text-slate-600">
                     Whether you're advancing your education, growing your business, or pursuing innovation - our comprehensive services ensure success across every field and industry.
                   </p>
                   
@@ -380,10 +380,10 @@ export default function ServicesPage() {
                   <span className="text-blue-600 text-sm font-medium">🎯 Comprehensive Solutions</span>
                 </div>
                 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading text-slate-800 mb-6">
                   Solutions for <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Every Industry</span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   From students to CEOs, from startups to enterprises - we deliver tailored solutions that drive success across every field and aspiration.
                 </p>
               </div>
@@ -409,7 +409,7 @@ export default function ServicesPage() {
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800">Complete Project Solutions</h3>
                     </div>
-                    <p className="text-slate-600 leading-relaxed mb-6">
+                    <p className="text-slate-600 leading-relaxed mb-6 text-subheading">
                       Transform any idea into reality. Whether it's academic research, business solutions, or product development - our expert team provides end-to-end support across all fields.
                     </p>
                     <div className="bg-blue-50 rounded-xl p-4">
@@ -438,7 +438,7 @@ export default function ServicesPage() {
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800">Research & Intelligence</h3>
                     </div>
-                    <p className="text-slate-600 leading-relaxed mb-6">
+                    <p className="text-slate-600 leading-relaxed mb-6 text-subheading">
                       Uncover insights that drive success. From market research to academic studies, we turn information into actionable intelligence for breakthrough discoveries.
                     </p>
                     <div className="bg-blue-50 rounded-xl p-4">
@@ -467,7 +467,7 @@ export default function ServicesPage() {
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800">Content That Converts</h3>
                     </div>
-                    <p className="text-slate-600 leading-relaxed mb-6">
+                    <p className="text-slate-600 leading-relaxed mb-6 text-subheading">
                       Create compelling content that captures attention and drives results. From technical documentation to business proposals - every word works toward success.
                     </p>
                     <div className="bg-blue-50 rounded-xl p-4">
@@ -490,10 +490,10 @@ export default function ServicesPage() {
                   <span className="text-blue-600 text-sm font-medium">⚡ What We Offer</span>
                 </div>
                 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading text-slate-800 mb-6">
                   Everything You Need to <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Succeed</span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   Our comprehensive platform is equipped with everything you need to transform your ideas into reality, regardless of your field or industry.
                 </p>
               </div>
@@ -509,7 +509,7 @@ export default function ServicesPage() {
                     <img src="/customized-projects-icon.png" alt="Project Development" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Project Development & Innovation</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     Every project is unique. Our customized approach ensures solutions designed specifically for your success, whether you're a student or business leader.
                   </p>
                 </div>
@@ -524,7 +524,7 @@ export default function ServicesPage() {
                     <img src="/paper-publishing-icon.png" alt="Paper Publishing" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Paper Publishing & Recognition</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     From academic journals to industry publications - we help you share your expertise with the world and build your professional reputation.
                   </p>
                 </div>
@@ -539,7 +539,7 @@ export default function ServicesPage() {
                     <img src="/homework-help-icon.png" alt="Expert Guidance" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Expert Guidance</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     Success doesn't wait for business hours. Our experts are available around the clock for technical challenges and immediate consultation.
                   </p>
                 </div>
@@ -554,7 +554,7 @@ export default function ServicesPage() {
                     <img src="/technical-assistance-icon.png" alt="Technical Assistance" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Technical Assistance</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     Multidisciplinary expertise across sectors, ensuring you get specialized knowledge for your specific field and requirements.
                   </p>
                 </div>
@@ -569,7 +569,7 @@ export default function ServicesPage() {
                     <img src="/reports-presentations-icon.png" alt="Presentations & Reports" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Presentations & Reports</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     Strategic support and practical tools for career advancement, business growth, and professional transitions.
                   </p>
                 </div>
@@ -584,7 +584,7 @@ export default function ServicesPage() {
                     <img src="/content-moderation-icon.png" alt="Content Writing" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-800 mb-4 text-center">Content Writing</h3>
-                  <p className="text-slate-600 text-center leading-relaxed">
+                  <p className="text-slate-600 text-center leading-relaxed text-subheading">
                     Stay ahead with cutting-edge research, innovative methodologies, and forward-thinking strategies that position you as a leader.
                   </p>
                 </div>
@@ -640,11 +640,11 @@ export default function ServicesPage() {
                     <span className="text-green-600 text-sm font-medium">🌟 Trusted Excellence</span>
                   </div>
                   
-                  <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  <h2 className="text-heading text-slate-800 mb-6">
                     Why Choose <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">BSoft?</span>
                   </h2>
                   
-                  <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
                     At BSoft, we believe every vision deserves expert support. Whether you're advancing your education, growing your business, or pursuing innovation - we create the environment where your expertise flourishes.
                   </p>
                   
@@ -685,9 +685,9 @@ export default function ServicesPage() {
                     <span className="text-blue-600 text-sm font-medium">🚀 Ready to Transform Your Vision?</span>
                   </div>
                   
-                  <h3 className="text-4xl font-bold text-slate-800 mb-6">Your Success Story Starts Here</h3>
+                  <h3 className="text-heading text-slate-800 mb-6">Your Success Story Starts Here</h3>
                   
-                  <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                  <p className="text-subheading text-slate-600 mb-8 max-w-2xl mx-auto">
                     Join hundreds of successful individuals who've transformed their visions into reality with our expert guidance. Every project becomes a catalyst for greater achievements.
                   </p>
                   
@@ -708,15 +708,15 @@ export default function ServicesPage() {
                   {/* Stats Row */}
                   <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
                     <div className="text-center">
-                      <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
                       <div className="text-slate-600 font-medium">Success Stories</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">50+</div>
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">50+</div>
                       <div className="text-slate-600 font-medium">Industries Served</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">24/7</div>
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">24/7</div>
                       <div className="text-slate-600 font-medium">Expert Support</div>
                     </div>
                   </div>

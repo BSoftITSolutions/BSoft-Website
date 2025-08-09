@@ -501,7 +501,7 @@ export default function ContactPage() {
                                         <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">📞 Ready to Connect?</span>
                                     </div>
                                     
-                                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight hero-title">
+                                    <h1 className="text-heading hero-title">
                                         <span className="text-slate-800">Let's Turn Your </span><br />
                                         <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision Into Reality</span>
                                     </h1>
@@ -510,17 +510,17 @@ export default function ContactPage() {
                                         Ready to start your next breakthrough project? Whether it's academic research, business innovation, or technical excellence - our expert team is here to make it happen.
                                     </p>
                                     
-                                    <div className="flex flex-wrap gap-4 pt-4">
+                                    <div className="flex flex-row gap-4 pt-4">
                                         <Button 
                                             onClick={() => contactFormRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                                            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white md:px-6 md:py-3 md:text-sm px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 lg:text-lg xl:text-lg"
                                         >
                                             Start Your Project <ArrowRight className="ml-2 h-5 w-5" />
                                         </Button>
                                         <Button 
                                             onClick={() => getInTouchRef.current?.scrollIntoView({ behavior: 'smooth' })}
                                             variant="outline" 
-                                            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
+                                            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white md:px-6 md:py-3 md:text-sm px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 lg:text-lg xl:text-lg"
                                         >
                                             Get In Touch
                                         </Button>
@@ -614,10 +614,10 @@ export default function ContactPage() {
                                     <span className="text-blue-600 text-sm font-medium">🌟 Multiple Ways to Connect</span>
                                 </div>
                                 
-                                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                                <h2 className="text-heading text-slate-800 mb-6">
                                     Let's Build Something <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Amazing Together</span>
                                 </h2>
-                                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                                     Choose the communication method that works best for you. Our dedicated support team is available through multiple channels to ensure you get the help you need, when you need it.
                                 </p>
 
@@ -681,10 +681,10 @@ export default function ContactPage() {
                                         <span className="text-blue-600 text-sm font-medium">📝 Start Your Project</span>
                                     </div>
                                     
-                                    <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                                    <h2 className="text-heading text-slate-800 mb-6">
                                         Ready to Transform Your <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Vision?</span>
                                     </h2>
-                                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                                    <p className="text-subheading text-slate-600 max-w-2xl mx-auto">
                                         Tell us about your project and let our experts craft the perfect solution for your needs.
                                     </p>
                                 </div>
@@ -787,7 +787,7 @@ export default function ContactPage() {
                                         <div className="bg-gradient-to-br from-blue-500 to-blue-600 bg-opacity-80 p-8 lg:p-12 text-white relative overflow-hidden">
                                             <div className="relative z-10">
                                                 <h3 className="text-2xl font-bold mb-6">Let's Build Something Amazing Together</h3>
-                                                <p className="text-blue-100 mb-8 leading-relaxed">
+                                                <p className="text-blue-100 mb-8 leading-relaxed text-subheading">
                                                     Join hundreds of successful clients who've transformed their ideas into reality with our expert guidance and innovative solutions.
                                                 </p>
 
@@ -860,24 +860,24 @@ export default function ContactPage() {
                                         <span className="text-blue-600 text-sm font-medium">🚀 Ready to Transform Your Vision?</span>
                                     </div>
                                     
-                                    <h3 className="text-4xl font-bold text-slate-800 mb-6">Your Success Story Starts Here</h3>
+                                    <h3 className="text-heading text-slate-800 mb-6">Your Success Story Starts Here</h3>
                                     
-                                    <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                                    <p className="text-subheading text-slate-600 mb-8 max-w-2xl mx-auto">
                                         Join hundreds of successful individuals who've transformed their visions into reality with our expert guidance. Every project becomes a catalyst for greater achievements.
                                     </p>
                                     
                                     {/* Stats Row */}
                                     <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
                                         <div className="text-center">
-                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
+                                            <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">500+</div>
                                             <div className="text-slate-600 font-medium">Success Stories</div>
                                         </div>
                                         <div className="text-center">
-                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">50+</div>
+                                            <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">50+</div>
                                             <div className="text-slate-600 font-medium">Industries Served</div>
                                         </div>
                                         <div className="text-center">
-                                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">24/7</div>
+                                            <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">24/7</div>
                                             <div className="text-slate-600 font-medium">Expert Support</div>
                                         </div>
                                     </div>

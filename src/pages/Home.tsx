@@ -344,7 +344,7 @@ export default function ScrollAnimatedHomePage() {
                     </span>
                   </div>
 
-                    <h1 className=" text-heading hero-title">
+                    <h1 className="text-heading hero-title">
                       <span className="text-slate-800">Transform Your</span>
                       <br />
                       <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
@@ -352,7 +352,7 @@ export default function ScrollAnimatedHomePage() {
                       </span>
                     </h1>
 
-                  <div className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed max-w-4xl content-text">
+                  <div className="text-subheading">
                     From student projects to business innovations, from research
                     breakthroughs to personal dreams - we turn ideas into
                     success stories. Whether you're a student, professional,
@@ -455,7 +455,7 @@ export default function ScrollAnimatedHomePage() {
                   </span>
                 </div>
 
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-2 md:mb-4section-title">
+                <h2 className="text-heading text-slate-800 mb-2 md:mb-4section-title">
                   Proven{" "}
                   <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                     Results
@@ -503,13 +503,13 @@ export default function ScrollAnimatedHomePage() {
                   </span>
                 </div>
 
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-4 md:mb-6 section-title">
+                <h2 className="text-heading text-slate-800 mb-4 md:mb-6 section-title">
                   Comprehensive{" "}
                   <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                     Solutions
                   </span>
                 </h2>
-                <p className="text-base md:text-xl text-slate-600 max-w-4xl mx-auto content-text">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto content-text">
                   Whether you're a student pursuing academic excellence, a
                   professional advancing your career, an entrepreneur building
                   the next big thing, or a researcher changing the world - we
@@ -616,14 +616,14 @@ export default function ScrollAnimatedHomePage() {
                       </span>
                     </div>
 
-                    <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-6 section-title">
+                    <h2 className="text-heading text-slate-800 mb-3 md:mb-6 section-title">
                       Every Individual Has{" "}
                       <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                         Extraordinary Potential
                       </span>
                     </h2>
 
-                    <p className="text-sm md:text-lg text-slate-600 mb-4 md:mb-8 leading-relaxed content-text">
+                    <p className="text-subheading text-slate-600 mb-4 md:mb-8 leading-relaxed content-text">
                       At BSoft, we believe every individual has the potential to
                       create something extraordinary. Whether you're advancing
                       your education, building your career, launching a
@@ -734,14 +734,14 @@ export default function ScrollAnimatedHomePage() {
                       </span>
                     </div>
 
-                    <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-3 md:mb-6 section-title">
+                    <h2 className="text-heading font-bold text-slate-800 mb-3 md:mb-6 section-title">
                       Complete{" "}
                       <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                         Success Ecosystem
                       </span>
                     </h2>
 
-                    <p className="text-sm md:text-lg text-slate-600 mb-4 md:mb-8 leading-relaxed content-text">
+                    <p className="text-subheading text-slate-600 mb-4 md:mb-8 leading-relaxed content-text">
                       From cutting-edge technology solutions to expert
                       mentorship, from comprehensive research methodologies to
                       creative design tools - we provide the complete ecosystem
@@ -789,14 +789,14 @@ export default function ScrollAnimatedHomePage() {
                       </span>
                     </div>
 
-                    <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-3 md:mb-6 section-title">
+                    <h2 className="text-heading text-white mb-3 md:mb-6 section-title">
                       Quality Without{" "}
                       <span className="bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
                         Compromise
                       </span>
                     </h2>
 
-                    <p className="text-sm md:text-lg text-slate-300 mb-3 md:mb-6 leading-relaxed content-text">
+                    <p className="text-subheading text-slate-300 mb-3 md:mb-6 leading-relaxed content-text">
                       We believe that access to expert guidance and
                       professional-grade solutions shouldn't be limited by
                       budget. Whether you're a student working on your thesis, a
@@ -805,7 +805,7 @@ export default function ScrollAnimatedHomePage() {
                       get the quality you deserve.
                     </p>
 
-                    <p className="text-xs md:text-base text-slate-400 mb-4 md:mb-8">
+                    <p className="text-subheading text-center text-slate-300 mb-4 md:mb-8 leading-relaxed">
                       From individual projects to enterprise solutions, we offer
                       transparent pricing with no hidden costs. Let us help you
                       achieve your goals without compromising on quality or your

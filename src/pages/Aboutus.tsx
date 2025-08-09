@@ -374,21 +374,21 @@ export default function AboutUs() {
                     </span>
                   </div>
 
-                  <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  <h2 className="text-heading text-slate-800 mb-6">
                     We're Your{" "}
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                       Success Partners
                     </span>
                   </h2>
 
-                  <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
                     What began as passionate problem-solvers helping peers has
                     evolved into a comprehensive success ecosystem. We've
                     empowered students, entrepreneurs, professionals, and
                     businesses to achieve extraordinary results.
                   </p>
 
-                  <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
                     Our mission: democratize success by making expert guidance
                     and professional support accessible to anyone with a dream.
                     Every project becomes a catalyst for greater achievements.
@@ -467,14 +467,14 @@ export default function AboutUs() {
                     </span>
                   </div>
 
-                  <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                  <h2 className="text-heading text-slate-800 mb-6">
                     Innovation Knows{" "}
                     <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                       No Boundaries
                     </span>
                   </h2>
 
-                  <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
                     At BSoft, we believe that innovation knows no boundaries.
                     Whether you're a student pushing academic frontiers, a
                     professional advancing your field, an entrepreneur
@@ -521,13 +521,13 @@ export default function AboutUs() {
                   </span>
                 </div>
 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading text-slate-800 mb-6">
                   Visionary{" "}
                   <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                     Leaders
                   </span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   Visionary leaders who've built BSoft from the ground up. Our
                   founders bring decades of industry experience and a passion
                   for transforming dreams into reality.
@@ -681,10 +681,10 @@ export default function AboutUs() {
                 }`}
               >
                 <div className="glass-card rounded-3xl p-12 shadow-2xl max-w-3xl mx-auto">
-                  <h3 className="text-3xl font-bold text-slate-800 mb-4">
+                  <h3 className="text-heading text-slate-800 mb-4">
                     Ready to Work with Us?
                   </h3>
-                  <p className="text-lg text-slate-600 mb-8">
+                  <p className="text-subheading text-slate-600 mb-8">
                     Join hundreds of successful individuals who've transformed
                     their visions into reality with our expert guidance.
                   </p>
@@ -711,13 +711,13 @@ export default function AboutUs() {
                   </span>
                 </div>
 
-                <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6">
+                <h2 className="text-heading font-bold text-slate-800 mb-6">
                   Stories That{" "}
                   <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                     Inspire Greatness
                   </span>
                 </h2>
-                <p className="text-xl text-slate-600 max-w-4xl mx-auto">
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
                   From students to executives, from researchers to entrepreneurs
                   - discover how BSoft has transformed lives, careers, and
                   entire industries.
@@ -790,7 +790,7 @@ export default function AboutUs() {
                       {/* <div className="text-blue-500 text-5xl font-light">
                         "
                       </div> */}
-                      <p className="text-slate-600 leading-relaxed">
+                      <p className="text-slate-600 text-subheading leading-relaxed">
                         {testimonial.content}
                       </p>
                     </div>
@@ -843,7 +843,7 @@ export default function AboutUs() {
 
                   <div className="grid grid-cols-3 gap-8 text-center">
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
                         500+
                       </div>
                       <div className="text-slate-600 font-medium">
@@ -851,7 +851,7 @@ export default function AboutUs() {
                       </div>
                     </div>
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
                         200+
                       </div>
                       <div className="text-slate-600 font-medium">
@@ -859,7 +859,7 @@ export default function AboutUs() {
                       </div>
                     </div>
                     <div>
-                      <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
+                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
                         98%
                       </div>
                       <div className="text-slate-600 font-medium">
