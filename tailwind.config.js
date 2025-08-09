@@ -87,11 +87,12 @@ module.exports = {
     function ({ addComponents }) {
       addComponents({
         ".text-heading": {
-          "@apply text-[24px] sm:text-[24px] md:text-[36px] lg:text-[42px] xl:text-[54px] font-bold":
+          "@apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight":
             {},
         },
         ".text-subheading": {
-          "@apply text-[12px] sm:text-[12px] md:text-[16px] lg:text-[20px] xl:text-[20px]":{}
+          "@apply text-[12px] sm:text-[12px] md:text-[16px] lg:text-[20px] xl:text-[20px]":
+            {},
         },
       });
     },
