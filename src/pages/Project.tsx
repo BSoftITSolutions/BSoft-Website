@@ -437,20 +437,15 @@ export default function ProjectPage() {
                     Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
                   </p>
 
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    <Button
-                      onClick={() => navigate('/projects#domains')}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
-                    >
-                      Explore Projects <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                    {/* <Button
-                      variant="outline"
-                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
-                    >
-                      Start Your Project
-                    </Button> */}
-                  </div>
+                <div className="flex flex-wrap gap-4 pt-4 justify-center sm:justify-start">
+                  <Button
+                    onClick={() => navigate('/projects#domains')}
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                  >
+                    Explore Projects <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+
                 </div>
 
                 {/* Right Side - Hero with Image */}

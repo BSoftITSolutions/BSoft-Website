@@ -237,53 +237,54 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onViewDetails, viewM
   
   if (viewMode === 'list') {
     return (
-      <div className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 p-5 border border-gray-100 hover:border-blue-300 backdrop-blur-sm">
+        <div className="group bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 p-4 border border-gray-100 hover:border-blue-300 backdrop-blur-sm">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <div className="flex items-center gap-3 mb-3">
-              <div className={`${domainColors.light} ${domainColors.text} px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-2`}>
-                <Sparkles className="w-3 h-3" />
+            <div className="flex items-center gap-2 mb-2">
+              <div className={`${domainColors.light} ${domainColors.text} px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1.5`}>
+                <Sparkles className="w-2.5 h-2.5" />
                 #{project.id}
               </div>
-              <span className="bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
+              <span className="bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 px-2.5 py-0.5 rounded-full text-xs font-medium">
                 {project.category}
               </span>
             </div>
-            
-            <h3 className="text-lg font-bold text-gray-800 mb-2 leading-tight group-hover:text-blue-600 transition-colors">
+
+            <h3 className="text-base font-bold text-gray-800 mb-1 leading-tight group-hover:text-blue-600 transition-colors">
               {project.title}
             </h3>
-            
-            <p className="text-gray-600 text-sm mb-3 line-clamp-2 leading-relaxed">
+
+            <p className="text-gray-600 text-xs mb-2 line-clamp-2 leading-snug">
               {project.description}
             </p>
-            
-            <div className="flex flex-wrap gap-2 mb-3">
+
+            <div className="flex flex-wrap gap-1.5 mb-2">
               {techArray.slice(0, 4).map((tech: string, index: number) => (
-                <span 
-                  key={index} 
-                  className={`${domainColors.light} ${domainColors.text} px-2 py-1 rounded-md text-xs font-medium border ${domainColors.border}`}
+                <span
+                  key={index}
+                  className={`${domainColors.light} ${domainColors.text} px-1.5 py-0.5 rounded-md text-[11px] font-medium border ${domainColors.border}`}
                 >
                   {tech}
                 </span>
               ))}
               {techArray.length > 4 && (
-                <span className="bg-gray-100 text-gray-600 px-2 py-1 rounded-md text-xs font-medium">
+                <span className="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-md text-[11px] font-medium">
                   +{techArray.length - 4} more
                 </span>
               )}
             </div>
           </div>
-          
-          <button 
-            onClick={() => onViewDetails(project)}
-            className={`ml-4 bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white py-2.5 px-5 rounded-lg text-sm font-semibold transition-all duration-300 hover:shadow-md transform hover:scale-105 flex items-center gap-2`}
-          >
-            <Eye className="w-4 h-4" />
-            View Details
-          </button>
-        </div>
-      </div>
+
+    <button
+      onClick={() => onViewDetails(project)}
+      className={`ml-3 bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white py-1.5 px-3 rounded-lg text-xs font-semibold transition-all duration-300 hover:shadow-md transform hover:scale-105 flex items-center gap-1.5`}
+    >
+      <Eye className="w-3 h-3" />
+      View
+    </button>
+  </div>
+</div>
+
     );
   }
   
@@ -370,47 +371,48 @@ const LoadingSpinner: React.FC = () => (
 const StatsSection: React.FC<{ projects: Project[], domainColors: any }> = ({ projects, domainColors }) => {
   const categories = [...new Set(projects.map(p => p.category))];
   const totalTech = new Set(projects.flatMap(p => p.technologies.split(',').map(t => t.trim()))).size;
-  
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-      <div className={`${domainColors.light} rounded-lg p-3 border ${domainColors.border}`}>
-        <div className="flex items-center gap-3">
-          <div className={`${domainColors.accent} bg-opacity-80 p-2 rounded-lg`}>
-            <TrendingUp className="w-4 h-4 text-white" />
+    <div className="grid grid-cols-3 gap-2 mb-3"> {/* Always 3 in a row */}
+      <div className={`${domainColors.light} rounded-lg p-2 border ${domainColors.border}`}>
+        <div className="flex items-center gap-2">
+          <div className={`${domainColors.accent} bg-opacity-80 p-1.5 rounded-lg`}>
+            <TrendingUp className="w-3 h-3 text-white" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-800">{projects.length}</div>
-            <div className="text-xs text-gray-600">Total Projects</div>
+            <div className="text-base font-bold text-gray-800">{projects.length}</div>
+            <div className="text-xs text-gray-600">Projects</div>
           </div>
         </div>
       </div>
-      
-      <div className={`${domainColors.light} rounded-lg p-3 border ${domainColors.border}`}>
-        <div className="flex items-center gap-3">
-          <div className={`${domainColors.accent} bg-opacity-80 p-2 rounded-lg`}>
-            <Award className="w-4 h-4 text-white" />
+
+      <div className={`${domainColors.light} rounded-lg p-2 border ${domainColors.border}`}>
+        <div className="flex items-center gap-2">
+          <div className={`${domainColors.accent} bg-opacity-80 p-1.5 rounded-lg`}>
+            <Award className="w-3 h-3 text-white" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-800">{categories.length}</div>
+            <div className="text-base font-bold text-gray-800">{categories.length}</div>
             <div className="text-xs text-gray-600">Categories</div>
           </div>
         </div>
       </div>
-      
-      <div className={`${domainColors.light} rounded-lg p-3 border ${domainColors.border}`}>
-        <div className="flex items-center gap-3">
-          <div className={`${domainColors.accent} bg-opacity-80 p-2 rounded-lg`}>
-            <Code className="w-4 h-4 text-white" />
+
+      <div className={`${domainColors.light} rounded-lg p-2 border ${domainColors.border}`}>
+        <div className="flex items-center gap-2">
+          <div className={`${domainColors.accent} bg-opacity-80 p-1.5 rounded-lg`}>
+            <Code className="w-3 h-3 text-white" />
           </div>
           <div>
-            <div className="text-xl font-bold text-gray-800">{totalTech}</div>
-            <div className="text-xs text-gray-600">Technologies</div>
+            <div className="text-base font-bold text-gray-800">{totalTech}</div>
+            <div className="text-xs text-gray-600">Tech</div>
           </div>
         </div>
       </div>
     </div>
   );
 };
+
 
 // Main Projects Popup Component
 const ProjectsPopup: React.FC<ProjectsPopupProps> = ({ isOpen, onClose, selectedDomain }) => {
@@ -562,82 +564,106 @@ const ProjectsPopup: React.FC<ProjectsPopupProps> = ({ isOpen, onClose, selected
     <div className="fixed inset-0 bg-black bg-opacity-40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-xl border border-gray-200 flex flex-col">
         {/* Enhanced Header */}
-        <div className={`bg-gradient-to-r ${domainColors.bg} bg-opacity-80 p-6 text-white relative overflow-hidden flex-shrink-0`}>
-          <div className="absolute inset-0 bg-black bg-opacity-5"></div>
-          <div className="relative z-10">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="bg-white bg-opacity-15 p-2.5 rounded-xl backdrop-blur-sm">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-3xl font-bold mb-1">
-                    {selectedDomain} Projects
-                  </h2>
-                  <p className="text-white text-opacity-90 text-base">
-                    {filteredProjects.length} innovative project{filteredProjects.length !== 1 ? 's' : ''} ready to inspire
-                  </p>
-                </div>
+        {/* Smaller Header */}
+      <div className={`bg-gradient-to-r ${domainColors.bg} bg-opacity-80 p-3 text-white relative overflow-hidden flex-shrink-0`}>
+        <div className="absolute inset-0 bg-black bg-opacity-5"></div>
+        <div className="relative z-10">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="bg-white bg-opacity-15 p-1.5 rounded-lg backdrop-blur-sm">
+                <Sparkles className="w-4 h-4" />
               </div>
-              <button
-                onClick={onClose}
-                className="text-white hover:bg-white hover:bg-opacity-15 transition-all duration-300 p-2.5 rounded-xl backdrop-blur-sm"
+              <div>
+                <h2 className="text-xl font-bold leading-tight">
+                  {selectedDomain} Projects
+                </h2>
+                <p className="text-white text-opacity-90 text-sm leading-snug">
+                  {filteredProjects.length} innovative project{filteredProjects.length !== 1 ? 's' : ''} ready to inspire
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={onClose}
+              className="text-white hover:bg-white hover:bg-opacity-15 transition-all duration-300 p-1.5 rounded-lg backdrop-blur-sm"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+        {/* Enhanced Search and Filters */}
+      <div className="p-3 bg-gradient-to-r from-gray-50 to-white border-b border-gray-200 flex-shrink-0">
+        {!loading && !error && (
+          <StatsSection projects={projects} domainColors={domainColors} />
+        )}
+
+        <div className="flex flex-col lg:flex-row gap-2">
+          {/* Search Box */}
+          <div className="relative flex-1">
+            <Search
+              className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400"
+              size={14}
+            />
+            <input
+              type="text"
+              placeholder="Search projects, technologies, categories..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm text-sm"
+            />
+          </div>
+
+          {/* Category Filter */}
+          <div className="flex gap-2">
+            <div className="relative">
+              <Filter
+                className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400"
+                size={14}
+              />
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="pl-7 pr-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent bg-white min-w-[150px] shadow-sm text-sm"
               >
-                <X size={24} />
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}{' '}
+                    {category !== 'All' &&
+                      `(${projects.filter((p) => p.category === category).length})`}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Grid/List Toggle */}
+            <div className="flex bg-white border border-gray-300 rounded-lg overflow-hidden shadow-sm">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-2 transition-all duration-300 ${
+                  viewMode === 'grid'
+                    ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white shadow-md`
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <Grid size={14} />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-2 transition-all duration-300 ${
+                  viewMode === 'list'
+                    ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white shadow-md`
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <List size={12} />
               </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Enhanced Search and Filters */}
-        <div className="p-6 bg-gradient-to-r from-gray-50 to-white border-b border-gray-200 flex-shrink-0">
-          {!loading && !error && <StatsSection projects={projects} domainColors={domainColors} />}
-          
-          <div className="flex flex-col lg:flex-row gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-              <input
-                type="text"
-                placeholder="Search projects, technologies, categories, or descriptions..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm"
-              />
-            </div>
-
-            <div className="flex gap-3">
-              <div className="relative">
-                <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="pl-10 pr-8 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white min-w-[200px] shadow-sm"
-                >
-                  {categories.map(category => (
-                    <option key={category} value={category}>
-                      {category} {category !== 'All' && `(${projects.filter(p => p.category === category).length})`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex bg-white border border-gray-300 rounded-xl overflow-hidden shadow-sm">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-3 transition-all duration-300 ${viewMode === 'grid' ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white shadow-md` : 'text-gray-600 hover:bg-gray-50'}`}
-                >
-                  <Grid size={16} />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-3 transition-all duration-300 ${viewMode === 'list' ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-80 text-white shadow-md` : 'text-gray-600 hover:bg-gray-50'}`}
-                >
-                  <List size={16} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
 
         {/* Enhanced Content - Made scrollable and flexible */}
         <div className="p-6 overflow-y-auto bg-gray-50 flex-1">
@@ -696,66 +722,76 @@ const ProjectsPopup: React.FC<ProjectsPopupProps> = ({ isOpen, onClose, selected
         </div>
 
         {/* Fixed Pagination Footer - Always visible */}
-        <div className="flex items-center justify-between p-4 border-t border-gray-200 bg-white flex-shrink-0">
-          <div className="text-gray-600 text-sm font-medium">
+        <div className="flex items-center justify-between p-2.5 border-t border-gray-200 bg-white flex-shrink-0">
+          <div className="text-gray-600 text-xs font-medium">
             {filteredProjects.length > 0 ? (
               <>
-                Showing <span className="font-bold text-gray-800">{startIndex + 1}-{Math.min(startIndex + projectsPerPage, filteredProjects.length)}</span> of <span className="font-bold text-gray-800">{filteredProjects.length}</span> projects
+                Showing{' '}
+                <span className="font-bold text-gray-800">
+                  {startIndex + 1}-{Math.min(startIndex + projectsPerPage, filteredProjects.length)}
+                </span>{' '}
+                of{' '}
+                <span className="font-bold text-gray-800">
+                  {filteredProjects.length}
+                </span>{' '}
+                projects
               </>
             ) : (
               <span className="text-gray-500">No projects to display</span>
             )}
           </div>
-          
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1 || filteredProjects.length === 0}
-              className="flex items-center px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-medium text-sm"
+              className="flex items-center px-2.5 py-1.5 bg-gray-100 text-gray-600 rounded-md hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-medium text-[11px]"
             >
-              <ChevronLeft size={16} className="mr-1" />
-              Previous
+              <ChevronLeft size={14} className="mr-1" />
+              Prev
             </button>
 
-            <div className="flex gap-1">
-              {filteredProjects.length > 0 && [...Array(Math.min(5, totalPages))].map((_, index) => {
-                let page;
-                if (totalPages <= 5) {
-                  page = index + 1;
-                } else if (currentPage <= 3) {
-                  page = index + 1;
-                } else if (currentPage >= totalPages - 2) {
-                  page = totalPages - 4 + index;
-                } else {
-                  page = currentPage - 2 + index;
-                }
+            <div className="flex gap-0.5">
+              {filteredProjects.length > 0 &&
+                [...Array(Math.min(5, totalPages))].map((_, index) => {
+                  let page;
+                  if (totalPages <= 5) {
+                    page = index + 1;
+                  } else if (currentPage <= 3) {
+                    page = index + 1;
+                  } else if (currentPage >= totalPages - 2) {
+                    page = totalPages - 4 + index;
+                  } else {
+                    page = currentPage - 2 + index;
+                  }
 
-                return (
-                  <button
-                    key={page}
-                    onClick={() => goToPage(page)}
-                    className={`px-3 py-2 rounded-lg font-semibold transition-all duration-300 text-sm ${
-                      currentPage === page
-                        ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-90 text-white shadow-md transform scale-105`
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {page}
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      key={page}
+                      onClick={() => goToPage(page)}
+                      className={`px-2 py-1 rounded-md font-semibold transition-all duration-300 text-[11px] ${
+                        currentPage === page
+                          ? `bg-gradient-to-r ${domainColors.bg} bg-opacity-90 text-white shadow-md transform scale-105`
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  );
+                })}
             </div>
 
             <button
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages || filteredProjects.length === 0}
-              className="flex items-center px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-medium text-sm"
+              className="flex items-center px-2.5 py-1.5 bg-gray-100 text-gray-600 rounded-md hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-medium text-[11px]"
             >
               Next
-              <ChevronRight size={16} className="ml-1" />
+              <ChevronRight size={14} className="ml-1" />
             </button>
           </div>
         </div>
+
       </div>
 
       {/* Project Details Popup */}

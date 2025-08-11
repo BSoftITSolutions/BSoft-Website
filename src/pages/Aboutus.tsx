@@ -688,7 +688,7 @@ export default function AboutUs() {
                     Join hundreds of successful individuals who've transformed
                     their visions into reality with our expert guidance.
                   </p>
-                  <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg">
+                  <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-2 md:px-12 md:py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-sm md:text-lg">
                     Start Your Success Story
                   </Button>
                 </div>
@@ -725,91 +725,53 @@ export default function AboutUs() {
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-                {/* Testimonials with modern card design */}
-                {[
-                  {
-                    name: "Narendra",
-                    role: "Research Scholar → Industry Leader",
-                    content:
-                      "BSoft didn't just help me complete my doctoral research - they taught me methodologies I use daily as a research director. My thesis became 5 published papers, secured a top institution position, and launched my consulting career.",
-                    initial: "N",
-                    delay: "0.1s",
-                  },
-                  {
-                    name: "Hari Krishna",
-                    role: "Student → Startup Founder",
-                    content:
-                      "My 'impossible' startup idea needed technical validation. BSoft's team built a working prototype that secured $2M in Series A funding. They didn't just build my product, they built my future!",
-                    initial: "H",
-                    delay: "0.2s",
-                  },
-                  {
-                    name: "Dr. Navaneeth",
-                    role: "Clinician → Medical Researcher",
-                    content:
-                      "Transitioning from clinical practice to medical research seemed like starting over. BSoft guided my first research paper to publication in a top-tier journal. They made the impossible inevitable!",
-                    initial: "D",
-                    delay: "0.3s",
-                  },
-                  {
-                    name: "Vyshnavi",
-                    role: "Marketing Executive → VP of Growth",
-                    content:
-                      "BSoft helped me develop a digital marketing strategy that delivered 400% ROI and caught executive attention. Six months later, I was promoted to VP of Growth.",
-                    initial: "V",
-                    delay: "0.4s",
-                  },
-                  {
-                    name: "Ruchitha",
-                    role: "Traditional Business → Digital Pioneer",
-                    content:
-                      "My 20-year traditional business was struggling until BSoft implemented our digital transformation. Revenue tripled in 18 months, and we're now the industry leader.",
-                    initial: "R",
-                    delay: "0.5s",
-                  },
-                  {
-                    name: "Indra",
-                    role: "Career Switcher → Fortune 500 Executive",
-                    content:
-                      "Changing careers at 35 felt risky until BSoft helped build a data science portfolio that showcased my potential. Landed my dream role with a 60% salary increase.",
-                    initial: "I",
-                    delay: "0.6s",
-                  },
-                ].map((testimonial, index) => (
-                  <div
-                    key={index}
-                    data-animate-id={`testimonial-${index}`}
-                    className={`glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 animate-on-scroll ${
-                      isVisible(`testimonial-${index}`)
-                        ? "animate-scale-in"
-                        : ""
-                    }`}
-                    style={{ animationDelay: testimonial.delay }}
-                  >
-                    <div className="mb-6">
-                      {/* <div className="text-blue-500 text-5xl font-light">
-                        "
-                      </div> */}
-                      <p className="text-slate-600 text-subheading leading-relaxed">
-                        {testimonial.content}
+                                 {[
+                    { name: "Narendra",    role: "Research Scholar → Industry Leader",
+                      content: "BSoft didn't just help me complete my doctoral research - they taught me methodologies I use daily as a research director. My thesis became 5 published papers, secured a top institution position, and launched my consulting career.",
+                      initial: "N", delay: "0.1s" },
+                    { name: "Hari Krishna", role: "Student → Startup Founder",
+                      content: "My 'impossible' startup idea needed technical validation. BSoft's team built a working prototype that secured $2M in Series A funding. They didn't just build my product, they built my future!",
+                      initial: "H", delay: "0.2s" },
+                    { name: "Dr. Navaneeth", role: "Clinician → Medical Researcher",
+                      content: "Transitioning from clinical practice to medical research seemed like starting over. BSoft guided my first research paper to publication in a top-tier journal. They made the impossible inevitable!",
+                      initial: "D", delay: "0.3s" },
+                    { name: "Vyshnavi", role: "Marketing Executive → VP of Growth",
+                      content: "BSoft helped me develop a digital marketing strategy that delivered 400% ROI and caught executive attention. Six months later, I was promoted to VP of Growth.",
+                      initial: "V", delay: "0.4s" },
+                    { name: "Ruchitha", role: "Traditional Business → Digital Pioneer",
+                      content: "My 20-year traditional business was struggling until BSoft implemented our digital transformation. Revenue tripled in 18 months, and we're now the industry leader.",
+                      initial: "R", delay: "0.5s" },
+                    { name: "Indra", role: "Career Switcher → Fortune 500 Executive",
+                      content: "Changing careers at 35 felt risky until BSoft helped build a data science portfolio that showcased my potential. Landed my dream role with a 60% salary increase.",
+                      initial: "I", delay: "0.6s" },
+                  ].map((t, i) => (
+                    <div
+                      key={i}
+                      data-animate-id={`testimonial-${i}`}
+                      className={`glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 animate-on-scroll ${
+                        isVisible(`testimonial-${i}`) ? "animate-scale-in" : ""
+                      }`}
+                      style={{ animationDelay: t.delay }}
+                    >
+                      {/* Header: avatar + name + role (moved to top) */}
+                      <div className="flex items-center mb-4">
+                        <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                          {t.initial}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-slate-800">{t.name}</h4>
+                          <p className="text-blue-600 text-sm font-medium">{t.role}</p>
+                        </div>
+                      </div>
+
+                      {/* Content below */}
+                      <p className="text-slate-600 leading-relaxed">
+                        {t.content}
                       </p>
                     </div>
-                    <div className="flex items-center">
-                      <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
-                        {testimonial.initial}
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-slate-800">
-                          {testimonial.name}
-                        </h4>
-                        <p className="text-blue-600 text-sm font-medium">
-                          {testimonial.role}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+
 
               {/* Stats Section */}
               <div
@@ -820,54 +782,63 @@ export default function AboutUs() {
                     : ""
                 }`}
               >
-                <div className="glass-card rounded-3xl p-12 shadow-2xl">
-                  <div className="text-center mb-8">
-                    <div className="inline-flex items-center px-6 py-3 bg-yellow-50 rounded-full border border-yellow-200">
-                      <div className="flex mr-3">
-                        {[...Array(5)].map((_, i) => (
-                          <svg
-                            key={i}
-                            className="w-5 h-5 text-yellow-400"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                          </svg>
-                        ))}
-                      </div>
-                      <span className="text-slate-800 font-semibold">
-                        4.9/5 from 200+ Life-Changing Reviews
-                      </span>
+             <div className="glass-card rounded-3xl p-6 sm:p-12 shadow-2xl">
+                {/* Rating pill */}
+                <div className="text-center mb-6 sm:mb-8">
+                  <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-yellow-50 rounded-full border border-yellow-200">
+                    <div className="flex mr-0 sm:mr-3">
+                      {[...Array(5)].map((_, i) => (
+                        <svg
+                          key={i}
+                          className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+
+                    <span className="text-slate-800 font-semibold text-sm sm:text-base text-center sm:text-left">
+                      4.9/5 from 200+
+                      <br className="block sm:hidden" />
+                      Life-Changing Reviews
+                    </span>
+                  </div>
+                </div>
+
+                {/* Stats in one row */}
+                <div className="flex flex-wrap justify-center gap-6 sm:gap-8 text-center">
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      500+
+                    </div>
+                    <div className="text-slate-600 font-medium text-sm sm:text-base">
+                      Success Stories
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-8 text-center">
-                    <div>
-                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
-                        500+
-                      </div>
-                      <div className="text-slate-600 font-medium">
-                        Success Stories
-                      </div>
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      200+
                     </div>
-                    <div>
-                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
-                        200+
-                      </div>
-                      <div className="text-slate-600 font-medium">
-                        Dream Achievers
-                      </div>
+                    <div className="text-slate-600 font-medium text-sm sm:text-base">
+                      Dream Achievers
                     </div>
-                    <div>
-                      <div className="text-numeric bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-2">
-                        98%
-                      </div>
-                      <div className="text-slate-600 font-medium">
-                        Success Rate
-                      </div>
+                  </div>
+
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      98%
+                    </div>
+                    <div className="text-slate-600 font-medium text-sm sm:text-base">
+                      Success Rate
                     </div>
                   </div>
                 </div>
+              </div>
+
+
               </div>
             </div>
           </section>
