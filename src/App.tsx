@@ -9,6 +9,7 @@ import ProjectPage from './pages/Project'
 import Header from './pages/Header'
 import Waves from './pages/Waves'
 import Footer from './pages/Footer'
+import PaymentButton from './components/ui/PaymentButton'
 
 function App() {
   const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -18,6 +19,7 @@ function App() {
         <main className="flex-grow">{children}</main>
         <Waves />
         <Footer />
+        <PaymentButton />
       </div>
     )
   }
