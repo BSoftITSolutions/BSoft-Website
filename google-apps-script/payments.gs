@@ -52,6 +52,16 @@ function getSheet_() {
   return sheet;
 }
 
+/**
+ * Run this ONCE from the editor (select setupPaymentsSheet -> Run, authorize) to
+ * create the "Payments" tab with headers immediately, without waiting for a submission.
+ */
+function setupPaymentsSheet() {
+  var sheet = getSheet_();
+  Logger.log('Payments tab ready with ' + HEADERS.length + ' columns.');
+  return 'Payments tab ready with ' + HEADERS.length + ' columns.';
+}
+
 function headerIndex_(sheet, headerName) {
   var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
   return headers.indexOf(headerName); // 0-based, -1 if missing
