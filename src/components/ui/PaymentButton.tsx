@@ -9,8 +9,8 @@ import {
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
-  Smartphone,
 } from "lucide-react";
+import { SiGooglepay, SiPhonepe, SiPaytm } from "react-icons/si";
 
 // ⬇️ Deployed Apps Script Web App URL (ends with /exec).
 // NOTE: the Apps Script code changed for this multi-step flow — update the script
@@ -64,7 +64,6 @@ const generateRefId = () =>
 const PaymentButton = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
   const [step, setStep] = useState<Step>("details");
   const [refId, setRefId] = useState("");
@@ -82,15 +81,6 @@ const PaymentButton = () => {
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 2000);
     return () => clearTimeout(timer);
-  }, []);
-
-  // Show UPI app buttons on narrow (mobile) viewports, QR on wider ones.
-  // Viewport-width based + reactive to resize, so it also works in DevTools responsive mode.
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
   }, []);
 
   // Prevent number inputs from changing value when the modal is scrolled over them.
@@ -252,6 +242,8 @@ const PaymentButton = () => {
   const inputClass =
     "w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm";
   const labelClass = "block text-sm font-medium text-gray-700 mb-1";
+  const payAppClass =
+    "flex flex-col items-center justify-center py-3 rounded-xl border border-gray-200 hover:border-blue-400 hover:bg-blue-50 transition-colors";
 
   const stepIndex = step === "details" ? 0 : step === "pay" ? 1 : 2;
 
@@ -415,30 +407,41 @@ const PaymentButton = () => {
                       <p className="text-xs text-slate-500 mt-1">Ref: {refId}</p>
                     </div>
 
-                    {isMobile ? (
-                      <>
-                        <p className="text-sm font-medium text-slate-700 text-center">Pay with your UPI app</p>
-                        <div className="grid grid-cols-2 gap-3">
-                          <a href={upiLink("tez://upi/pay?")} className="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-300 hover:border-blue-400 hover:bg-blue-50 text-sm font-medium text-slate-700">
-                            <Smartphone className="w-4 h-4 text-blue-600" /> Google Pay
-                          </a>
-                          <a href={upiLink("phonepe://pay?")} className="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-300 hover:border-blue-400 hover:bg-blue-50 text-sm font-medium text-slate-700">
-                            <Smartphone className="w-4 h-4 text-blue-600" /> PhonePe
-                          </a>
-                          <a href={upiLink("paytmmp://pay?")} className="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-300 hover:border-blue-400 hover:bg-blue-50 text-sm font-medium text-slate-700">
-                            <Smartphone className="w-4 h-4 text-blue-600" /> Paytm
-                          </a>
-                          <a href={upiLink("upi://pay?")} className="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-300 hover:border-blue-400 hover:bg-blue-50 text-sm font-medium text-slate-700">
-                            <Smartphone className="w-4 h-4 text-blue-600" /> Any UPI App
-                          </a>
-                        </div>
-                        <div className="text-center text-xs text-slate-400">or scan the QR below</div>
-                      </>
-                    ) : (
-                      <p className="text-sm font-medium text-slate-700 text-center">Scan with any UPI app on your phone</p>
-                    )}
+                    {/* UPI app icons — tap to open the app with the amount pre-filled */}
+                    <div>
+                      <p className="text-sm font-medium text-slate-700 text-center mb-3">
+                        Tap your UPI app to pay ₹{details.proposedAmount}
+                      </p>
+                      <div className="grid grid-cols-4 gap-2">
+                        <a href={upiLink("tez://upi/pay?")} className={payAppClass} aria-label="Pay with Google Pay">
+                          <SiGooglepay className="w-9 h-9" style={{ color: "#4285F4" }} />
+                          <span className="text-[11px] mt-1 text-slate-600">GPay</span>
+                        </a>
+                        <a href={upiLink("phonepe://pay?")} className={payAppClass} aria-label="Pay with PhonePe">
+                          <SiPhonepe className="w-7 h-7" style={{ color: "#5F259F" }} />
+                          <span className="text-[11px] mt-1 text-slate-600">PhonePe</span>
+                        </a>
+                        <a href={upiLink("paytmmp://pay?")} className={payAppClass} aria-label="Pay with Paytm">
+                          <SiPaytm className="w-8 h-8" style={{ color: "#00BAF2" }} />
+                          <span className="text-[11px] mt-1 text-slate-600">Paytm</span>
+                        </a>
+                        <a href={upiLink("upi://pay?")} className={payAppClass} aria-label="Pay with any UPI app">
+                          <IndianRupee className="w-6 h-6 text-blue-600" />
+                          <span className="text-[11px] mt-1 text-slate-600">Any UPI</span>
+                        </a>
+                      </div>
+                      <p className="text-[11px] text-slate-400 text-center mt-2">
+                        Opens the app with the amount pre-filled. On a computer, scan the QR below.
+                      </p>
+                    </div>
 
-                    {/* QR (shown on both; primary path on desktop) */}
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 h-px bg-gray-200" />
+                      <span className="text-xs text-slate-400">or scan the QR</span>
+                      <div className="flex-1 h-px bg-gray-200" />
+                    </div>
+
+                    {/* QR */}
                     <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-center">
                       <img
                         src={QR_IMAGE}
