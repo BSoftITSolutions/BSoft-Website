@@ -84,11 +84,13 @@ const PaymentButton = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  // Show UPI app buttons on narrow (mobile) viewports, QR on wider ones.
+  // Viewport-width based + reactive to resize, so it also works in DevTools responsive mode.
   useEffect(() => {
-    const ua = navigator.userAgent || "";
-    const mobileUA = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-    const touch = navigator.maxTouchPoints > 0 || "ontouchstart" in window;
-    setIsMobile(mobileUA || (touch && window.innerWidth <= 1024));
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, []);
 
   // Prevent number inputs from changing value when the modal is scrolled over them.
