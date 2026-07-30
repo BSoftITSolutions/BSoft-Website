@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ChangeEvent, type FormEvent } from "react";
+import { useState, useEffect, useRef, type ChangeEvent, type FormEvent, type WheelEvent } from "react";
 import {
   IndianRupee,
   X,
@@ -85,8 +85,14 @@ const PaymentButton = () => {
   }, []);
 
   useEffect(() => {
-    setIsMobile(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+    const ua = navigator.userAgent || "";
+    const mobileUA = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    const touch = navigator.maxTouchPoints > 0 || "ontouchstart" in window;
+    setIsMobile(mobileUA || (touch && window.innerWidth <= 1024));
   }, []);
+
+  // Prevent number inputs from changing value when the modal is scrolled over them.
+  const blurOnWheel = (e: WheelEvent<HTMLInputElement>) => e.currentTarget.blur();
 
   // On mobile, when the user returns from their UPI app, advance to the confirm step.
   useEffect(() => {
@@ -371,7 +377,7 @@ const PaymentButton = () => {
 
                     <div>
                       <label className={labelClass}>Proposed Amount (₹)<span className="text-red-500">*</span></label>
-                      <input type="number" name="proposedAmount" min="1" required className={inputClass} placeholder="e.g. 10000" />
+                      <input type="number" name="proposedAmount" min="1" required onWheel={blurOnWheel} className={inputClass} placeholder="e.g. 10000" />
                     </div>
 
                     <div>
@@ -477,6 +483,7 @@ const PaymentButton = () => {
                         name="amountPaid"
                         min="1"
                         required
+                        onWheel={blurOnWheel}
                         defaultValue={details.proposedAmount}
                         className={inputClass}
                         placeholder="Amount you actually paid"
