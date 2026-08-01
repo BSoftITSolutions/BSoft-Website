@@ -180,7 +180,30 @@ function handleUpdate_(data) {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
-function doGet() { return ContentService.createTextOutput('BSoft payments endpoint is live.'); }
+function projectExists_(sheet, pid) {
+  var recs = allRecords_(sheet);
+  for (var i = 0; i < recs.length; i++) if (String(recs[i][COL.projectId]) === String(pid)) return true;
+  return false;
+}
+
+// GET ?projectId=XXX -> JSON lookup used by the form to validate the ID and show the balance.
+function doGet(e) {
+  var pid = e && e.parameter && e.parameter.projectId;
+  if (!pid) return ContentService.createTextOutput('BSoft payments endpoint is live.');
+  var sheet = getSheet_();
+  if (!projectExists_(sheet, pid)) return json_({ found: false, projectId: pid });
+  var proposed = projectProposed_(sheet, pid);
+  var totalPaid = projectVerifiedPaid_(sheet, pid);
+  return json_({
+    found: true,
+    projectId: pid,
+    name: projectField_(sheet, pid, COL.name),
+    projectTitle: projectField_(sheet, pid, COL.projectTitle),
+    proposed: proposed,
+    totalPaid: totalPaid,
+    balance: Math.max(proposed - totalPaid, 0)
+  });
+}
 
 // ---------- On-edit trigger (installable) ----------
 // SET UP ONCE from a standalone script by running createEditTrigger() below.

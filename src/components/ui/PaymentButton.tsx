@@ -59,6 +59,14 @@ const PaymentButton = () => {
   const [payAmount, setPayAmount] = useState("");
   const [details, setDetails] = useState<Details>(emptyDetails);
 
+  // Installment Project ID lookup
+  const [pidInput, setPidInput] = useState("");
+  const [projectInfo, setProjectInfo] = useState<
+    { name: string; projectTitle: string; proposed: number; totalPaid: number; balance: number } | null
+  >(null);
+  const [lookupState, setLookupState] = useState<"idle" | "loading" | "ok" | "error">("idle");
+  const [lookupMsg, setLookupMsg] = useState("");
+
   const [degree, setDegree] = useState("");
   const [stream, setStream] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -84,6 +92,7 @@ const PaymentButton = () => {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [step]);
 
+  const resetLookup = () => { setPidInput(""); setProjectInfo(null); setLookupState("idle"); setLookupMsg(""); };
   const resetAll = () => {
     setMode("new");
     setStep("details");
@@ -96,8 +105,40 @@ const PaymentButton = () => {
     setFile(null);
     setStatus(null);
     setIsSubmitting(false);
+    resetLookup();
   };
   const closeModal = () => { setIsModalOpen(false); setTimeout(resetAll, 150); };
+
+  const switchMode = (m: Mode) => { setMode(m); setStatus(null); resetLookup(); };
+
+  const lookupProject = async () => {
+    const pid = pidInput.trim();
+    if (!pid) return;
+    setLookupState("loading");
+    setLookupMsg("");
+    try {
+      const res = await fetch(`${PAYMENT_SCRIPT_URL}?projectId=${encodeURIComponent(pid)}`);
+      const data = await res.json();
+      if (data && data.found) {
+        setProjectInfo({
+          name: data.name || "",
+          projectTitle: data.projectTitle || "",
+          proposed: Number(data.proposed) || 0,
+          totalPaid: Number(data.totalPaid) || 0,
+          balance: Number(data.balance) || 0,
+        });
+        setLookupState("ok");
+      } else {
+        setProjectInfo(null);
+        setLookupState("error");
+        setLookupMsg("No project found with that ID. Please check your confirmation email.");
+      }
+    } catch {
+      setProjectInfo(null);
+      setLookupState("error");
+      setLookupMsg("Couldn't verify the ID. Please try again.");
+    }
+  };
 
   const copy = async (text: string, key: string) => {
     try { await navigator.clipboard.writeText(text); setCopied(key); setTimeout(() => setCopied(""), 1500); } catch {}
@@ -117,12 +158,32 @@ const PaymentButton = () => {
   // ---- Step 1: details -> pending row ----
   const handleDetailsSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const payNow = (fd.get("payAmount") as string) || "";
+    const payN = parseFloat(payNow || "0");
+
+    // Validation (before we mark submitting)
+    if (mode === "new") {
+      const proposedN = parseFloat((fd.get("proposedAmount") as string) || "0");
+      if (payN > proposedN) {
+        setStatus({ success: false, message: `"Paying now" (₹${payN}) can't exceed the total amount (₹${proposedN}).` });
+        return;
+      }
+    } else {
+      if (lookupState !== "ok" || !projectInfo) {
+        setStatus({ success: false, message: "Please tap Check to verify your Project ID first." });
+        return;
+      }
+      if (payN > projectInfo.balance) {
+        setStatus({ success: false, message: `Only ₹${projectInfo.balance} is left on this project.` });
+        return;
+      }
+    }
+
     setIsSubmitting(true);
     setStatus(null);
-    const fd = new FormData(e.currentTarget);
     const id = generateRefId();
-    const pid = mode === "new" ? generateProjectId() : ((fd.get("projectId") as string) || "").trim();
-    const payNow = (fd.get("payAmount") as string) || "";
+    const pid = mode === "new" ? generateProjectId() : pidInput.trim();
 
     let d: Details = emptyDetails;
     let payload: Record<string, string | boolean> = {};
@@ -269,11 +330,11 @@ const PaymentButton = () => {
                   <form onSubmit={handleDetailsSubmit} className="space-y-4">
                     {/* Mode toggle */}
                     <div className="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl">
-                      <button type="button" onClick={() => setMode("new")}
+                      <button type="button" onClick={() => switchMode("new")}
                         className={`py-2 rounded-lg text-sm font-medium ${mode === "new" ? "bg-white shadow text-blue-700" : "text-gray-500"}`}>
                         New Project
                       </button>
-                      <button type="button" onClick={() => setMode("installment")}
+                      <button type="button" onClick={() => switchMode("installment")}
                         className={`py-2 rounded-lg text-sm font-medium ${mode === "installment" ? "bg-white shadow text-blue-700" : "text-gray-500"}`}>
                         Pay Installment
                       </button>
@@ -283,16 +344,42 @@ const PaymentButton = () => {
                       <>
                         <div>
                           <label className={labelClass}>Project ID{req}</label>
-                          <input name="projectId" required className={inputClass} placeholder="e.g. BSOFT-PRJ-XXXX (from your first email)" />
+                          <div className="flex gap-2">
+                            <input
+                              value={pidInput}
+                              onChange={(e) => { setPidInput(e.target.value); setLookupState("idle"); setProjectInfo(null); }}
+                              className={inputClass}
+                              placeholder="e.g. BSOFT-PRJ-XXXX (from your first email)"
+                            />
+                            <button type="button" onClick={lookupProject} disabled={lookupState === "loading" || !pidInput.trim()}
+                              className="px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium disabled:opacity-50 whitespace-nowrap">
+                              {lookupState === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Check"}
+                            </button>
+                          </div>
                           <p className="text-[11px] text-slate-400 mt-1">Find this in your first payment's confirmation email.</p>
                         </div>
-                        <div>
-                          <label className={labelClass}>Name</label>
-                          <input name="name" className={inputClass} placeholder="Your name" />
-                        </div>
+
+                        {lookupState === "error" && (
+                          <div className="text-sm rounded-lg p-3 bg-red-50 text-red-700">{lookupMsg}</div>
+                        )}
+
+                        {lookupState === "ok" && projectInfo && (
+                          <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm">
+                            <div className="font-semibold text-slate-800">{projectInfo.projectTitle || projectInfo.name || "Project found"}</div>
+                            <div className="grid grid-cols-3 gap-2 mt-2 text-center">
+                              <div><div className="text-[10px] text-slate-500">TOTAL</div><div className="font-bold text-slate-800">₹{projectInfo.proposed}</div></div>
+                              <div><div className="text-[10px] text-slate-500">PAID</div><div className="font-bold text-green-600">₹{projectInfo.totalPaid}</div></div>
+                              <div><div className="text-[10px] text-slate-500">BALANCE</div><div className="font-bold text-red-600">₹{projectInfo.balance}</div></div>
+                            </div>
+                          </div>
+                        )}
+
                         <div>
                           <label className={labelClass}>Paying now (₹){req}</label>
-                          <input type="number" name="payAmount" min="1" required onWheel={blurOnWheel} className={inputClass} placeholder="This installment amount" />
+                          <input type="number" name="payAmount" min="1"
+                            max={projectInfo ? projectInfo.balance : undefined}
+                            required onWheel={blurOnWheel} className={inputClass}
+                            placeholder={projectInfo ? `Up to ₹${projectInfo.balance}` : "This installment amount"} />
                         </div>
                       </>
                     ) : (
@@ -360,6 +447,10 @@ const PaymentButton = () => {
                           <textarea name="purpose" rows={2} className={inputClass} placeholder="What is this payment for?" />
                         </div>
                       </>
+                    )}
+
+                    {status && !status.success && (
+                      <div className="text-sm rounded-lg p-3 bg-red-50 text-red-700">{status.message}</div>
                     )}
 
                     <button type="submit" disabled={isSubmitting}
