@@ -190,8 +190,12 @@ function projectExists_(sheet, pid) {
 function doGet(e) {
   var pid = e && e.parameter && e.parameter.projectId;
   if (!pid) return ContentService.createTextOutput('BSoft payments endpoint is live.');
+  var email = String((e.parameter && e.parameter.email) || '').trim().toLowerCase();
   var sheet = getSheet_();
-  if (!projectExists_(sheet, pid)) return json_({ found: false, projectId: pid });
+  // Require BOTH the Project ID and its registered email to match — a wrong-but-real ID
+  // won't also match the caller's email, and no data leaks for a mismatched lookup.
+  var projEmail = String(projectField_(sheet, pid, COL.email) || '').trim().toLowerCase();
+  if (!projectExists_(sheet, pid) || !email || email !== projEmail) return json_({ found: false });
   var proposed = projectProposed_(sheet, pid);
   var totalPaid = projectVerifiedPaid_(sheet, pid);
   return json_({

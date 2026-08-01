@@ -61,6 +61,7 @@ const PaymentButton = () => {
 
   // Installment Project ID lookup
   const [pidInput, setPidInput] = useState("");
+  const [emailInput, setEmailInput] = useState("");
   const [projectInfo, setProjectInfo] = useState<
     { name: string; projectTitle: string; proposed: number; totalPaid: number; balance: number } | null
   >(null);
@@ -92,7 +93,7 @@ const PaymentButton = () => {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [step]);
 
-  const resetLookup = () => { setPidInput(""); setProjectInfo(null); setLookupState("idle"); setLookupMsg(""); };
+  const resetLookup = () => { setPidInput(""); setEmailInput(""); setProjectInfo(null); setLookupState("idle"); setLookupMsg(""); };
   const resetAll = () => {
     setMode("new");
     setStep("details");
@@ -113,11 +114,14 @@ const PaymentButton = () => {
 
   const lookupProject = async () => {
     const pid = pidInput.trim();
-    if (!pid) return;
+    const email = emailInput.trim();
+    if (!pid || !email) return;
     setLookupState("loading");
     setLookupMsg("");
     try {
-      const res = await fetch(`${PAYMENT_SCRIPT_URL}?projectId=${encodeURIComponent(pid)}`);
+      const res = await fetch(
+        `${PAYMENT_SCRIPT_URL}?projectId=${encodeURIComponent(pid)}&email=${encodeURIComponent(email)}`
+      );
       const data = await res.json();
       if (data && data.found) {
         setProjectInfo({
@@ -131,12 +135,12 @@ const PaymentButton = () => {
       } else {
         setProjectInfo(null);
         setLookupState("error");
-        setLookupMsg("No project found with that ID. Please check your confirmation email.");
+        setLookupMsg("We couldn't find a project matching that Project ID and email. Please check both against your confirmation email.");
       }
     } catch {
       setProjectInfo(null);
       setLookupState("error");
-      setLookupMsg("Couldn't verify the ID. Please try again.");
+      setLookupMsg("Couldn't verify the details. Please try again.");
     }
   };
 
@@ -202,8 +206,8 @@ const PaymentButton = () => {
       };
       payload = { action: "create", projectId: pid, isInstallment: false, refId: id, ...d };
     } else {
-      d = { ...emptyDetails, name: (fd.get("name") as string) || "" };
-      payload = { action: "create", projectId: pid, isInstallment: true, refId: id, name: d.name };
+      d = { ...emptyDetails, name: projectInfo?.name || "", email: emailInput.trim() };
+      payload = { action: "create", projectId: pid, isInstallment: true, refId: id, name: d.name, email: d.email };
     }
 
     setDetails(d);
@@ -344,19 +348,30 @@ const PaymentButton = () => {
                       <>
                         <div>
                           <label className={labelClass}>Project ID{req}</label>
+                          <input
+                            value={pidInput}
+                            onChange={(e) => { setPidInput(e.target.value); setLookupState("idle"); setProjectInfo(null); }}
+                            className={inputClass}
+                            placeholder="e.g. BSOFT-PRJ-XXXX (from your first email)"
+                          />
+                          <p className="text-[11px] text-slate-400 mt-1">Find this in your first payment's confirmation email.</p>
+                        </div>
+                        <div>
+                          <label className={labelClass}>Email (used for this project){req}</label>
                           <div className="flex gap-2">
                             <input
-                              value={pidInput}
-                              onChange={(e) => { setPidInput(e.target.value); setLookupState("idle"); setProjectInfo(null); }}
+                              type="email"
+                              value={emailInput}
+                              onChange={(e) => { setEmailInput(e.target.value); setLookupState("idle"); setProjectInfo(null); }}
                               className={inputClass}
-                              placeholder="e.g. BSOFT-PRJ-XXXX (from your first email)"
+                              placeholder="The email you used originally"
                             />
-                            <button type="button" onClick={lookupProject} disabled={lookupState === "loading" || !pidInput.trim()}
+                            <button type="button" onClick={lookupProject} disabled={lookupState === "loading" || !pidInput.trim() || !emailInput.trim()}
                               className="px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium disabled:opacity-50 whitespace-nowrap">
                               {lookupState === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Check"}
                             </button>
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-1">Find this in your first payment's confirmation email.</p>
+                          <p className="text-[11px] text-slate-400 mt-1">Must match the Project ID for security.</p>
                         </div>
 
                         {lookupState === "error" && (
