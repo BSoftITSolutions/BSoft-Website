@@ -156,8 +156,10 @@ const PaymentButton = () => {
       reader.onerror = reject;
     });
 
+  // Experiment A: open the app like a plain QR scan (no pre-filled amount/note) —
+  // pre-filled-amount intents to a personal UPI ID hit bank limits; plain P2P doesn't.
   const upiLink = (scheme: string) =>
-    scheme + `pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${encodeURIComponent(payAmount || "")}&cu=INR&tn=${encodeURIComponent(refId)}`;
+    scheme + `pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`;
 
   // ---- Step 1: details -> pending row ----
   const handleDetailsSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -500,7 +502,7 @@ const PaymentButton = () => {
                           <IndianRupee className="w-6 h-6 text-blue-600" /><span className="text-[11px] mt-1 text-slate-600">Any UPI</span>
                         </a>
                       </div>
-                      <p className="text-[11px] text-slate-400 text-center mt-2">Opens the app with the amount pre-filled. On a computer, scan the QR below.</p>
+                      <p className="text-[11px] text-slate-500 text-center mt-2">Opens your UPI app — then <b>enter ₹{payAmount}</b> to pay. On a computer, scan the QR below.</p>
                     </div>
 
                     <div className="flex items-center gap-3">
