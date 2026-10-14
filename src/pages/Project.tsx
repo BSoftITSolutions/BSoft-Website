@@ -1,12 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import { Button } from '@/components/ui/button';
-import ProjectsPopup from '../components/ui/ProjectsPopup'; 
+import { ArrowRight, Users, Award, Target, TrendingUp, BarChart3, Zap, Globe, Rocket, Star, Code, Layers, Brain, Shield, Cloud, Smartphone } from "lucide-react";
+import ProjectsPopup from '../components/ui/ProjectsPopup';
 import aiml from "../assets/ai-ml.png";
 import deeplearning from "../assets/deeplearning.png";
 import fullstack from "../assets/fullstackdev.png";
 import cloud from "../assets/cloud.png";
 import cybersecurity from "../assets/cybersecurity.png";
 import appdevelopment from "../assets/appdevelopment.png";
+import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 // Types for better type safety
 interface Domain {
@@ -17,373 +21,61 @@ interface Domain {
   services: string[];
   universalImpact: string;
   successStories: string[];
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  gradient: string;
 }
 
-interface UseIntersectionObserverOptions {
-  threshold?: number;
-  rootMargin?: string;
-}
-
-const useIntersectionObserver = (options: UseIntersectionObserverOptions = {}) => {
-  const [isIntersecting, setIsIntersecting] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsIntersecting(entry.isIntersecting);
-    }, {
-      threshold: 0.1,
-      rootMargin: '50px',
-      ...options
-    });
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [options]);
-
-  return [ref, isIntersecting] as const;
-};
-
-// Hero text animation component
-const AnimatedHeroText: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="relative z-10 flex flex-col items-center justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div className="max-w-4xl w-full">
-        <h1
-          className={`text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-8 tracking-tight transition-all duration-1000 ease-out ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          Innovation Without <span className="text-[#fff04a]">Boundaries</span>
-        </h1>
-
-        <div
-          className={`text-white transition-all duration-1000 ease-out delay-300 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <p className="text-base sm:text-lg mb-3 sm:mb-4 text-white/90 max-w-3xl mx-auto">
-            Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
-          </p>
-          <p className="text-base sm:text-lg text-white/90 max-w-3xl mx-auto">
-            <span className="text-[#fff04a] font-semibold">Your success story could be next.</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Technology Card component
-interface TechnologyCardProps {
-  domain: Domain;
-  index: number;
-  onViewProjects: (domainName: string) => void;
-}
-
-const TechnologyCard: React.FC<TechnologyCardProps> = ({ domain, index, onViewProjects }) => {
-  const [ref, isIntersecting] = useIntersectionObserver();
-
-  return (
-    <div
-      ref={ref}
-      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 text-center group hover:scale-105"
-      style={{
-        opacity: isIntersecting ? 1 : 0,
-        transform: isIntersecting ? 'translateY(0)' : 'translateY(30px)',
-        transitionDelay: `${index * 150}ms`
-      }}
-    >
-      {/* Icon at top */}
-      <div className="flex justify-center mb-4">
-        <img
-          src={domain.image}
-          alt={domain.title}
-          className="w-24 h-24 lg:w-28 lg:h-28 object-contain group-hover:scale-110 transition-transform duration-300"
-        />
-      </div>
-
-      {/* Title */}
-      <h3 className="text-lg lg:text-xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors">
-        {domain.title}
-      </h3>
-
-      {/* Description */}
-      <p className="text-gray-600 text-sm lg:text-base leading-relaxed mb-4">
-        {domain.description}
-      </p>
-
-      {/* Universal Impact */}
-      <div className="mb-4 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
-        <p className="text-blue-700 text-xs font-medium">{domain.universalImpact}</p>
-      </div>
-
-      {/* Services list */}
-      <div className="mb-4">
-        <div className="flex flex-wrap justify-center gap-2">
-          {domain.services.map((service: string, idx: number) => (
-            <span key={idx} className="bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-xs font-medium">
-              {service}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* View Projects Button */}
-      <Button 
-        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium px-6 py-2 rounded-lg text-sm transition-all duration-300"
-        onClick={() => onViewProjects(domain.domain)}
-      >
-        View Projects
-      </Button>
-    </div>
-  );
-};
-
-// Project Categories Component
-const ProjectCategories: React.FC = () => {
-  const [ref, isIntersecting] = useIntersectionObserver();
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  // Once animated, keep it visible
-  useEffect(() => {
-    if (isIntersecting && !hasAnimated) {
-      setHasAnimated(true);
-    }
-  }, [isIntersecting, hasAnimated]);
-
-  const shouldShow = isIntersecting || hasAnimated;
-
-  const categories = [
-    {
-      title: "Academic & Research Excellence",
-      icon: "A",
-      projects: [
-        "PhD Research Projects - Groundbreaking discoveries",
-        "Undergraduate Innovation - Award-winning projects",
-        "Research Publications - Journal-ready papers",
-        "Grant Proposals - Funding-winning applications"
-      ],
-      color: "from-blue-500 to-blue-600",
-      bgColor: "bg-blue-500",
-      description: "Transform your academic journey with research that makes a difference"
-    },
-    {
-      title: "Business & Entrepreneurship",
-      icon: "B",
-      projects: [
-        "Startup MVPs - Investor-ready prototypes",
-        "Digital Transformation - Enterprise modernization",
-        "Market Analysis - Strategic insights",
-        "Business Automation - Efficiency solutions"
-      ],
-      color: "from-green-500 to-green-600",
-      bgColor: "bg-green-500",
-      description: "Build businesses that disrupt industries and create lasting value"
-    },
-    {
-      title: "Professional Development",
-      icon: "P",
-      projects: [
-        "Portfolio Projects - Career advancement",
-        "Certification Support - Skill validation",
-        "Thought Leadership - Industry recognition",
-        "Consulting Solutions - Expert guidance"
-      ],
-      color: "from-purple-500 to-purple-600",
-      bgColor: "bg-purple-500",
-      description: "Accelerate your career with projects that showcase your expertise"
-    },
-    {
-      title: "Innovation & Technology",
-      icon: "I",
-      projects: [
-        "Proof of Concepts - Feasibility demonstrations",
-        "Patent Applications - IP protection",
-        "Technical Documentation - Knowledge transfer",
-        "System Integration - Seamless connectivity"
-      ],
-      color: "from-orange-500 to-orange-600",
-      bgColor: "bg-orange-500",
-      description: "Pioneer the future with cutting-edge technological innovations"
-    }
-  ];
-
-  const gradientTextStyle = {
-    background: 'linear-gradient(135deg, #0F253A, #2563eb)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-    backgroundClip: 'text',
-  };
-
-  return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          ref={ref}
-          className="text-center mb-16"
-          style={{
-            opacity: shouldShow ? 1 : 0,
-            transform: shouldShow ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 0.8s ease-out'
-          }}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={gradientTextStyle}>
-            Project Categories That Transform Lives
-          </h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-orange-500 mx-auto mb-6 rounded-full"></div>
-          <p className="text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
-            From academic breakthroughs to business innovations, our projects span every field where excellence matters. <span className="font-semibold text-blue-600">Choose your path to success.</span>
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {categories.map((category, index) => (
-            <div
-              key={index}
-              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl p-8 transition-all duration-500 hover:scale-105 border border-gray-100"
-              style={{
-                opacity: shouldShow ? 1 : 0,
-                transform: shouldShow ? 'translateY(0)' : 'translateY(40px)',
-                transition: `all 0.8s ease-out ${index * 200}ms`
-              }}
-            >
-              {/* Header with Icon and Title */}
-              <div className="flex items-center mb-6">
-                <div className={`w-16 h-16 ${category.bgColor} rounded-2xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                  <span className="text-white font-bold text-2xl">
-                    {category.icon}
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-xl lg:text-2xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors">
-                    {category.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm mt-1">{category.description}</p>
-                </div>
-              </div>
-
-              {/* Projects List */}
-              <div className="space-y-4">
-                {category.projects.map((project, idx) => (
-                  <div key={idx} className="flex items-start space-x-4 group-hover:translate-x-1 transition-transform duration-300">
-                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform duration-300"></div>
-                    <div>
-                      <p className="text-gray-700 font-medium">
-                        {project.split(' - ')[0]}
-                      </p>
-                      <p className="text-gray-500 text-sm">
-                        {project.split(' - ')[1]}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Bottom accent */}
-              <div className={`mt-6 h-1 bg-gradient-to-r ${category.color} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
-            </div>
-          ))}
-        </div>
-
-        {/* Call to Action */}
-        <div
-          className="text-center mt-16"
-          style={{
-            opacity: shouldShow ? 1 : 0,
-            transform: shouldShow ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 0.8s ease-out 800ms'
-          }}
-        >
-          <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">Ready to Start Your Project?</h3>
-            <p className="text-gray-600 mb-6">
-              Whether you're advancing your education, growing your business, or pioneering innovation - we're here to turn your vision into reality.
-            </p>
-            <div className="flex items-center justify-center space-x-2">
-              <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
-              <span className="font-bold text-yellow-600 text-lg">Your breakthrough project starts here.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// Trust Signals Component
-const TrustSignals: React.FC = () => {
-  const [ref, isIntersecting] = useIntersectionObserver();
-
-  const signals = [
-    "Success Across 50+ Industries",
-    "From Students to Fortune 500 CEOs",
-    "Academic Excellence to Business Growth",
-    "Innovation That Changes Lives",
-    "Your Vision, Our Expertise, Guaranteed Results"
-  ];
-
-  return (
-    <section className="py-12 bg-gradient-to-r from-blue-50 to-indigo-50 w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          ref={ref}
-          style={{
-            opacity: isIntersecting ? 1 : 0,
-            transform: isIntersecting ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 0.8s ease-out'
-          }}
-        >
-          <h3 className="text-2xl font-bold text-center mb-8 text-gray-900">Why Choose Our Project Expertise?</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {signals.map((signal, index) => (
-              <div 
-                key={index} 
-                className="flex items-center space-x-3 bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow"
-                style={{
-                  opacity: isIntersecting ? 1 : 0,
-                  transform: isIntersecting ? 'translateX(0)' : 'translateX(-30px)',
-                  transitionDelay: `${index * 100}ms`
-                }}
-              >
-                <div className="text-green-500 font-bold text-lg">✅</div>
-                <span className="text-gray-700 text-sm font-medium">{signal}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// Main Project Page Component
-const ProjectPage: React.FC = () => {
-  // State for popup
+export default function ProjectPage() {
+  const [visibleMap, setVisibleMap] = useState<{ [key: string]: boolean }>({});
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState('');
+  const location = useLocation();
 
-  const gradientTextStyle = {
-    background: 'linear-gradient(135deg, #0F253A, #2563eb)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-    backgroundClip: 'text',
-  };
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const navigate = useNavigate();
+  useEffect(() => {
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        const updatedMap: { [key: string]: boolean } = {};
+        entries.forEach((entry) => {
+          const id = (entry.target as HTMLElement).dataset.animateId;
+          if (id) {
+            updatedMap[id] = entry.isIntersecting;
+          }
+        });
+        setVisibleMap((prev) => ({ ...prev, ...updatedMap }));
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px',
+      }
+    );
+
+    const elementsToObserve = document.querySelectorAll('[data-animate-id]');
+    elementsToObserve.forEach(el => {
+      if (observerRef.current) {
+        observerRef.current.observe(el);
+      }
+    });
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
+
+
+  const isVisible = (id: string) => visibleMap[id];
 
   // Popup handlers
   const handleViewProjects = (domainName: string) => {
@@ -396,164 +88,107 @@ const ProjectPage: React.FC = () => {
     setSelectedDomain('');
   };
 
-  // Enhanced domains array with universal content
+  // Enhanced domains array with modern styling
   const domains: Domain[] = [
     {
       title: "AI / ML - Data Science",
       domain: "AI/ML",
-      description: "Harness the power of artificial intelligence to solve real-world challenges across any industry. Whether you're a researcher uncovering new insights, a business optimizing operations, a student exploring data patterns, or an entrepreneur building intelligent products - our AI/ML expertise transforms data into competitive advantages.",
+      description: "Transform data into competitive advantages with cutting-edge machine learning solutions.",
       image: aiml,
       services: ["Predictive Analytics", "Computer Vision", "NLP", "Pattern Recognition"],
       universalImpact: "150+ AI projects • Healthcare to Finance • Research to Retail",
       successStories: [
         "Healthcare: Diagnostic accuracy improvements",
-        "Business: Predictive analytics for growth",
-        "Research: Breakthrough pattern discoveries",
-        "Education: Personalized learning systems"
-      ]
+        "Business: Predictive analytics for growth"
+      ],
+      icon: Brain,
+      gradient: "from-blue-500 to-purple-600"
     },
     {
       title: "Deep Learning",
       domain: "Deep Learning",
-      description: "Push the boundaries of what's possible with neural networks that learn, adapt, and innovate. From medical image analysis to autonomous systems, from natural language processing to computer vision - create solutions that seemed impossible just years ago.",
+      description: "Push the boundaries with neural networks that learn, adapt, and innovate.",
       image: deeplearning,
       services: ["Neural Networks", "CNN/RNN", "Model Training", "AI Optimization"],
-      universalImpact: "Advanced neural architectures • Cross-industry breakthroughs • Award-winning innovations",
+      universalImpact: "Advanced neural architectures • Cross-industry breakthroughs",
       successStories: [
         "Medical: Disease detection and diagnosis",
-        "Automotive: Self-driving technologies",
-        "Entertainment: Content recommendation",
-        "Security: Threat detection systems"
-      ]
+        "Automotive: Self-driving technologies"
+      ],
+      icon: Layers,
+      gradient: "from-purple-500 to-pink-600"
     },
     {
       title: "Full Stack Development",
       domain: "Full Stack",
-      description: "Build digital solutions that connect people, processes, and possibilities. Whether you're creating educational platforms, business applications, e-commerce solutions, or social innovations - our full-stack expertise brings your digital vision to life.",
+      description: "Build comprehensive web applications that scale with your vision.",
       image: fullstack,
       services: ["MERN/MEAN Stack", "API Development", "Database Design", "UI/UX"],
-      universalImpact: "End-to-end digital solutions • Scalable for any industry • User-centric design",
+      universalImpact: "End-to-end digital solutions • Scalable for any industry",
       successStories: [
         "Education: Learning management systems",
-        "Healthcare: Patient management platforms",
-        "Business: Enterprise solutions",
-        "Social: Community platforms"
-      ]
+        "Healthcare: Patient management platforms"
+      ],
+      icon: Code,
+      gradient: "from-green-500 to-teal-600"
     },
     {
       title: "Cloud Projects",
       domain: "Cloud",
-      description: "Scale your innovations with cloud-native solutions that grow with your ambitions. From startups needing flexible infrastructure to enterprises requiring global reach - architect your success in the cloud with solutions that adapt to your evolving needs.",
+      description: "Scale your innovations with cloud-native solutions that grow with your ambitions.",
       image: cloud,
       services: ["AWS/Azure", "Microservices", "DevOps", "Scalable Architecture"],
-      universalImpact: "Multi-cloud mastery • Scalable architectures • Cost-optimized solutions",
+      universalImpact: "Multi-cloud mastery • Scalable architectures",
       successStories: [
         "Startups: Cost-effective scaling",
-        "Enterprise: Global deployment",
-        "Research: High-performance computing",
-        "Education: Accessible learning platforms"
-      ]
+        "Enterprise: Global deployment"
+      ],
+      icon: Cloud,
+      gradient: "from-cyan-500 to-blue-600"
     },
     {
-      title: "Cyber Security", 
+      title: "Cyber Security",
       domain: "Cybersecurity",
-      description: "Protect what matters most in an interconnected world. Whether you're safeguarding personal data, business assets, research findings, or customer information - our security solutions provide peace of mind in an increasingly digital landscape.",
+      description: "Protect what matters most with comprehensive security solutions.",
       image: cybersecurity,
       services: ["Penetration Testing", "Security Audits", "Encryption", "Compliance"],
-      universalImpact: "Zero-breach track record • Compliance across industries • 24/7 monitoring",
+      universalImpact: "Zero-breach track record • Compliance across industries",
       successStories: [
         "Healthcare: Patient data security",
-        "Finance: Transaction protection",
-        "Education: Student information safety",
-        "Business: Intellectual property defense"
-      ]
+        "Finance: Transaction protection"
+      ],
+      icon: Shield,
+      gradient: "from-red-500 to-orange-600"
     },
     {
       title: "App Development",
       domain: "App Development",
-      description: "Create applications that change how people work, learn, connect, and live. From educational apps that make learning engaging to business tools that increase productivity - develop solutions that make a real difference in people's lives.",
+      description: "Create applications that make a real difference in people's lives.",
       image: appdevelopment,
       services: ["Mobile Apps", "Web Apps", "Cross-platform", "PWA"],
-      universalImpact: "Cross-platform reach • User-centric design • App store success",
+      universalImpact: "Cross-platform reach • User-centric design",
       successStories: [
         "Education: Interactive learning apps",
-        "Health: Wellness and monitoring tools",
-        "Business: Productivity solutions",
-        "Social: Community building platforms"
-      ]
+        "Health: Wellness and monitoring tools"
+      ],
+      icon: Smartphone,
+      gradient: "from-indigo-500 to-purple-600"
     },
   ];
 
   return (
     <>
-      <div className="flex min-h-screen flex-col">
-        <main className="flex-1">
-          {/* Hero Section */}
-          <section className="relative h-[92vh] w-full overflow-hidden">
-            <div className="absolute inset-0 bg-cover bg-center z-0">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-              >
-                <source src="/projects.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-
-            <div className="absolute inset-0 bg-black opacity-30 z-0"></div>
-            <AnimatedHeroText />
-          </section>
-
-          {/* Technologies Section */}
-          <section className="bg-gray-50 py-16 sm:py-20 w-full">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center space-y-4 mb-12">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold" style={gradientTextStyle}>
-                  Expertise That Spans Every Industry and Innovation
-                </h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6 rounded-full"></div>
-                <p className="text-gray-600 max-w-4xl mx-auto text-lg leading-relaxed">
-                  From artificial intelligence revolutionizing healthcare to cloud solutions transforming businesses, from mobile apps changing user experiences to cybersecurity protecting digital futures - our expertise empowers success across every field of human endeavor.
-                </p>
-              </div>
-
-              {/* Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                {domains.map((domain, index) => (
-                  <TechnologyCard 
-                    key={index} 
-                    domain={domain} 
-                    index={index} 
-                    onViewProjects={handleViewProjects}
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Project Categories Section */}
-          <ProjectCategories />
-
-          {/* Trust Signals Section */}
-          <TrustSignals />
-        </main>
-      </div>
-
-      {/* Projects Popup */}
-      <ProjectsPopup 
-        isOpen={isPopupOpen}
-        onClose={handleClosePopup}
-        selectedDomain={selectedDomain}
-      />
-
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
         @keyframes fadeInUp {
           from {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(50px);
           }
           to {
             opacity: 1;
@@ -561,10 +196,32 @@ const ProjectPage: React.FC = () => {
           }
         }
 
+        @keyframes fadeInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-60px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        @keyframes fadeInRight {
+          from {
+            opacity: 0;
+            transform: translateX(60px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
         @keyframes scaleIn {
           from {
             opacity: 0;
-            transform: scale(0.9);
+            transform: scale(0.7);
           }
           to {
             opacity: 1;
@@ -572,16 +229,613 @@ const ProjectPage: React.FC = () => {
           }
         }
 
+        @keyframes bounceIn {
+          0% {
+            opacity: 0;
+            transform: scale(0.3);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.1);
+          }
+          70% {
+            transform: scale(0.9);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes slideInUp {
+          from {
+            opacity: 0;
+            transform: translateY(80px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes rotateIn {
+          from {
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.8);
+          }
+          to {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+          }
+        }
+
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+
+        @keyframes floatSlow {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-15px) rotate(3deg);
+          }
+        }
+
+        @keyframes pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.5;
+          }
+        }
+
+        /* Animation Classes */
         .animate-fade-in-up {
-          animation: fadeInUp 0.8s ease-out forwards;
+          animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .animate-fade-in-left {
+          animation: fadeInLeft 1s ease-out forwards;
+        }
+
+        .animate-fade-in-right {
+          animation: fadeInRight 1s ease-out forwards;
         }
 
         .animate-scale-in {
-          animation: scaleIn 0.6s ease-out forwards;
+          animation: scaleIn 0.8s ease-out forwards;
+        }
+
+        .animate-bounce-in {
+          animation: bounceIn 1.2s ease-out forwards;
+        }
+
+        .animate-slide-in-up {
+          animation: slideInUp 1s ease-out forwards;
+        }
+
+        .animate-rotate-in {
+          animation: rotateIn 1s ease-out forwards;
+        }
+
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-slow {
+          animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .animate-pulse {
+          animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Delay Classes */
+        .animation-delay-200 { animation-delay: 0.2s; }
+        .animation-delay-400 { animation-delay: 0.4s; }
+        .animation-delay-600 { animation-delay: 0.6s; }
+        .animation-delay-800 { animation-delay: 0.8s; }
+        .animation-delay-1000 { animation-delay: 1s; }
+
+        /* Initially hidden elements */
+        .animate-on-scroll {
+          opacity: 0;
+        }
+
+        /* Modern gradient backgrounds */
+        .gradient-bg {
+          background: linear-gradient(135deg, #f8fafc 0%, #e2f4ff 50%, #cce7ff 100%);
+        }
+
+        .gradient-hero {
+          background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #e2f4ff 75%, #cce7ff 100%);
+        }
+
+        .gradient-projects {
+          background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 25%, #bae6fd 75%, #7dd3fc 100%);
+        }
+
+        /* Glassmorphism effects */
+        .glass-card {
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-project-card {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(25px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Project card hover effects */
+        .project-card-hover {
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card-hover:hover {
+          transform: translateY(-10px) scale(1.02);
+          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Feature icon backgrounds */
+        .feature-icon-blue {
+          background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+        }
+
+        .feature-icon-green {
+          background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+        }
+
+        .feature-icon-purple {
+          background: linear-gradient(145deg, #f3e8ff, #e9d5ff);
+        }
+
+        .feature-icon-yellow {
+          background: linear-gradient(145deg, #fef3c7, #fde68a);
+        }
+
+        .feature-icon-pink {
+          background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+        }
+
+        .feature-icon-orange {
+          background: linear-gradient(145deg, #fed7aa, #fdba74);
         }
       `}</style>
+
+      <div className="flex min-h-screen flex-col overflow-hidden">
+        <main className="flex-1">
+          {/* Modern Hero Section */}
+          <section className="mx-auto relative py-4 w-full gradient-hero min-h-fit">
+            <div className="px-4 sm:px-6 lg:px-8 relative z-10 items-center justify-center flex">
+              <div className="max-w-8xl grid lg:grid-cols-2 gap-8 md:gap-16 min-h-fit w-full ">
+                {/* Left Content */}
+                 <div
+                  data-animate-id="hero-content"
+                  className={`space-y-4 md:space-y-8 text-center lg:text-left animate-on-scroll ${
+                    isVisible("hero-content") ? "animate-fade-in-left" : ""
+                  }`}
+                >
+                  <div className="inline-flex items-center justify-center md:justify-start px-3 py-1.5 md:px-4 md:py-2 xl:px-8 2xl:py-4 bg-blue-50 rounded-full border border-blue-100">
+                    <span className="text-blue-600 text-xs md:text-sm 2xl:text-xl  font-medium">🚀 Innovation Without Boundaries</span>
+                  </div>
+
+                  <h1 className="text-heading hero-title">
+                    Transform Ideas Into<br />
+                    <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Revolutionary Projects</span>
+                  </h1>
+
+                  <p className=" text-slate-600 leading-relaxed text-subheading">
+                    Explore our portfolio of transformative projects that have advanced careers, launched businesses, published groundbreaking research, and turned individual visions into industry-changing realities.
+                  </p>
+
+                <div className="flex flex-wrap gap-4 pt-4 justify-center sm:justify-start">
+                  <Button
+                    onClick={() => navigate('/projects#domains')}
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                  >
+                    Explore Projects <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+
+                </div>
+
+                {/* Right Side - Hero with Image */}
+                <div
+                  data-animate-id="hero-image"
+                  className={`relative animate-on-scroll hidden lg:block ${isVisible('hero-image') ? 'animate-fade-in-right animation-delay-200' : ''}`}
+                >
+                  <div className="relative w-full h-[600px] flex items-center justify-center">
+                    {/* Central Hero Image */}
+                    <div className="relative z-10">
+                      <img
+                        src="/choose.png"
+                        alt="Project Innovation Excellence"
+                        className="w-full h-[550px] object-cover hidden md:block"
+                      />
+                    </div>
+
+                    {/* Floating Project Elements */}
+                    {/* <div className="absolute top-12 left-8 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                        <span className="text-sm font-semibold text-slate-700">50+ Technologies</span>
+                      </div>
+                    </div>
+
+                    <div className="absolute top-24 right-4 glass-card p-6 rounded-2xl shadow-xl animate-float-slow z-20">
+                      <div className="text-center">
+                        <Brain className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                        <div className="text-2xl font-bold text-slate-800">AI</div>
+                        <div className="text-xs text-slate-600">Powered</div>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-16 left-12 glass-card p-4 rounded-2xl shadow-xl animate-float z-20">
+                      <div className="flex items-center space-x-2">
+                        <Rocket className="w-5 h-5 text-purple-600" />
+                        <span className="text-sm font-medium text-slate-700">Industry Leading</span>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-32 right-8 glass-card p-5 rounded-2xl shadow-xl animate-float-slow z-20">
+                      <Award className="w-6 h-6 text-yellow-500 mb-2" />
+                      <div className="text-lg font-bold text-slate-800">Award</div>
+                      <div className="text-xs text-slate-600">Winning</div>
+                    </div> */}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Technology Domains Section - Modern Cards */}
+          <section id='domains' className="py-10 bg-slate-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                data-animate-id="domains-header"
+                className={`text-center mb-16 animate-on-scroll ${isVisible('domains-header') ? 'animate-fade-in-up' : ''}`}
+              >
+                <div className="inline-flex items-center px-4 py-2 bg-blue-50 rounded-full border border-blue-100 mb-6">
+                  <span className="text-blue-600 text-sm font-medium">⚡ Technology Domains</span>
+                </div>
+
+                <h2 className="text-heading text-slate-800 mb-6">
+                  Expertise That Spans <span className="text-blue-600">Every Innovation</span>
+                </h2>
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
+                  From artificial intelligence revolutionizing healthcare to cloud solutions transforming businesses - our expertise empowers success across every field of human endeavor.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {domains.map((domain, index) => {
+                  return (
+                    <div
+                      key={index}
+                      data-animate-id={`domain-${index}`}
+                      className={`glass-project-card rounded-3xl shadow-xl project-card-hover animate-on-scroll ${isVisible(`domain-${index}`) ? 'animate-scale-in' : ''}`}
+                      style={{ animationDelay: `${index * 0.2}s` }}
+                    >
+                      <div className="p-8 text-center">
+                        <div className="flex justify-center mb-6">
+                          <div className="p-4 rounded-2xl shadow-lg">
+                            <img
+                              src={domain.image}
+                              alt={domain.title}
+                              className="w-12 h-12 object-contain"
+                            />
+                          </div>
+                        </div>
+
+                        <h3 className="text-xl font-bold text-slate-800 mb-4">{domain.title}</h3>
+
+                        <p className="text-slate-600 leading-relaxed mb-6 text-subheading">
+                          Transform your ideas with cutting-edge {domain.domain.toLowerCase()} solutions that deliver real-world impact across industries.
+                        </p>
+
+                        <div className="flex flex-wrap justify-center gap-2 mb-6">
+                          {domain.services.map((service, idx) => (
+                            <span
+                              key={idx}
+                              className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium"
+                            >
+                              {service}
+                            </span>
+                          ))}
+                        </div>
+
+                        <Button
+                          onClick={() => handleViewProjects(domain.domain)}
+                          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105"
+                        >
+                          View Projects <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Project Categories Section - Compact & Attractive */}
+          <section className="py-10 gradient-projects">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                data-animate-id="categories-header"
+                className={`text-center mb-16 animate-on-scroll ${isVisible('categories-header') ? 'animate-fade-in-up' : ''}`}
+              >
+                <div className="inline-flex items-center px-4 py-2 bg-white/80 rounded-full border border-blue-100 mb-6">
+                  <span className="text-blue-600 text-sm font-medium">🎯 Project Categories</span>
+                </div>
+
+                <h2 className="text-heading text-slate-800 mb-6">
+                  Transform <span className="text-blue-600">Every Vision</span>
+                </h2>
+                <p className="text-subheading text-slate-600 max-w-4xl mx-auto">
+                  From academic breakthroughs to business innovations, our projects span every field where excellence matters.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  {
+                    title: "Academic & Research",
+                    icon: BarChart3,
+                    projects: [
+                      "PhD Research Projects",
+                      "Undergraduate Innovation",
+                      "Research Publications",
+                      "Grant Proposals"
+                    ]
+                  },
+                  {
+                    title: "Business & Entrepreneurship",
+                    icon: TrendingUp,
+                    projects: [
+                      "Startup MVPs",
+                      "Digital Transformation",
+                      "Market Analysis",
+                      "Business Automation"
+                    ]
+                  },
+                  {
+                    title: "Professional Development",
+                    icon: Target,
+                    projects: [
+                      "Portfolio Projects",
+                      "Certification Support",
+                      "Thought Leadership",
+                      "Consulting Solutions"
+                    ]
+                  },
+                  {
+                    title: "Innovation & Technology",
+                    icon: Zap,
+                    projects: [
+                      "Proof of Concepts",
+                      "Patent Applications",
+                      "Technical Documentation",
+                      "System Integration"
+                    ]
+                  }
+                ].map((category, index) => {
+                  const IconComponent = category.icon;
+                  return (
+                    <div
+                      key={index}
+                      data-animate-id={`category-${index}`}
+                      className={`glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:scale-105 border border-blue-100 animate-on-scroll ${isVisible(`category-${index}`) ? 'animate-bounce-in' : ''}`}
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    >
+                      <div className="text-center mb-5">
+                        <div className="bg-blue-600 p-3 rounded-xl mx-auto w-fit mb-4 shadow-lg">
+                          <IconComponent className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-lg font-bold text-slate-800 leading-tight">{category.title}</h3>
+                      </div>
+
+                      <div className="space-y-3">
+                        {category.projects.map((project, idx) => (
+                          <div key={idx} className="flex items-center space-x-3">
+                            <div className="w-2 h-2 bg-blue-600 rounded-full flex-shrink-0"></div>
+                            <p className="text-slate-700 text-sm font-medium">{project}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 pt-4 border-t border-blue-100">
+                        <div className="flex items-center justify-center text-blue-600">
+                          <span className="text-xs font-semibold">Excellence Driven</span>
+                          <Star className="w-3 h-3 ml-1" />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Additional Features Row */}
+              <div className="mt-12 grid md:grid-cols-3 gap-6">
+                <div className="glass-card rounded-xl p-6 text-center border border-blue-100">
+                  <div className="bg-blue-50 p-3 rounded-full w-fit mx-auto mb-3">
+                    <Globe className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <h4 className="font-bold text-slate-800 mb-2">Global Impact</h4>
+                  <p className="text-sm text-slate-600">Projects spanning 50+ countries</p>
+                </div>
+
+                <div className="glass-card rounded-xl p-6 text-center border border-blue-100">
+                  <div className="bg-blue-50 p-3 rounded-full w-fit mx-auto mb-3">
+                    <Award className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <h4 className="font-bold text-slate-800 mb-2">Award Winning</h4>
+                  <p className="text-sm text-slate-600">Industry recognized excellence</p>
+                </div>
+
+                <div className="glass-card rounded-xl p-6 text-center border border-blue-100">
+                  <div className="bg-blue-50 p-3 rounded-full w-fit mx-auto mb-3">
+                    <Rocket className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <h4 className="font-bold text-slate-800 mb-2">Future Ready</h4>
+                  <p className="text-sm text-slate-600">Cutting-edge technologies</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Trust Signals Section - Modern Dashboard Style */}
+          <section className="py-10 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                <div
+                  data-animate-id="trust-image"
+                  className={`relative animate-on-scroll ${isVisible('trust-image') ? 'animate-rotate-in' : ''}`}
+                >
+                  <div className="relative">
+                    <div className="glass-card rounded-3xl p-8 shadow-2xl">
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="col-span-2">
+                          <img
+                            src="/choose.jpg"
+                            alt="Trust & Excellence"
+                            className="w-full h-48 object-cover rounded-2xl"
+                          />
+                        </div>
+                        <div className="bg-blue-50 rounded-xl p-4 text-center">
+                          <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                          <div className="text-lg font-bold text-slate-800">500+</div>
+                          <div className="text-xs text-slate-600">Projects Delivered</div>
+                        </div>
+                        <div className="bg-green-50 rounded-xl p-4 text-center">
+                          <Award className="w-8 h-8 text-green-600 mx-auto mb-2" />
+                          <div className="text-lg font-bold text-slate-800">50+</div>
+                          <div className="text-xs text-slate-600">Industries Served</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 shadow-xl animate-float-slow">
+                      <Globe className="w-6 h-6 text-blue-500 mb-2" />
+                      <div className="text-sm font-semibold text-slate-700">Global Impact</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  data-animate-id="trust-content"
+                  className={`animate-on-scroll ${isVisible('trust-content') ? 'animate-fade-in-right animation-delay-400' : ''}`}
+                >
+                  <div className="inline-flex items-center px-4 py-2 bg-green-50 rounded-full border border-green-100 mb-6">
+                    <span className="text-green-600 text-sm font-medium">🌟 Proven Excellence</span>
+                  </div>
+
+                  <h2 className="text-heading text-slate-800 mb-6">
+                    Why Our <span className="text-blue-600">Projects Succeed?</span>
+                  </h2>
+
+                  <p className="text-subheading text-slate-600 mb-8 leading-relaxed">
+                    Every project is a partnership in innovation. We don't just deliver solutions - we create transformative experiences that advance careers, build businesses, and change industries.
+                  </p>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
+                      <div className="bg-blue-600 p-3 rounded-xl">
+                        <Brain className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="font-semibold text-slate-800 text-lg">AI-Powered Innovation Across 50+ Fields</span>
+                    </div>
+                    <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
+                      <div className="bg-blue-600 p-3 rounded-xl">
+                        <Target className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="font-semibold text-slate-800 text-lg">From Student Projects to Enterprise Solutions</span>
+                    </div>
+                    <div className="flex items-center gap-4 bg-blue-50 rounded-xl p-4">
+                      <div className="bg-blue-600 p-3 rounded-xl">
+                        <Rocket className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="font-semibold text-slate-800 text-lg">Industry-Leading Success Rate & Quality</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* CTA Section */}
+          <section className="py-10 gradient-bg">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                data-animate-id="cta-section"
+                className={`text-center animate-on-scroll ${isVisible('cta-section') ? 'animate-fade-in-up' : ''}`}
+              >
+                <div className="glass-card rounded-3xl p-12 shadow-2xl max-w-4xl mx-auto">
+                  <div className="inline-flex items-center px-6 py-3 bg-blue-50 rounded-full border border-blue-100 mb-8">
+                    <span className="text-blue-600 text-sm font-medium">🚀 Ready to Build the Future?</span>
+                  </div>
+
+                  <h3 className="text-heading text-slate-800 mb-6">Your Breakthrough Project Starts Here</h3>
+
+                  <p className="text-subheading text-slate-600 mb-8 max-w-2xl mx-auto">
+                    Join the innovators, researchers, and visionaries who've transformed their ideas into industry-changing realities. Your next breakthrough is waiting.
+                  </p>
+
+                  <div className="flex flex-wrap justify-center gap-4">
+                    <Button
+                    onClick={() => navigate('/contact')}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg transform hover:scale-105 text-lg"
+                    >
+                      Start Your Project <Rocket className="ml-2 h-5 w-5" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => navigate('/projects#domains')}
+                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-12 py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-lg"
+                    >
+                      Explore Technologies
+                    </Button>
+                  </div>
+
+                  {/* Stats Row */}
+                  <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-blue-100">
+                    <div className="text-center">
+                      <div className="text-numeric text-blue-600 mb-2">500+</div>
+                      <div className="text-slate-600 font-medium">Projects Delivered</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-numeric text-blue-600 mb-2">50+</div>
+                      <div className="text-slate-600 font-medium">Technologies Mastered</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-numeric text-blue-600 mb-2">98%</div>
+                      <div className="text-slate-600 font-medium">Success Rate</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      {/* Projects Popup */}
+      <ProjectsPopup
+        isOpen={isPopupOpen}
+        onClose={handleClosePopup}
+        selectedDomain={selectedDomain}
+      />
+      {/* WhatsApp Chat Component */}
+      <WhatsAppChat />
     </>
   );
-};
-
-export default ProjectPage;
+}

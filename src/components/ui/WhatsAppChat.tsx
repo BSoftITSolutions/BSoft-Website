@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 const WhatsAppChat = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,7 +19,6 @@ const WhatsAppChat = () => {
     // Get current page context for pre-filled messages
     const getCurrentPageContext = () => {
         const path = window.location.pathname.toLowerCase();
-        const currentUrl = window.location.href;
         
         if (path.includes('contact')) {
             return {

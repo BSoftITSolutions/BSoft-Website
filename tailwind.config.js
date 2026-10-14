@@ -15,6 +15,7 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -81,5 +82,23 @@ module.exports = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    function ({ addComponents }) {
+      addComponents({
+        ".text-heading": {
+          "@apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight":
+            {},
+        },
+        ".text-subheading": {
+          "@apply text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-slate-600 leading-relaxed":
+            {},
+        },
+        ".text-numeric": {
+          "@apply text-xl sm:text-xl md:text-2xl lg:text-4xl xl:text-4xl font-bold leading-tight":
+            {},
+        },
+      });
+    },
+  ],
 };
